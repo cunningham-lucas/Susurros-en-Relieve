@@ -1,0 +1,90 @@
+{% comment %}
+  Pie sobrio: marca, contacto, políticas de la tienda y el «Botón de arrepentimiento» (requisito legal en Argentina).
+{% endcomment %}
+
+<footer class="ser-footer">
+  <div class="ser-footer__in">
+    <div class="ser-footer__col">
+      <p class="ser-footer__marca">{{ shop.name }}</p>
+      {%- if section.settings.text != blank -%}
+        <p>{{ section.settings.text }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="ser-footer__col">
+      <h2>{{ section.settings.contact_title }}</h2>
+      <ul>
+        {%- if settings.contact_email != blank -%}
+          <li><a href="mailto:{{ settings.contact_email | escape }}">{{ settings.contact_email }}</a></li>
+        {%- endif -%}
+        {%- if settings.whatsapp_url != blank -%}
+          <li>
+            <a href="{{ settings.whatsapp_url | escape }}" target="_blank" rel="noopener">WhatsApp {{ settings.whatsapp_label }}</a>
+          </li>
+        {%- endif -%}
+      </ul>
+    </div>
+
+    {%- if shop.policies.size > 0 -%}
+      <div class="ser-footer__col">
+        <h2>{{ section.settings.policies_title }}</h2>
+        <ul>
+          {%- for policy in shop.policies -%}
+            <li><a href="{{ policy.url }}">{{ policy.title }}</a></li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- endif -%}
+  </div>
+
+  <div class="ser-footer__legal">
+    {%- if settings.arrepentimiento_url != blank -%}
+      <a class="ser-footer__arrep" href="{{ settings.arrepentimiento_url | escape }}">{{ settings.arrepentimiento_label }}</a>
+    {%- endif -%}
+
+    {%- if section.settings.show_payment_icons -%}
+      <div class="ser-footer__pagos">
+        {%- for type in shop.enabled_payment_types -%}
+          {{ type | payment_type_svg_tag: class: 'ser-footer__pago' }}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    <p class="ser-footer__copy">&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}</p>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Pie",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Línea bajo la marca (opcional)"
+    },
+    {
+      "type": "text",
+      "id": "contact_title",
+      "label": "Título de contacto",
+      "default": "Contacto"
+    },
+    {
+      "type": "text",
+      "id": "policies_title",
+      "label": "Título de las políticas",
+      "default": "Legales"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payment_icons",
+      "label": "Mostrar los medios de pago activos de la tienda",
+      "default": false
+    },
+    {
+      "type": "paragraph",
+      "content": "El mail, el WhatsApp y el Botón de arrepentimiento se cambian en Configuración del tema > Contacto y legales. Las políticas salen de Configuración de la tienda > Políticas."
+    }
+  ]
+}
+{% endschema %}

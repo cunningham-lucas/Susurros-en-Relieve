@@ -1,0 +1,21 @@
+{% comment %}
+  Página del carrito (/cart): el mismo contenido que el carrito lateral, como respaldo.
+{% endcomment %}
+
+<div class="rc-pagina">
+  <div data-ser-cart-section="{{ section.id }}">
+    {%- render 'cart-contenido', drawer: false -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Carrito",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Los textos, los botones del pie y los productos opcionales se cambian en Configuración del tema > Carrito."
+    }
+  ]
+}
+{% endschema %}

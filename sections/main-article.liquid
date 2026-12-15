@@ -1,0 +1,18 @@
+<article class="rov-pagina">
+  <h1>{{ article.title }}</h1>
+  {% assign date = article.published_at | time_tag: '%d/%m/%Y' %}
+  <p class="rov-meta">{{ 'blog.article_metadata_html' | t: date: date, author: article.author }}</p>
+
+  {% if article.image %}
+    <p>{{ article.image | image_url: width: 1200 | image_tag: loading: 'eager', sizes: '(min-width:768px) 760px, 100vw', widths: '480, 760, 1200' }}</p>
+  {% endif %}
+
+  <div class="rov-rte">{{ article.content }}</div>
+</article>
+
+{% schema %}
+{
+  "name": "Artículo",
+  "settings": []
+}
+{% endschema %}

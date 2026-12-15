@@ -1,0 +1,18 @@
+{
+  "type": "header",
+  "name": "Encabezado",
+  "sections": {
+    "barras": {
+      "type": "barras",
+      "settings": {}
+    },
+    "header": {
+      "type": "header",
+      "settings": {}
+    }
+  },
+  "order": [
+    "barras",
+    "header"
+  ]
+}

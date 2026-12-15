@@ -1,0 +1,18 @@
+{% doc %}
+  Separador con ola verde en movimiento: cuatro capas de la misma ola, cada una a su velocidad.
+  Se anima solo mientras está en pantalla (clase rov-ola-on, la pone theme.js).
+
+  @param {string} id - Identificador único en la página (para el trazo del SVG)
+  @param {boolean} [abajo] - true: la ola de salida (la misma, dada vuelta)
+
+  @example
+  {% render 'rov-ola', id: section.id %}
+{% enddoc %}
+
+<svg class="rov-ola{% if abajo %} rov-ola-b{% endif %}" viewBox="0 24 150 28" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+  <defs><path id="rov-w-{{ id }}" d="M-160 44c30 0 58-18 88-18s58 18 88 18 58-18 88-18 58 18 88 18v44h-352z"/></defs>
+  <g class="rov-o1"><use href="#rov-w-{{ id }}" x="50" y="3"/></g>
+  <g class="rov-o2"><use href="#rov-w-{{ id }}" x="50" y="0"/></g>
+  <g class="rov-o3"><use href="#rov-w-{{ id }}" x="50" y="9"/></g>
+  <g class="rov-o4"><use href="#rov-w-{{ id }}" x="50" y="6"/></g>
+</svg>

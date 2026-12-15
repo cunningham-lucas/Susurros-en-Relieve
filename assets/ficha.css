@@ -1,0 +1,1114 @@
+/* Susurros - tipo Rovemira. Ficha del embosador, parte de arriba (sections/main-product.liquid).
+   Medidas y colores de la «Plantilla tipo Rovemira» de Tiendanube (src/rovemira/ficha.css + el personalizador). */
+
+.rov-st {
+  color: #f5b800;
+  font-size: 18px;
+  letter-spacing: 1px;
+  line-height: 1;
+}
+.rov-req {
+  color: #c0392b;
+  font-style: normal;
+  margin-left: 4px;
+}
+
+/* ---------- Dos columnas de 584 con 32 entre medio, dentro de 1200; en celular, una ---------- */
+.rov-ficha__cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 16px;
+  padding: 15px 15px 0;
+}
+.rov-galeria,
+.rov-info {
+  min-width: 0;
+}
+.rov-galeria {
+  position: relative;
+}
+@media (min-width: 768px) {
+  .rov-ficha__cols {
+    grid-template-columns: repeat(2, minmax(0, 584px));
+    column-gap: 32px;
+    justify-content: center;
+    align-items: start;
+    max-width: 1232px;
+    margin: 0 auto;
+    padding: 40px 16px 0;
+  }
+  .rov-galeria {
+    position: sticky;
+    top: 126px;
+  }
+}
+
+/* ---------- Galería: una foto a la vista (se desliza), contador y miniaturas ---------- */
+.rov-gal-v {
+  display: flex;
+  aspect-ratio: 1/1;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  border-radius: 14px;
+  background: #f4f4f4;
+}
+.rov-gal-v::-webkit-scrollbar {
+  display: none;
+}
+.rov-gal-s {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+}
+.rov-gal-s img,
+.rov-gal-s svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.rov-gal-n {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  font: 400 14px/1 'DM Sans', Arial, sans-serif;
+  color: #111;
+  pointer-events: none;
+}
+.rov-gal-t {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.rov-gal-t::-webkit-scrollbar {
+  display: none;
+}
+.rov-gal-b {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 1px solid #e3e3e3;
+  background: #fff;
+  overflow: hidden;
+}
+.rov-gal-b.sel {
+  border-color: #111;
+  box-shadow: inset 0 0 0 1px #111;
+}
+.rov-gal-b img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (min-width: 768px) {
+  .rov-gal-t {
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .rov-gal-b {
+    width: 100px;
+    height: 100px;
+  }
+}
+
+/* ---------- Estrellas, título y líneas con emoji ---------- */
+.rov-estr {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 26px;
+  margin: 0;
+  text-decoration: none;
+  color: #111;
+  font: 400 15px/1 'DM Sans', Arial, sans-serif;
+}
+.rov-titulo {
+  margin: 8px 0 0;
+  font: 600 32px/35px 'Instrument Sans', Arial, sans-serif;
+  letter-spacing: -0.5px;
+  color: #111;
+}
+@media (min-width: 768px) {
+  .rov-titulo {
+    font-size: 40px;
+    line-height: 44px;
+  }
+}
+.rov-emo {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0 0 18px;
+  border-bottom: 1px solid #e3e3e3;
+  font: 400 15.75px/24.75px 'DM Sans', Arial, sans-serif;
+  color: rgba(0, 0, 0, 0.9);
+}
+.rov-emo li {
+  display: flex;
+  gap: 10px;
+  margin: 0 0 7px;
+}
+
+/* ---------- Personalizador ---------- */
+.rov-form {
+  margin: 0;
+}
+.rov-perso {
+  font-family: 'DM Sans', Arial, sans-serif;
+  color: rgba(0, 0, 0, 0.9);
+  margin-top: 22px;
+}
+.rov-campo {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.rov-legend {
+  font: 700 16px/1.35 'DM Sans', Arial, sans-serif;
+  letter-spacing: 0.2px;
+  margin: 0 0 10px;
+  padding: 0;
+  color: #111;
+}
+.rov-legend b {
+  font-weight: 700;
+}
+.rov-l1 {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+.rov-l1 b {
+  font: 400 13px/1.3 'DM Sans', Arial, sans-serif;
+  color: #8a8a8a;
+  margin-left: 10px;
+}
+.rov-l1 b:not(:empty)::before {
+  content: '– ';
+}
+
+/* Color: círculos de 40 px; el elegido, con doble aro. Tachado = no existe en la edición elegida */
+.rov-colores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 22px;
+}
+.rov-c {
+  position: relative;
+  display: block;
+  width: 40px;
+  height: 40px;
+  margin: 3px;
+  cursor: pointer;
+}
+.rov-c__m {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.18);
+}
+.rov-c input:checked + .rov-c__m {
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.18), 0 0 0 3px #fff, 0 0 0 5px #111;
+}
+.rov-c input:focus-visible + .rov-c__m {
+  outline: 3px solid #9db8a8;
+  outline-offset: 6px;
+}
+.rov-c.rov-c-no {
+  cursor: not-allowed;
+  opacity: 0.75;
+}
+.rov-c.rov-c-no::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 122%;
+  height: 2px;
+  border-radius: 1px;
+  background: #d0021b;
+  transform: translate(-50%, -50%) rotate(-45deg);
+  pointer-events: none;
+}
+.rov-colores--ocultar .rov-c.rov-c-no {
+  display: none;
+}
+
+/* Diseños: todos a la vista, en grilla. Celular: cinco por fila. Computadora: ocho por fila (64 x 70) */
+.rov-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+.rov-tab {
+  border: 1px solid #cfcfcf;
+  border-radius: 30px;
+  background: #fff;
+  padding: 8px 14px;
+  font: 400 13px/1 'DM Sans', Arial, sans-serif;
+  color: #222;
+}
+.rov-tab[aria-selected='true'] {
+  border-color: var(--rv);
+  box-shadow: inset 0 0 0 1px var(--rv);
+  background: var(--rv-cl);
+  color: #111;
+}
+.rov-disenos {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 24px;
+}
+.rov-d {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 64/70;
+  padding: 6px;
+  border: 1px solid #cfcfcf;
+  background: #fff;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  font: 400 10px/1.2 'DM Sans', Arial, sans-serif;
+  color: #555;
+  text-align: center;
+  overflow: hidden;
+}
+.rov-d:hover {
+  border-color: #4d4d4d;
+}
+.rov-d:has(input:checked) {
+  border-color: #121212;
+  box-shadow: inset 0 0 0 1px #121212;
+}
+/* .sel la pone ficha.js: respaldo para navegadores sin :has() (va en reglas aparte a propósito) */
+.rov-d.sel {
+  border-color: #121212;
+  box-shadow: inset 0 0 0 1px #121212;
+}
+.rov-d:has(input:focus-visible) {
+  outline: 3px solid #9db8a8;
+  outline-offset: 2px;
+}
+.rov-d img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+/* Si una miniatura no carga, el botón muestra el nombre del diseño (lo pone ficha.js) */
+.rov-d.rov-d--sin img {
+  display: none;
+}
+.rov-d.rov-d--sin span.rov-sr {
+  position: static;
+  width: auto;
+  height: auto;
+  clip: auto;
+  clip-path: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 768px) {
+  .rov-disenos {
+    grid-template-columns: repeat(auto-fill, 64px);
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .rov-d:has(input:checked) {
+    box-shadow: 0 0 0 1px #121212;
+  }
+  .rov-d.sel {
+    box-shadow: 0 0 0 1px #121212;
+  }
+}
+@media (min-width: 1232px) {
+  .rov-disenos {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+}
+
+/* Nombre (con el contador adentro del campo) y frase */
+.rov-flabel {
+  display: block;
+  font: 700 16px/1.35 'DM Sans', Arial, sans-serif;
+  letter-spacing: 0.2px;
+  color: #111;
+  margin: 0 0 10px;
+}
+.rov-slot {
+  position: relative;
+}
+.rov-slot input {
+  display: block;
+  width: 100%;
+  height: 52px;
+  margin: 0;
+  border: 1px solid #cfcfcf;
+  border-radius: 0;
+  padding: 0 70px 0 16px;
+  font: 400 17px 'DM Sans', Arial, sans-serif;
+  letter-spacing: 0.5px;
+  background: #fff;
+  color: #121212;
+}
+.rov-slot input::placeholder {
+  color: #9a9a9a;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+.rov-slot input:focus {
+  outline: none;
+  box-shadow: 0 0 0 1px #374151, 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+.rov-slot.bad input {
+  border-color: #c62828;
+  box-shadow: 0 0 0 1px #c62828;
+}
+.rov-cont {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  font: 400 14px 'DM Sans', Arial, sans-serif;
+  color: #777;
+  pointer-events: none;
+}
+.rov-err {
+  color: #b71c1c;
+  font: 400 13px/20px 'DM Sans', Arial, sans-serif;
+  margin-top: 6px;
+}
+.rov-err:empty {
+  display: none;
+}
+.rov-err--form {
+  text-align: center;
+}
+.rov-frase {
+  margin: 14px 0 0;
+}
+.rov-frase .rov-legend {
+  font: 400 14px/1.3 'DM Sans', Arial, sans-serif;
+  letter-spacing: 0;
+  color: #555;
+  margin: 0 0 8px;
+}
+.rov-frases {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.rov-f {
+  cursor: pointer;
+}
+.rov-f span {
+  display: block;
+  border: 1px solid #cfcfcf;
+  border-radius: 30px;
+  background: #fff;
+  padding: 8px 14px;
+  font: 400 13px/1 'DM Sans', Arial, sans-serif;
+  color: #222;
+}
+.rov-f input:checked + span {
+  border-color: var(--rv);
+  box-shadow: inset 0 0 0 1px var(--rv);
+  background: var(--rv-cl);
+  color: #111;
+}
+.rov-f input:focus-visible + span {
+  outline: 3px solid #9db8a8;
+  outline-offset: 2px;
+}
+.rov-sep {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 28px 0 18px;
+  padding: 0;
+  font: 700 16px/1.3 'DM Sans', Arial, sans-serif;
+  letter-spacing: 0.3px;
+  color: #111;
+  scroll-margin-top: 140px;
+}
+.rov-sep::before,
+.rov-sep::after {
+  content: '';
+  flex: 1;
+  height: 2px;
+  background: var(--rv);
+}
+
+/* ---------- Ediciones: radio a la izquierda, nombre y pastilla en el medio, precio a la derecha;
+   abajo, a todo el ancho, transferencia y cuotas, y la fila de envío ---------- */
+.rov-deal {
+  position: relative;
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) auto;
+  gap: 4px 12px;
+  align-items: center;
+  width: 100%;
+  padding: 16px 16px 14px;
+  margin: 0 0 14px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px #cfcfcf;
+  font-family: 'DM Sans', Arial, sans-serif;
+  color: #121212;
+  text-align: left;
+  cursor: pointer;
+}
+.rov-deal:hover {
+  box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.3);
+}
+.rov-deal:has(input:checked) {
+  background: var(--rv-cl);
+  box-shadow: inset 0 0 0 3px var(--rv);
+}
+.rov-deal.sel {
+  background: var(--rv-cl);
+  box-shadow: inset 0 0 0 3px var(--rv);
+}
+.rov-deal:has(input:focus-visible) {
+  outline: 3px solid #9db8a8;
+  outline-offset: 3px;
+}
+.rov-deal--cartel {
+  margin-top: 26px;
+  padding-top: 22px;
+}
+.rov-deal--no {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.rov-radio {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid #999;
+  background: #fff;
+}
+.rov-deal input:checked + .rov-radio {
+  border-color: var(--rv);
+  background: radial-gradient(var(--rv) 45%, #fff 50%);
+}
+.rov-dm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  min-width: 0;
+}
+.rov-dn {
+  font: 700 17.5px/1.25 'DM Sans', Arial, sans-serif;
+  color: #111;
+}
+.rov-save {
+  display: inline-block;
+  margin-top: 6px;
+  background: #dce8e1;
+  color: var(--rv);
+  border-radius: 20px;
+  padding: 3px 11px;
+  font: 700 12.5px/1.4 'DM Sans', Arial, sans-serif;
+  white-space: nowrap;
+}
+.rov-ds {
+  display: block;
+  flex-basis: 100%;
+  font: 400 13.5px/1.4 'DM Sans', Arial, sans-serif;
+  color: #333;
+  margin-top: 4px;
+}
+.rov-extra {
+  display: block;
+  flex-basis: 100%;
+  font: 400 13px/1.4 'DM Sans', Arial, sans-serif;
+  color: #333;
+  margin-top: 5px;
+}
+.rov-dp {
+  text-align: right;
+  white-space: nowrap;
+}
+.rov-dp b {
+  display: block;
+  font: 700 20px/1.2 'DM Sans', Arial, sans-serif;
+  color: #111;
+}
+.rov-dp s {
+  display: block;
+  font: 400 14px/1.3 'DM Sans', Arial, sans-serif;
+  color: #555;
+}
+.rov-cartel {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--rv);
+  color: #fff;
+  border-radius: 6px;
+  padding: 4px 12px;
+  font: 700 11.5px/1.3 'DM Sans', Arial, sans-serif;
+  letter-spacing: 0.8px;
+  white-space: nowrap;
+}
+.rov-pago {
+  grid-column: 2/-1;
+  font: 400 12.5px/1.45 'DM Sans', Arial, sans-serif;
+  color: #555;
+  margin-top: 6px;
+}
+.rov-pago b {
+  font-weight: 700;
+  color: #222;
+}
+.rov-envio {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+  background: rgba(64, 99, 79, 0.1);
+  background: color-mix(in srgb, var(--rv) 10%, transparent);
+  border-radius: 6px;
+  padding: 8px 10px;
+  font: 700 13.5px/1.3 'DM Sans', Arial, sans-serif;
+  color: #222;
+}
+
+/* ---------- Regalos ---------- */
+.rov-reg {
+  margin: 24px 0 6px;
+}
+.rov-reg h3 {
+  margin: 0 0 20px;
+  text-align: center;
+  font: 600 23px/1.2 'Instrument Sans', Arial, sans-serif;
+  letter-spacing: -0.3px;
+  color: #111;
+}
+.rov-reg3 {
+  display: grid;
+  grid-template-columns: repeat(var(--rov-reg-n, 3), minmax(0, 1fr));
+  gap: 12px;
+}
+.rov-rg {
+  text-align: center;
+}
+/* Recuadro de regalo: abierto, fondo #FEF8F8 y borde verde de 2 px, radio 6; la foto en un cuadro de la mitad del recuadro
+   agrandado 1,75 veces y centrado; la caja de regalo (oculta salvo durante la animación) abajo, centrada */
+.rov-ft {
+  position: relative;
+  aspect-ratio: 1/1;
+  border: 2px solid var(--rv);
+  border-radius: 6px;
+  background: #fef8f8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.3s 0.5s, border-color 0.3s 0.5s;
+}
+.rov-fi {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 50%;
+  width: 50%;
+  height: 50%;
+  transform: translate(-50%, -50%) scale(1.75);
+}
+.rov-fi img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 3.5px;
+}
+.rov-caja {
+  position: relative;
+  z-index: 2;
+  width: 50%;
+  transform: translateY(25%);
+  transform-origin: center bottom;
+  opacity: 0;
+}
+.rov-cj-c {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1/1;
+  background: var(--rv);
+  border-radius: 0 0 5% 5%;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+.rov-cj-c::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(0deg, transparent 50%, rgba(0, 0, 0, 0.1));
+}
+.rov-cj-c::after,
+.rov-cj-t::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 20%;
+  transform: translate(-50%);
+  background: #fae787;
+}
+.rov-cj-c::after {
+  z-index: 1;
+}
+.rov-cj-t {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: 90%;
+  width: 110%;
+  aspect-ratio: 11/2;
+  transform: translate(-50%);
+  background: var(--rv);
+  border-radius: 5%;
+  box-shadow: 0 8px 4px -4px rgba(0, 0, 0, 0.3);
+}
+.rov-cj-m {
+  display: block;
+  height: 100%;
+}
+.rov-cj-m::before,
+.rov-cj-m::after {
+  content: '';
+  position: absolute;
+  bottom: 99%;
+  left: 50%;
+  z-index: -1;
+  box-sizing: border-box;
+  width: 40%;
+  aspect-ratio: 1/1;
+  border: 6px solid #fae787;
+  border-radius: 50% 50% 0;
+}
+.rov-cj-m::before {
+  transform: translate(-100%) skew(10deg, 10deg);
+}
+.rov-cj-m::after {
+  transform: translate(0) rotate(90deg) skew(10deg, 10deg);
+}
+/* La secuencia (unos 3,2 s, una vez): la caja aparece, se sacude, vuela la tapa, se desata el moño, la foto sube y queda
+   centrada y la caja baja, se achica y se va. Solo transform y opacity; will-change solo mientras dura.
+   Mientras espera (rov-pend) o si la foto no cargó (rov-cerrada): la caja cerrada, nunca un recuadro vacío */
+.rov-pend .rov-fi,
+.rov-cerrada .rov-fi {
+  opacity: 0;
+}
+.rov-pend .rov-caja,
+.rov-cerrada .rov-caja {
+  opacity: 1;
+}
+.rov-rg.lock .rov-caja {
+  opacity: 0;
+}
+.rov-anim .rov-fi {
+  opacity: 1;
+  transition: opacity 0.5s 0.95s;
+  animation: rov-img1 2s ease-in-out 1.2s forwards;
+}
+.rov-anim .rov-fi img {
+  animation: rov-img2 1.4s ease-in-out forwards;
+}
+.rov-anim .rov-caja {
+  opacity: 1;
+  transition: opacity 0.5s 0.95s;
+  animation: rov-cj-fin 1.5s ease-in-out 1.6s forwards;
+}
+.rov-anim .rov-cj-c {
+  animation: rov-cj-cuerpo 1s ease-in-out 1.2s forwards;
+}
+.rov-anim .rov-cj-t {
+  animation: rov-cj-tapa 1s ease-in-out 1.2s forwards;
+}
+.rov-anim .rov-cj-m::before {
+  animation: rov-cj-ml 1.1s ease-in-out 1.2s forwards;
+}
+.rov-anim .rov-cj-m::after {
+  animation: rov-cj-mr 1.1s ease-in-out 1.2s forwards;
+}
+.rov-anim :is(.rov-fi, .rov-caja, .rov-cj-c, .rov-cj-t) {
+  will-change: transform, opacity;
+}
+@keyframes rov-img2 {
+  0%,
+  99% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes rov-img1 {
+  0%,
+  35% {
+    transform: translate(-50%, -25%) rotate(0);
+  }
+  12.5% {
+    transform: translate(-50%, -25%) translateY(25%) rotate(20deg);
+  }
+  25% {
+    transform: translate(-50%, -25%) translateY(-15%) rotate(0);
+  }
+  45%,
+  85% {
+    transform: translate(-50%, -100%);
+  }
+  92%,
+  100% {
+    transform: translate(-50%, -50%) scale(1.75);
+  }
+}
+@keyframes rov-cj-fin {
+  0% {
+    transform: translateY(25%);
+    opacity: 1;
+  }
+  20%,
+  80% {
+    transform: translateY(48%);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(48%) scale(0.2);
+    opacity: 0;
+  }
+}
+@keyframes rov-cj-cuerpo {
+  0%,
+  70% {
+    transform: rotate(0);
+  }
+  25% {
+    transform: translateY(25%) rotate(20deg);
+  }
+  50% {
+    transform: translateY(-15%) rotate(0);
+  }
+}
+@keyframes rov-cj-tapa {
+  0%,
+  42% {
+    transform: translate(-50%) rotate(0);
+  }
+  60% {
+    transform: translate(-85%, -230%) rotate(-25deg);
+  }
+  90%,
+  100% {
+    transform: translate(-119%, 225%) rotate(-70deg);
+  }
+}
+@keyframes rov-cj-ml {
+  0%,
+  90%,
+  100% {
+    transform: translate(-100%) rotate(0) skew(10deg, 10deg);
+  }
+  50%,
+  75% {
+    transform: translate(-50%, -15%) rotate(45deg) skew(10deg, 10deg);
+  }
+}
+@keyframes rov-cj-mr {
+  0%,
+  50%,
+  75% {
+    transform: translate(0) rotate(90deg) skew(10deg, 10deg);
+  }
+  90%,
+  100% {
+    transform: translate(-50%, -15%) rotate(45deg) skew(10deg, 10deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rov-ft,
+  .rov-cand {
+    transition: none !important;
+  }
+}
+.rov-tag {
+  position: absolute;
+  z-index: 6;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -60%);
+  background: var(--rv);
+  color: #fff;
+  border-radius: 4px;
+  padding: 3px 8px;
+  font: 700 11.5px/1.2 'DM Sans', Arial, sans-serif;
+  white-space: nowrap;
+}
+.rov-tag s {
+  font-weight: 400;
+  opacity: 0.9;
+}
+.rov-rg p {
+  margin: 7px 0 0;
+  font: 400 13px/1.3 'DM Sans', Arial, sans-serif;
+  color: #222;
+}
+/* Candado: se va con una transición al abrirse; el rayado gris pasa al fondo claro */
+.rov-cand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  padding: 16px 4px 10px;
+  font: 700 13px/1.15 'DM Sans', Arial, sans-serif;
+  color: #222;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s 0.2s;
+}
+.rov-rg.lock .rov-ft {
+  border-color: #333;
+  background: repeating-linear-gradient(135deg, #e6e6e6 0 7px, #f4f4f4 7px 14px);
+}
+.rov-rg.lock .rov-fi {
+  opacity: 0;
+}
+.rov-rg.lock .rov-cand {
+  opacity: 1;
+  transition: none;
+}
+.rov-rg.lock p {
+  color: #777;
+}
+
+/* ---------- Botón de compra, medios de pago, testimonios y acordeones ---------- */
+.rov-acciones {
+  margin: 18px 0 0;
+}
+.rov-comprar {
+  display: block;
+  width: 100%;
+  height: 58px;
+  margin: 4px 0 0;
+  padding: 0 32px;
+  border: 0;
+  border-radius: 41px;
+  background: var(--rv);
+  color: #fff;
+  font: 700 18.7px/1 'DM Sans', Arial, sans-serif;
+  letter-spacing: 0.6px;
+  transition: background 0.2s;
+}
+.rov-comprar:hover {
+  background: #34533f;
+}
+.rov-comprar[disabled],
+.rov-comprar.rov-cargando {
+  opacity: 0.6;
+  cursor: default;
+}
+.rov-pagos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  height: 24px;
+  overflow: hidden;
+  margin: 14px 0 4px;
+}
+.rov-pagos img {
+  height: 24px;
+  width: auto;
+}
+.rov-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 14px 0 24px;
+}
+.rov-fl {
+  background: none;
+  border: 0;
+  padding: 6px;
+  color: #555;
+  line-height: 0;
+}
+.rov-fl:hover {
+  color: #111;
+}
+.rov-dots {
+  display: flex;
+  gap: 10px;
+}
+.rov-dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #d0d0d0;
+}
+.rov-dots i.on {
+  background: #555;
+}
+.rov-tes {
+  margin: 22px 0 6px;
+  font-family: 'DM Sans', Arial, sans-serif;
+}
+.rov-tes-v {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.rov-tes-v::-webkit-scrollbar {
+  display: none;
+}
+.rov-tes figure {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  margin: 0;
+  padding: 0 16px;
+}
+.rov-tes blockquote {
+  margin: 10px 0 8px;
+  font: 400 16px/24px 'DM Sans', Arial, sans-serif;
+  color: rgba(0, 0, 0, 0.9);
+}
+.rov-tes figcaption {
+  font: 400 14px 'DM Sans', Arial, sans-serif;
+  color: #777;
+}
+.rov-tes .rov-nav {
+  margin: 12px 0 8px;
+}
+.rov-acc {
+  font-family: 'DM Sans', Arial, sans-serif;
+  margin: 0 0 12px;
+}
+.rov-acc details {
+  border-bottom: 1px solid #e3e3e3;
+}
+.rov-acc summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 17px 0;
+  cursor: pointer;
+  list-style: none;
+  font: 600 16px/1.3 'Instrument Sans', Arial, sans-serif;
+  color: #111;
+}
+.rov-acc summary::-webkit-details-marker {
+  display: none;
+}
+.rov-acc summary span {
+  flex: 1;
+}
+.rov-acc summary .rov-ic:last-child {
+  transition: transform 0.2s;
+}
+.rov-acc details[open] summary .rov-ic:last-child {
+  transform: rotate(45deg);
+}
+.rov-acc-tx {
+  margin: 0 0 16px 36px;
+  font: 400 15px/23px 'DM Sans', Arial, sans-serif;
+  color: rgba(0, 0, 0, 0.85);
+}
+.rov-acc-tx p {
+  margin: 0 0 10px;
+}
+.rov-acc-tx p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- Barra fija y volver arriba ---------- */
+.rov-fijo {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #fff;
+  box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.12);
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+  transform: translateY(110%);
+  visibility: hidden;
+  transition: transform 0.25s, visibility 0s 0.25s;
+  font-family: 'DM Sans', Arial, sans-serif;
+}
+.rov-fijo.on {
+  transform: none;
+  visibility: visible;
+  transition: transform 0.25s;
+}
+.rov-fj-t {
+  min-width: 0;
+}
+.rov-fj-t > b {
+  display: block;
+  font: 600 16px/1.2 'Instrument Sans', Arial, sans-serif;
+  color: #111;
+}
+.rov-fj-t span {
+  font: 700 15px 'DM Sans', Arial, sans-serif;
+  color: var(--rv);
+}
+.rov-fj-t s {
+  font-weight: 400;
+  color: #555;
+}
+.rov-fj-b {
+  flex: none;
+}
+.rov-arriba {
+  position: fixed;
+  right: 16px;
+  bottom: 92px;
+  z-index: 90;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--rv);
+  color: #fff;
+  display: none;
+  place-items: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+.rov-arriba.on {
+  display: grid;
+}
+@media (min-width: 768px) {
+  .rov-fijo {
+    padding: 12px max(24px, calc(50% - 560px));
+  }
+  .rov-fj-b {
+    min-width: 220px;
+  }
+}

@@ -1,0 +1,38 @@
+{% comment %}
+  Versión mínima: la tienda no tiene catálogo diseñado (es landing + ficha + carrito). Queda para que el tema sea válido.
+{% endcomment %}
+
+<div class="rov-pagina">
+  <h1>{{ collection.title }}</h1>
+
+  {% paginate collection.products by 24 %}
+    <ul class="rov-lista-min">
+      {% for product in collection.products %}
+        <li>
+          <a href="{{ product.url }}">
+            {% if product.featured_image %}
+              {{ product.featured_image | image_url: width: 480 | image_tag: loading: 'lazy', sizes: '(min-width:768px) 240px, 50vw', widths: '240, 480' }}
+            {% endif %}
+            <span>{{ product.title }}</span>
+            <b>{% render 'plata', cents: product.price %}</b>
+          </a>
+        </li>
+      {% else %}
+        <li>{{ 'collections.empty' | t }}</li>
+      {% endfor %}
+    </ul>
+
+    {% if paginate.pages > 1 %}
+      {% assign pag_ant = 'general.pagination_previous' | t %}
+      {% assign pag_sig = 'general.pagination_next' | t %}
+      <nav class="rov-pag">{{ paginate | default_pagination: previous: pag_ant, next: pag_sig }}</nav>
+    {% endif %}
+  {% endpaginate %}
+</div>
+
+{% schema %}
+{
+  "name": "Colección",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,112 @@
+{% comment %}
+  Preguntas frecuentes: bloque verde con una ola animada arriba y otra abajo. Desplegables nativos (details).
+{% endcomment %}
+
+{%- unless template.name == 'product' -%}
+  {{ 'secciones.css' | asset_url | stylesheet_tag }}
+{%- endunless -%}
+
+{%- if section.blocks.size > 0 -%}
+  <div class="rov-abajo">
+    <section class="rov-verde rov-faq">
+      {%- assign ola_a = section.id | append: '-a' -%}
+      {%- assign ola_b = section.id | append: '-b' -%}
+      {%- render 'rov-ola', id: ola_a -%}
+      <div class="rov-in">
+        {%- if section.settings.title != blank -%}
+          <h2>{{ section.settings.title }}</h2>
+        {%- endif -%}
+        {%- for block in section.blocks -%}
+          <details {{ block.shopify_attributes }}>
+            <summary>
+              {%- render 'rov-icono', icono: block.settings.icon, size: 28 -%}
+              <span>{{ block.settings.question }}</span>
+              {%- render 'rov-icono', icono: 'mas', size: 18 -%}
+            </summary>
+            <div class="rov-faq-r">{{ block.settings.answer }}</div>
+          </details>
+        {%- endfor -%}
+      </div>
+      {%- render 'rov-ola', id: ola_b, abajo: true -%}
+    </section>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Preguntas frecuentes",
+  "max_blocks": 20,
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Título",
+      "default": "Preguntas frecuentes"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "pregunta",
+      "name": "Pregunta",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Ícono",
+          "options": [
+            {
+              "value": "escudo",
+              "label": "Escudo"
+            },
+            {
+              "value": "ojo",
+              "label": "Ojo"
+            },
+            {
+              "value": "lapiz",
+              "label": "Lápiz"
+            },
+            {
+              "value": "mano",
+              "label": "Mano"
+            },
+            {
+              "value": "capas",
+              "label": "Capas"
+            },
+            {
+              "value": "diamante",
+              "label": "Diamante"
+            },
+            {
+              "value": "corazon",
+              "label": "Corazón"
+            },
+            {
+              "value": "camion",
+              "label": "Camión"
+            }
+          ],
+          "default": "escudo"
+        },
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Pregunta",
+          "default": "Pregunta"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Respuesta"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Preguntas frecuentes"
+    }
+  ]
+}
+{% endschema %}

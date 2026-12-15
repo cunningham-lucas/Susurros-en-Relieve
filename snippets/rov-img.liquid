@@ -1,0 +1,60 @@
+{% doc %}
+  Imagen de la plantilla. Si hay una imagen subida a Shopify, usa esa (con sus tamaños); si no, la dirección externa.
+  Las direcciones de la biblioteca de medios de Tiendanube (…/webp/1024.webp) traen también la versión de 640 px
+  (y la de 1254 con `grande`), como en la versión original.
+
+  @param {image} [image] - Imagen subida a Shopify
+  @param {string} [url] - Dirección externa, si no hay imagen subida
+  @param {string} [alt] - Texto alternativo
+  @param {number} [width] - Ancho declarado
+  @param {number} [height] - Alto declarado
+  @param {string} [sizes] - Atributo sizes
+  @param {string} [loading] - lazy (por defecto) o eager
+  @param {string} [fetchpriority] - high para la imagen principal de la página
+  @param {boolean} [grande] - La dirección externa tiene versión de 1254 px
+  @param {string} [anim] - Dirección de la versión animada (WebP): theme.js la pide cuando la imagen se acerca a la pantalla
+
+  @example
+  {% render 'rov-img', image: section.settings.image, url: section.settings.image_url, alt: section.settings.alt, width: 1024, height: 1024 %}
+{% enddoc %}
+
+{%- liquid
+  assign loading = loading | default: 'lazy'
+  assign sizes = sizes | default: '100vw'
+  assign width = width | default: 1024
+  assign height = height | default: 1024
+-%}
+{%- if image != blank -%}
+  {%- assign img_alt = alt | default: image.alt -%}
+  <img
+    src="{{ image | image_url: width: 1024 }}"
+    srcset="{{ image | image_url: width: 480 }} 480w, {{ image | image_url: width: 640 }} 640w, {{ image | image_url: width: 1024 }} 1024w, {{ image | image_url: width: 1500 }} 1500w"
+    sizes="{{ sizes }}"
+    alt="{{ img_alt | escape }}"
+    width="{{ image.width }}"
+    height="{{ image.height }}"
+    loading="{{ loading }}"
+    decoding="async"
+    {% if fetchpriority %}fetchpriority="{{ fetchpriority }}"{% endif %}
+    {% if anim != blank %}data-anim="{{ anim | escape }}"{% endif %}
+  >
+{%- elsif url != blank -%}
+  {%- assign img_srcset = '' -%}
+  {%- if url contains '/webp/1024.webp' -%}
+    {%- assign img_base = url | remove: '1024.webp' -%}
+    {%- capture img_srcset -%}
+      {{ img_base }}640.webp 640w, {{ img_base }}1024.webp 1024w{% if grande %}, {{ img_base }}1254.webp 1254w{% endif %}
+    {%- endcapture -%}
+  {%- endif -%}
+  <img
+    src="{{ url | escape }}"
+    {% if img_srcset != '' %}srcset="{{ img_srcset | strip | escape }}" sizes="{{ sizes }}"{% endif %}
+    alt="{{ alt | escape }}"
+    width="{{ width }}"
+    height="{{ height }}"
+    loading="{{ loading }}"
+    decoding="async"
+    {% if fetchpriority %}fetchpriority="{{ fetchpriority }}"{% endif %}
+    {% if anim != blank %}data-anim="{{ anim | escape }}"{% endif %}
+  >
+{%- endif -%}

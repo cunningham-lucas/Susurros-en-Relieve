@@ -1,0 +1,31 @@
+{% doc %}
+  Precio en pesos argentinos, sin decimales y con punto de miles: $99.900.
+  No usa el formato de moneda de la tienda.
+
+  @param {number} cents - Importe en centavos (como variant.price)
+
+  @example
+  {% render 'plata', cents: variant.price %}
+{% enddoc %}
+
+{%- liquid
+  assign plata_pesos = cents | default: 0 | divided_by: 100.0 | round
+  assign plata_signo = ''
+  if plata_pesos < 0
+    assign plata_signo = '-'
+    assign plata_pesos = plata_pesos | abs
+  endif
+  assign plata_resto = plata_pesos | append: ''
+  assign plata_salida = ''
+  for plata_i in (1..6)
+    if plata_resto.size > 3
+      assign plata_corte = plata_resto.size | minus: 3
+      assign plata_grupo = plata_resto | slice: plata_corte, 3
+      assign plata_salida = '.' | append: plata_grupo | append: plata_salida
+      assign plata_resto = plata_resto | slice: 0, plata_corte
+    else
+      break
+    endif
+  endfor
+-%}
+{{- plata_signo -}}${{- plata_resto -}}{{- plata_salida -}}

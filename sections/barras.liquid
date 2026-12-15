@@ -1,0 +1,147 @@
+{% comment %}
+  Barras de arriba: cuenta regresiva negra (cada número en una cajita verde) y promo verde en marquesina.
+  La cuenta es contra una fecha fija, igual para todos; al llegar a cero la barra negra se oculta sola.
+{% endcomment %}
+
+{%- liquid
+  assign fin = section.settings.end_date | strip
+  assign fin_s = fin | date: '%s' | plus: 0
+  assign ahora_s = 'now' | date: '%s' | plus: 0
+  assign ver_cuenta = section.settings.show_countdown
+  if fin == blank
+    assign ver_cuenta = false
+  elsif fin_s > 0 and fin_s <= ahora_s
+    assign ver_cuenta = false
+  endif
+-%}
+
+<div class="rov-barras">
+  {%- if ver_cuenta -%}
+    <script>
+      if (!(Date.parse({{ fin | json }}) > Date.now())) document.documentElement.classList.add('rov-fin');
+    </script>
+    <div class="rov-cuenta" role="timer" aria-label="{{ section.settings.countdown_aria | escape }}" data-rov-cuenta="{{ fin | escape }}">
+      <span class="rov-ct">
+        {%- if section.settings.countdown_emoji != blank -%}
+          <span aria-hidden="true">{{ section.settings.countdown_emoji }}</span>
+        {% endif -%}
+        {{ section.settings.countdown_title }}
+      </span>
+      <span class="rov-dgs">
+        <span class="rov-dg"><b data-u="d">00</b><i>{{ section.settings.label_days }}</i></span>
+        <span class="rov-dg"><b data-u="h">00</b><i>{{ section.settings.label_hours }}</i></span>
+        <span class="rov-dg"><b data-u="m">00</b><i>{{ section.settings.label_minutes }}</i></span>
+        <span class="rov-dg"><b data-u="s">00</b><i>{{ section.settings.label_seconds }}</i></span>
+      </span>
+    </div>
+  {%- endif -%}
+
+  {%- if section.settings.show_promo and section.settings.promo_text != blank -%}
+    <div class="rov-promo">
+      <p class="rov-sr">{{ section.settings.promo_text_sr | default: section.settings.promo_text }}</p>
+      <div class="rov-cinta" aria-hidden="true" data-rov-bucle="{{ section.settings.promo_speed }}">
+        <div>
+          <span>
+            {%- render 'rov-icono', icono: 'regalo', size: 19 -%}
+            {{- section.settings.promo_text -}}
+          </span>
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Barras de promo",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Cuenta regresiva"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_countdown",
+      "label": "Mostrar la cuenta regresiva",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "end_date",
+      "label": "Fin de la oferta",
+      "info": "Fecha y hora con la zona de Argentina (-03:00). Ejemplo: 2026-12-25T00:00:00-03:00. Al llegar a cero la barra negra se oculta.",
+      "default": "2026-12-25T00:00:00-03:00"
+    },
+    {
+      "type": "text",
+      "id": "countdown_emoji",
+      "label": "Emoji del título",
+      "default": "🎄"
+    },
+    {
+      "type": "text",
+      "id": "countdown_title",
+      "label": "Título",
+      "default": "OFERTA DE NAVIDAD TERMINA EN:"
+    },
+    {
+      "type": "text",
+      "id": "countdown_aria",
+      "label": "Descripción para lectores de pantalla",
+      "default": "Tiempo que falta para que termine la oferta de Navidad"
+    },
+    {
+      "type": "text",
+      "id": "label_days",
+      "label": "Leyenda: días",
+      "default": "Días"
+    },
+    {
+      "type": "text",
+      "id": "label_hours",
+      "label": "Leyenda: horas",
+      "default": "Horas"
+    },
+    {
+      "type": "text",
+      "id": "label_minutes",
+      "label": "Leyenda: minutos",
+      "default": "Min"
+    },
+    {
+      "type": "text",
+      "id": "label_seconds",
+      "label": "Leyenda: segundos",
+      "default": "Seg"
+    },
+    {
+      "type": "header",
+      "content": "Promo en marquesina"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_promo",
+      "label": "Mostrar la barra verde",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "promo_text",
+      "label": "Texto que corre",
+      "default": "HASTA 40 % OFF + REGALOS GRATIS"
+    },
+    {
+      "type": "text",
+      "id": "promo_text_sr",
+      "label": "El mismo texto, para lectores de pantalla",
+      "default": "Hasta 40 % off y regalos gratis"
+    },
+    {
+      "type": "number",
+      "id": "promo_speed",
+      "label": "Velocidad (píxeles por segundo)",
+      "default": 61.5
+    }
+  ]
+}
+{% endschema %}

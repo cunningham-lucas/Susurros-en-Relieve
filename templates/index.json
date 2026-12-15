@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "landing": {
+      "type": "hero-landing",
+      "settings": {
+        "product": "embosador-personalizado"
+      }
+    }
+  },
+  "order": [
+    "landing"
+  ]
+}

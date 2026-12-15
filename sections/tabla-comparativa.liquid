@@ -1,0 +1,124 @@
+{% comment %}
+  Tabla comparativa: columna verde con el logo de la tienda y tildes, contra «Otros» con cruces.
+  El logo se pinta de blanco con un filtro: tiene que ser un logo sin fondo.
+{% endcomment %}
+
+{%- unless template.name == 'product' -%}
+  {{ 'secciones.css' | asset_url | stylesheet_tag }}
+{%- endunless -%}
+
+{%- liquid
+  assign logo = section.settings.logo | default: settings.logo
+  assign logo_url = section.settings.logo_url | default: settings.logo_url
+-%}
+
+{%- if section.blocks.size > 0 -%}
+  <div class="rov-abajo">
+    <section class="rov-s rov-tabla">
+      {%- if section.settings.title != blank -%}
+        <h2>{{ section.settings.title }}</h2>
+      {%- endif -%}
+      {%- if section.settings.subtitle != blank -%}
+        <p class="rov-baj">{{ section.settings.subtitle }}</p>
+      {%- endif -%}
+      <div class="rov-tb" role="table" aria-label="{{ section.settings.aria_label | escape }}">
+        <div class="rov-tb-h" role="row">
+          <span role="columnheader"></span>
+          <span role="columnheader" class="rov-tb-n">
+            {%- if logo != blank -%}
+              <img
+                src="{{ logo | image_url: width: 240 }}"
+                alt="{{ shop.name | escape }}"
+                width="120"
+                height="{{ 120 | divided_by: logo.aspect_ratio | round }}"
+                loading="lazy"
+              >
+            {%- elsif logo_url != blank -%}
+              <img
+                src="{{ logo_url | escape }}"
+                alt="{{ shop.name | escape }}"
+                width="120"
+                height="72"
+                loading="lazy"
+                data-ser-respaldo-texto="{{ shop.name | escape }}"
+              >
+            {%- else -%}
+              {{ shop.name }}
+            {%- endif -%}
+          </span>
+          <span role="columnheader">{{ section.settings.others_label }}</span>
+        </div>
+        {%- for block in section.blocks -%}
+          <div class="rov-tb-f" role="row" {{ block.shopify_attributes }}>
+            <span role="rowheader">{{ block.settings.text }}</span>
+            <span role="cell" class="rov-tb-n" aria-label="Sí">{%- render 'rov-icono', icono: 'si', size: 22 -%}</span>
+            <span role="cell" aria-label="No">{%- render 'rov-icono', icono: 'no', size: 20 -%}</span>
+          </div>
+        {%- endfor -%}
+      </div>
+    </section>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Tabla comparativa",
+  "max_blocks": 10,
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Título",
+      "default": "La diferencia entre marcar un libro y hacerlo tuyo"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Bajada",
+      "default": "El regalo que hace tuyo cada libro, sin dañar una sola página"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo de la columna verde",
+      "info": "Vacío: el logo del tema. Tiene que ser sin fondo (se pinta de blanco)."
+    },
+    {
+      "type": "text",
+      "id": "logo_url",
+      "label": "Logo: dirección externa"
+    },
+    {
+      "type": "text",
+      "id": "others_label",
+      "label": "Título de la otra columna",
+      "default": "Otros"
+    },
+    {
+      "type": "text",
+      "id": "aria_label",
+      "label": "Nombre de la tabla para lectores de pantalla",
+      "default": "Susurros en Relieve contra otros"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "fila",
+      "name": "Fila",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Texto",
+          "default": "Para siempre"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Tabla comparativa"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,379 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Susurros - tipo Rovemira",
+    "theme_version": "0.1.0",
+    "theme_author": "Susurros en Relieve",
+    "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
+    "theme_support_url": "https://support.shopify.com/"
+  },
+  {
+    "name": "Marca",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo",
+        "info": "Si está vacío se usa la dirección de abajo; si las dos están vacías, el nombre de la tienda."
+      },
+      {
+        "type": "text",
+        "id": "logo_url",
+        "label": "Logo: dirección externa (opcional)",
+        "default": "https://dcdn-us.mitiendanube.com/stores/008/442/578/media/09ee52d1-susurros-logo-libro-radiante-v2/avif/760.avif"
+      },
+      {
+        "type": "range",
+        "id": "logo_height",
+        "label": "Alto del logo en el encabezado",
+        "min": 40,
+        "max": 100,
+        "step": 2,
+        "unit": "px",
+        "default": 80
+      },
+      {
+        "type": "color",
+        "id": "color_brand",
+        "label": "Verde de marca",
+        "default": "#40634F"
+      },
+      {
+        "type": "color",
+        "id": "color_brand_light",
+        "label": "Verde claro (tarjeta elegida)",
+        "default": "#EEF4F1"
+      },
+      {
+        "type": "color",
+        "id": "color_header_bg",
+        "label": "Fondo del encabezado",
+        "default": "#FEFDF8"
+      }
+    ]
+  },
+  {
+    "name": "Producto y precios",
+    "settings": [
+      {
+        "type": "product",
+        "id": "main_product",
+        "label": "Producto principal (embosador)",
+        "info": "A este producto llevan la landing y el carrito vacío. El carrito lo reconoce como embosador para la barra de la promo y los regalos."
+      },
+      {
+        "type": "range",
+        "id": "transfer_discount_percent",
+        "label": "Descuento con transferencia",
+        "info": "Solo informativo: Shopify no descuenta por medio de pago sin una app. Con 0 no se muestra.",
+        "min": 0,
+        "max": 30,
+        "step": 1,
+        "unit": "%",
+        "default": 10
+      },
+      {
+        "type": "range",
+        "id": "installments",
+        "label": "Cuotas sin interés",
+        "info": "Con 1 no se muestra el texto de cuotas.",
+        "min": 1,
+        "max": 12,
+        "step": 1,
+        "default": 3
+      },
+      {
+        "type": "text",
+        "id": "design_thumb_url_pattern",
+        "label": "Miniaturas de los diseños: patrón de dirección",
+        "info": "[codigo] se reemplaza por el código del diseño (o por su archivo, si el catálogo indica uno).",
+        "default": "https://sellos-susurros.pages.dev/miniaturas/[codigo].png"
+      },
+      {
+        "type": "text",
+        "id": "design_logo_url_pattern",
+        "label": "Dibujo de los diseños (carrito): patrón de dirección",
+        "default": "https://sellos-susurros.pages.dev/logos/[codigo].svg"
+      }
+    ]
+  },
+  {
+    "name": "Regalos y Pack regalo",
+    "settings": [
+      {
+        "type": "text",
+        "id": "embosser_tag",
+        "label": "Etiqueta de producto que también cuenta como embosador",
+        "default": "embosador"
+      },
+      {
+        "type": "text",
+        "id": "gift_1_name",
+        "label": "Regalo 1: nombre",
+        "default": "25 stickers dorados"
+      },
+      {
+        "type": "image_picker",
+        "id": "gift_1_image",
+        "label": "Regalo 1: foto (carrito)"
+      },
+      {
+        "type": "text",
+        "id": "gift_1_image_url",
+        "label": "Regalo 1: foto, dirección externa",
+        "default": "https://dcdn-us.mitiendanube.com/stores/008/442/578/media/4c20a711-regalo-25-stickers-dorados/webp/176.webp"
+      },
+      {
+        "type": "text",
+        "id": "gift_2_name",
+        "label": "Regalo 2: nombre",
+        "default": "Estuche de viaje"
+      },
+      {
+        "type": "image_picker",
+        "id": "gift_2_image",
+        "label": "Regalo 2: foto (carrito)"
+      },
+      {
+        "type": "text",
+        "id": "gift_2_image_url",
+        "label": "Regalo 2: foto, dirección externa",
+        "default": "https://dcdn-us.mitiendanube.com/stores/008/442/578/media/633c21b0-incluido-gratis-480/webp/240.webp"
+      },
+      {
+        "type": "header",
+        "content": "Pack regalo"
+      },
+      {
+        "type": "text",
+        "id": "pack_variant_title",
+        "label": "Nombre exacto de la variante del Pack",
+        "default": "Pack regalo"
+      },
+      {
+        "type": "text",
+        "id": "author_variant_title",
+        "label": "Nombre exacto de la variante de Autor",
+        "info": "El Pack trae el embosador de esta edición.",
+        "default": "Embosador de Autor"
+      },
+      {
+        "type": "number",
+        "id": "gift_card_value",
+        "label": "Valor de la gift card del Pack (pesos)",
+        "default": 30000
+      },
+      {
+        "type": "text",
+        "id": "pack_description",
+        "label": "Qué trae el Pack (línea del carrito)",
+        "info": "[gift_card] se reemplaza por el valor de la gift card.",
+        "default": "Embosador de Autor + 75 stickers dorados + gift card de regalo de [gift_card]"
+      },
+      {
+        "type": "checkbox",
+        "id": "cart_pack_rows",
+        "label": "Carrito: mostrar el Pack en tres filas",
+        "info": "Embosador de Autor, stickers y gift card. Los importes salen de las variantes: stickers = Pack − de Autor. Sigue siendo una sola línea del pedido.",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "pack_stickers_name",
+        "label": "Pack: nombre de la fila de stickers",
+        "default": "75 stickers dorados"
+      },
+      {
+        "type": "text",
+        "id": "pack_gift_card_name",
+        "label": "Pack: nombre de la fila de la gift card",
+        "info": "[gift_card] se reemplaza por el valor.",
+        "default": "Gift card de [gift_card]"
+      },
+      {
+        "type": "image_picker",
+        "id": "gift_card_image",
+        "label": "Foto de la gift card"
+      },
+      {
+        "type": "text",
+        "id": "gift_card_image_url",
+        "label": "Foto de la gift card, dirección externa",
+        "default": "https://dcdn-us.mitiendanube.com/stores/008/442/578/products/gift-card-961e7036edf1ed686117954438860928-240-0.webp"
+      }
+    ]
+  },
+  {
+    "name": "Carrito",
+    "settings": [
+      {
+        "type": "text",
+        "id": "promo_name",
+        "label": "Nombre de la promo en la barra de metas",
+        "default": "Promo de Navidad"
+      },
+      {
+        "type": "text",
+        "id": "cart_goal_gift_label",
+        "label": "Nombre de la meta de regalo",
+        "default": "Regalo"
+      },
+      {
+        "type": "text",
+        "id": "cart_empty_text",
+        "label": "Carrito vacío",
+        "default": "El carrito de compras está vacío."
+      },
+      {
+        "type": "text",
+        "id": "cart_msg_done",
+        "label": "Barra de metas, con embosador: texto",
+        "default": "Desbloqueaste"
+      },
+      {
+        "type": "text",
+        "id": "cart_msg_done_bold",
+        "label": "Barra de metas, con embosador: texto en negrita",
+        "info": "[promo] se reemplaza por el nombre de la promo.",
+        "default": "[promo] + regalo"
+      },
+      {
+        "type": "text",
+        "id": "cart_msg_pending",
+        "label": "Barra de metas, sin embosador: texto",
+        "default": "Sumá un embosador y llevate"
+      },
+      {
+        "type": "text",
+        "id": "cart_msg_pending_bold",
+        "label": "Barra de metas, sin embosador: texto en negrita",
+        "default": "25 stickers de regalo"
+      },
+      {
+        "type": "text",
+        "id": "cart_gifts_title",
+        "label": "Título de la fila de regalos",
+        "default": "+ Regalos incluidos"
+      },
+      {
+        "type": "header",
+        "content": "Botones del pie"
+      },
+      {
+        "type": "text",
+        "id": "checkout_button_label",
+        "label": "Botón de pago: texto",
+        "default": "Finalizar compra"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_transfer_button",
+        "label": "Mostrar el botón de transferencia",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "transfer_button_label",
+        "label": "Botón de transferencia: nombre del medio de pago",
+        "info": "Se muestra como «TRANSFERENCIA 10% OFF», con el porcentaje de «Producto y precios».",
+        "default": "Transferencia"
+      },
+      {
+        "type": "text",
+        "id": "transfer_checkout_url",
+        "label": "Botón de transferencia: destino",
+        "info": "Por defecto /checkout. Cuando esté la app o el enlace de descuento, poner acá su dirección (por ejemplo /discount/CODIGO?redirect=/checkout).",
+        "default": "/checkout"
+      },
+      {
+        "type": "text",
+        "id": "cart_note_shipping",
+        "label": "Nota bajo los botones: envío (solo con embosador)",
+        "default": "Envío gratis"
+      },
+      {
+        "type": "text",
+        "id": "cart_note_returns",
+        "label": "Nota bajo los botones: devolución",
+        "default": "Devolución en 90 días"
+      },
+      {
+        "type": "header",
+        "content": "Opcionales (sin producto elegido no se muestran)"
+      },
+      {
+        "type": "product",
+        "id": "warranty_product",
+        "label": "Producto «Garantía de por vida»"
+      },
+      {
+        "type": "text",
+        "id": "warranty_label",
+        "label": "Garantía: texto antes del precio",
+        "default": "Garantía de por vida por"
+      },
+      {
+        "type": "text",
+        "id": "warranty_description",
+        "label": "Garantía: línea de descripción",
+        "default": "Opcional: sumala con un toque."
+      },
+      {
+        "type": "product",
+        "id": "upsell_product",
+        "label": "Producto de «Te van a encantar»"
+      },
+      {
+        "type": "text",
+        "id": "upsell_title",
+        "label": "«Te van a encantar»: título",
+        "default": "Te van a encantar"
+      },
+      {
+        "type": "range",
+        "id": "upsell_max",
+        "label": "«Te van a encantar»: cantidad máxima de packs",
+        "min": 1,
+        "max": 10,
+        "step": 1,
+        "default": 5
+      }
+    ]
+  },
+  {
+    "name": "Contacto y legales",
+    "settings": [
+      {
+        "type": "text",
+        "id": "contact_email",
+        "label": "Mail de contacto",
+        "default": "susurrosenrelieve@gmail.com"
+      },
+      {
+        "type": "text",
+        "id": "whatsapp_label",
+        "label": "WhatsApp: número visible",
+        "default": "+54 9 221 636-8201"
+      },
+      {
+        "type": "text",
+        "id": "whatsapp_url",
+        "label": "WhatsApp: enlace",
+        "default": "https://w.app/susurrosenrelieve"
+      },
+      {
+        "type": "text",
+        "id": "arrepentimiento_label",
+        "label": "Botón de arrepentimiento: texto",
+        "default": "Botón de arrepentimiento"
+      },
+      {
+        "type": "text",
+        "id": "arrepentimiento_url",
+        "label": "Botón de arrepentimiento: destino",
+        "info": "Requisito legal en Argentina: tiene que estar visible en el pie.",
+        "default": "mailto:susurrosenrelieve@gmail.com?subject=Arrepentimiento%20de%20compra"
+      }
+    ]
+  }
+]

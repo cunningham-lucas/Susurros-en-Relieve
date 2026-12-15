@@ -1,0 +1,84 @@
+{% comment %}
+  Texto con imagen. Celular: texto centrado y debajo la imagen a todo el ancho.
+  Computadora: dos columnas (texto alineado a la izquierda e imagen de 550 x 460); con «invertir», la imagen va a la izquierda.
+  La imagen puede tener una versión animada (WebP), que se pide al acercarse a la pantalla.
+{% endcomment %}
+
+{%- unless template.name == 'product' -%}
+  {{ 'secciones.css' | asset_url | stylesheet_tag }}
+{%- endunless -%}
+
+<div class="rov-abajo">
+  <div class="rov-tm{% if section.settings.invert %} rov-tm-inv{% endif %}">
+    <section class="rov-s rov-txt">
+      {%- if section.settings.title != blank -%}
+        <h2>{{ section.settings.title }}</h2>
+      {%- endif -%}
+      {{ section.settings.text }}
+    </section>
+    {%- if section.settings.image != blank or section.settings.image_url != blank -%}
+      <figure class="rov-media">
+        {%- render 'rov-img',
+          image: section.settings.image,
+          url: section.settings.image_url,
+          alt: section.settings.image_alt,
+          width: 1024,
+          height: 1024,
+          sizes: '(min-width:768px) 550px, 100vw',
+          anim: section.settings.anim_url
+        -%}
+      </figure>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Texto con imagen",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Título",
+      "default": "Tu historia, en cada libro"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Texto"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Imagen"
+    },
+    {
+      "type": "text",
+      "id": "image_url",
+      "label": "Imagen: dirección externa"
+    },
+    {
+      "type": "text",
+      "id": "anim_url",
+      "label": "Versión animada (WebP): dirección",
+      "info": "Opcional. Reemplaza a la imagen cuando la sección se acerca a la pantalla."
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Descripción de la imagen"
+    },
+    {
+      "type": "checkbox",
+      "id": "invert",
+      "label": "Computadora: imagen a la izquierda",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "Texto con imagen"
+    }
+  ]
+}
+{% endschema %}

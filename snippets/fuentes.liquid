@@ -1,0 +1,37 @@
+{% doc %}
+  Tipografías de la plantilla, alojadas en el tema: DM Sans (texto; variable con tamaño óptico y peso) e Instrument Sans
+  (títulos; variable de peso), subconjunto latino, tomadas de los paquetes @fontsource-variable. Se precargan las dos
+  porque las usa la primera pantalla.
+
+  Licencia SIL Open Font License 1.1 (https://openfontlicense.org):
+  - DM Sans: Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)
+  - Instrument Sans: Copyright 2022 The Instrument Sans Project Authors (https://github.com/Instrument/instrument-sans)
+
+  @example
+  {% render 'fuentes' %}
+{% enddoc %}
+
+{{ 'dm-sans-latin.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+{{ 'instrument-sans-latin.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+{% style %}
+  @font-face {
+    font-family: 'DM Sans';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 100 1000;
+    src: url('{{ 'dm-sans-latin.woff2' | asset_url }}') format('woff2');
+  }
+  @font-face {
+    font-family: 'Instrument Sans';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 400 700;
+    src: url('{{ 'instrument-sans-latin.woff2' | asset_url }}') format('woff2');
+  }
+  :root {
+    --rv: {{ settings.color_brand | default: '#40634F' }};
+    --rv-cl: {{ settings.color_brand_light | default: '#EEF4F1' }};
+    --ser-header-bg: {{ settings.color_header_bg | default: '#FEFDF8' }};
+    --ser-logo-h: {{ settings.logo_height | default: 80 }}px;
+  }
+{% endstyle %}

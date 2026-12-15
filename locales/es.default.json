@@ -1,0 +1,37 @@
+{
+  "general": {
+    "404_title": "No encontramos esa página",
+    "404_text": "Puede que el enlace esté mal escrito o que la página ya no exista.",
+    "back_home": "Volver al inicio",
+    "skip_to_content": "Ir al contenido",
+    "pagination_previous": "Anterior",
+    "pagination_next": "Siguiente"
+  },
+  "blog": {
+    "article_metadata_html": "{{ date }} · {{ author }}"
+  },
+  "collections": {
+    "title": "Colecciones",
+    "empty": "Todavía no hay productos acá."
+  },
+  "gift_card": {
+    "add_to_apple_wallet": "Agregar a Apple Wallet",
+    "card": "Tarjeta de regalo",
+    "expired": "Esta tarjeta de regalo venció",
+    "expires_on": "Vence el {{ expires_on }}",
+    "use_at_checkout": "Usá este código al pagar",
+    "balance": "Saldo"
+  },
+  "password": {
+    "title": "Estamos preparando la tienda",
+    "password": "Contraseña",
+    "enter": "Entrar"
+  },
+  "search": {
+    "title": "Buscar",
+    "placeholder": "¿Qué estás buscando?",
+    "submit": "Buscar",
+    "no_results_html": "No encontramos resultados para «{{ terms }}».",
+    "results_for_html": "{{ count }} resultados para «{{ terms }}»"
+  }
+}

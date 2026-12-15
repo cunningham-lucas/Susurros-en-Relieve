@@ -1,0 +1,55 @@
+<div class="rov-pagina">
+  <h1>{{ 'search.title' | t }}</h1>
+
+  <form class="rov-form-min" action="{{ routes.search_url }}" method="get" role="search">
+    <label class="rov-sr" for="rov-buscar">{{ 'search.title' | t }}</label>
+    <input
+      id="rov-buscar"
+      type="search"
+      name="q"
+      value="{{ search.terms | escape }}"
+      placeholder="{{ 'search.placeholder' | t }}"
+    >
+    <button type="submit" class="rov-btn">{{ 'search.submit' | t }}</button>
+  </form>
+
+  {% if search.performed %}
+    {% if search.results_count == 0 %}
+      <p>{{ 'search.no_results_html' | t: terms: search.terms }}</p>
+    {% else %}
+      <p>{{ 'search.results_for_html' | t: terms: search.terms, count: search.results_count }}</p>
+
+      {% paginate search.results by 24 %}
+        <ul class="rov-lista-min">
+          {% for result in search.results %}
+            {% assign featured_image = result.featured_image | default: result.image %}
+            <li>
+              <a href="{{ result.url }}">
+                {% if featured_image %}
+                  {{ featured_image | image_url: width: 480 | image_tag: loading: 'lazy', sizes: '(min-width:768px) 240px, 50vw', widths: '240, 480' }}
+                {% endif %}
+                <span>{{ result.title }}</span>
+                {% if result.object_type == 'product' %}
+                  <b>{% render 'plata', cents: result.price %}</b>
+                {% endif %}
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+
+        {% if paginate.pages > 1 %}
+      {% assign pag_ant = 'general.pagination_previous' | t %}
+      {% assign pag_sig = 'general.pagination_next' | t %}
+          <nav class="rov-pag">{{ paginate | default_pagination: previous: pag_ant, next: pag_sig }}</nav>
+        {% endif %}
+      {% endpaginate %}
+    {% endif %}
+  {% endif %}
+</div>
+
+{% schema %}
+{
+  "name": "Búsqueda",
+  "settings": []
+}
+{% endschema %}

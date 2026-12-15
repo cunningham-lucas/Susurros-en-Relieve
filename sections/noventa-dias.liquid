@@ -1,0 +1,95 @@
+{% comment %}
+  «90 días para enamorarte»: foto, bloque verde con título, texto de la garantía y botón blanco que lleva a las ediciones.
+  Celular: foto arriba y bloque verde debajo. Computadora: la foto de fondo y el recuadro verde centrado encima.
+{% endcomment %}
+
+{%- unless template.name == 'product' -%}
+  {{ 'secciones.css' | asset_url | stylesheet_tag }}
+{%- endunless -%}
+
+<div class="rov-abajo">
+  <section class="rov-90">
+    {%- assign ola_a = section.id | append: '-a' -%}
+    {%- assign ola_b = section.id | append: '-b' -%}
+    {%- render 'rov-ola', id: ola_a -%}
+    <figure class="rov-90-f">
+      {%- render 'rov-img',
+        image: section.settings.image,
+        url: section.settings.image_url,
+        alt: section.settings.image_alt,
+        width: 1024,
+        height: 1024,
+        sizes: '100vw',
+        grande: true
+      -%}
+    </figure>
+    <div class="rov-verde rov-90-t">
+      {%- if section.settings.title != blank -%}
+        <h2>{{ section.settings.title }}</h2>
+      {%- endif -%}
+      {{ section.settings.text }}
+      {%- if section.settings.button_label != blank -%}
+        <a class="rov-btn rov-btn-bl" href="{{ section.settings.button_link | default: '#rov-ofertas' | escape }}" data-rov-ir>
+          {{- section.settings.button_label -}}
+        </a>
+      {%- endif -%}
+    </div>
+    {%- render 'rov-ola', id: ola_b, abajo: true -%}
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "90 días",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Foto"
+    },
+    {
+      "type": "text",
+      "id": "image_url",
+      "label": "Foto: dirección externa",
+      "default": "https://dcdn-us.mitiendanube.com/stores/008/442/578/media/1f51771d-chat-55e377060a48/webp/1024.webp"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Descripción de la foto",
+      "default": "Clienta sonriente que muestra su embosador en la caja de Susurros en Relieve"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Título",
+      "default": "90 días para enamorarte"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Texto",
+      "info": "Tiene que decir lo mismo que la política de cambios y devoluciones.",
+      "default": "<p>Si no te enamorás de ver tu nombre en cada libro, tenés <strong>90 días</strong> desde que recibís tu pedido para pedir el reembolso total o un cambio, con el producto en su estado original.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Botón",
+      "default": "Comprar ahora"
+    },
+    {
+      "type": "text",
+      "id": "button_link",
+      "label": "Destino del botón",
+      "info": "#rov-ofertas lleva a las tarjetas de edición de la ficha.",
+      "default": "#rov-ofertas"
+    }
+  ],
+  "presets": [
+    {
+      "name": "90 días"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,22 @@
+{% comment %}
+  Carrito lateral: un <dialog> modal. En celular ocupa toda la pantalla; en computadora es un cajón de 420 px a la derecha.
+  Se abre al agregar al carrito y con el ícono del encabezado (theme.js). El contenido es snippets/cart-contenido.liquid.
+{% endcomment %}
+
+<dialog class="rc-drawer" id="ser-cart-drawer" aria-labelledby="rc-titulo" closedby="any">
+  <div class="rc-drawer__in" data-ser-cart-section="{{ section.id }}">
+    {%- render 'cart-contenido', drawer: true -%}
+  </div>
+</dialog>
+
+{% schema %}
+{
+  "name": "Carrito lateral",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Los textos, los botones del pie y los productos opcionales se cambian en Configuración del tema > Carrito."
+    }
+  ]
+}
+{% endschema %}

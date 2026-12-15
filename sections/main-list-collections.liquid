@@ -1,0 +1,23 @@
+<div class="rov-pagina">
+  <h1>{{ 'collections.title' | t }}</h1>
+
+  <ul class="rov-lista-min">
+    {% for collection in collections %}
+      <li>
+        <a href="{{ collection.url }}">
+          {% if collection.featured_image %}
+            {{ collection.featured_image | image_url: width: 480 | image_tag: loading: 'lazy', sizes: '(min-width:768px) 240px, 50vw', widths: '240, 480' }}
+          {% endif %}
+          <span>{{ collection.title }}</span>
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+</div>
+
+{% schema %}
+{
+  "name": "Lista de colecciones",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    {% # Título, descripción y datos para compartir %}
+    {% render 'meta-tags' %}
+
+    {% # Tipografías alojadas en el tema y colores de marca %}
+    {% render 'fuentes' %}
+
+    {{ 'base.css' | asset_url | stylesheet_tag: preload: true }}
+    {%- if template.name == 'product' -%}
+      {{ 'ficha.css' | asset_url | stylesheet_tag }}
+      {{ 'secciones.css' | asset_url | stylesheet_tag }}
+    {%- endif -%}
+
+    <script>
+      window.SER = {
+        routes: {
+          cart: {{ routes.cart_url | json }},
+          cartAdd: {{ routes.cart_add_url | json }},
+          cartChange: {{ routes.cart_change_url | json }}
+        }
+      };
+    </script>
+    <script src="{{ 'theme.js' | asset_url }}" defer></script>
+
+    {{ content_for_header }}
+  </head>
+
+  <body class="ser-body template-{{ template.name }}">
+    <a class="rov-sr rov-saltar" href="#MainContent">{{ 'general.skip_to_content' | t }}</a>
+
+    {% sections 'header-group' %}
+
+    <main id="MainContent" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
+
+    {% sections 'footer-group' %}
+
+    {%- unless template.name == 'cart' -%}
+      {% section 'cart-drawer' %}
+    {%- endunless -%}
+  </body>
+</html>

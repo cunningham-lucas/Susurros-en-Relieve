@@ -1,0 +1,106 @@
+{% comment %}
+  Carrusel de videos de clientes: dos a la vista en celular y tres en computadora, flechas y un punto por posición.
+  Cada «video» es una imagen de espera más su versión animada (WebP). Al entrar no se pide nada: al acercarse a la
+  sección se piden solo los que se ven, y los demás cuando se desliza hasta ellos (theme.js).
+{% endcomment %}
+
+{%- unless template.name == 'product' -%}
+  {{ 'secciones.css' | asset_url | stylesheet_tag }}
+{%- endunless -%}
+
+{%- if section.blocks.size > 0 -%}
+  <div class="rov-abajo">
+    <section class="rov-s rov-vid" aria-roledescription="carrusel" aria-label="{{ section.settings.aria_label | escape }}" data-rov-videos>
+      {%- if section.settings.title != blank -%}
+        <h2>{{ section.settings.title }}</h2>
+      {%- endif -%}
+      <div class="rov-vid-w">
+        <div class="rov-vid-g" data-rov-vid-g>
+          {%- for block in section.blocks -%}
+            {%- liquid
+              assign espera = block.settings.poster_url
+              if block.settings.poster != blank
+                assign espera = block.settings.poster | image_url: width: 640
+              endif
+            -%}
+            <figure class="rov-v" {{ block.shopify_attributes }}>
+              {%- if espera != blank -%}
+                <img
+                  data-src="{{ espera | escape }}"
+                  {% if block.settings.anim_url != blank %}data-anim="{{ block.settings.anim_url | escape }}"{% endif %}
+                  alt="{{ block.settings.alt | escape }}"
+                  width="320"
+                  height="570"
+                  loading="lazy"
+                  decoding="async"
+                >
+              {%- endif -%}
+            </figure>
+          {%- endfor -%}
+        </div>
+        <button type="button" class="rov-vfl rov-vfl-a" data-d="-1" aria-label="Videos anteriores" disabled>
+          {%- render 'rov-icono', icono: 'izq', size: 16 -%}
+        </button>
+        <button type="button" class="rov-vfl rov-vfl-s" data-d="1" aria-label="Más videos">
+          {%- render 'rov-icono', icono: 'der', size: 16 -%}
+        </button>
+      </div>
+      <div class="rov-vid-p" data-rov-vid-p></div>
+    </section>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Videos de clientes",
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Título",
+      "default": "Amado por miles de lectores"
+    },
+    {
+      "type": "text",
+      "id": "aria_label",
+      "label": "Nombre para lectores de pantalla",
+      "default": "Videos de clientes"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "video",
+      "name": "Video",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "poster",
+          "label": "Imagen de espera (primer cuadro)"
+        },
+        {
+          "type": "text",
+          "id": "poster_url",
+          "label": "Imagen de espera: dirección externa"
+        },
+        {
+          "type": "text",
+          "id": "anim_url",
+          "label": "Animación (WebP animado): dirección",
+          "info": "Se pide recién cuando el video se ve. Vacío: queda la imagen de espera."
+        },
+        {
+          "type": "text",
+          "id": "alt",
+          "label": "Descripción"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Videos de clientes"
+    }
+  ]
+}
+{% endschema %}
