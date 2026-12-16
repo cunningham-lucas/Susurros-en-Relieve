@@ -32,6 +32,9 @@
     render 'plata', cents: gc_cents
   endcapture
 
+  # Regalo 1 (stickers): no viene con las ediciones de gift_1_no_en (p. ej. el clásico)
+  assign g1_no = settings.gift_1_no_en | downcase | strip | replace: ', ', ',' | replace: ' ,', ',' | prepend: ',' | append: ','
+  assign e1 = 0
   assign n = 0
   assign e = 0
   assign ahorro = 0
@@ -48,10 +51,18 @@
       assign ups_key = item.key
       assign ups_qty = item.quantity
     endif
+    assign item_emb = false
     if item.product.handle == main_handle
-      assign e = e | plus: item.quantity
+      assign item_emb = true
     elsif tag_emb != blank and item.product.tags contains tag_emb
+      assign item_emb = true
+    endif
+    if item_emb
       assign e = e | plus: item.quantity
+      assign item_vt = item.variant.title | downcase | strip | prepend: ',' | append: ','
+      unless g1_no contains item_vt
+        assign e1 = e1 | plus: item.quantity
+      endunless
     endif
     if item.variant.compare_at_price > item.final_price
       assign dif = item.variant.compare_at_price | minus: item.final_price | times: item.quantity
@@ -288,14 +299,18 @@
       {%- if e > 0 -%}
         <div class="rc-reg">
           <div class="rc-reg-f" aria-hidden="true">
-            {%- render 'rov-img', image: settings.gift_1_image, url: settings.gift_1_image_url, alt: '', width: 46, height: 46, sizes: '46px' -%}
+            {%- if e1 > 0 -%}
+              {%- render 'rov-img', image: settings.gift_1_image, url: settings.gift_1_image_url, alt: '', width: 46, height: 46, sizes: '46px' -%}
+            {%- endif -%}
             {%- render 'rov-img', image: settings.gift_2_image, url: settings.gift_2_image_url, alt: '', width: 46, height: 46, sizes: '46px' -%}
           </div>
           <div>
             <span class="rc-reg-t">{{ settings.cart_gifts_title }}</span>
             <span class="rc-reg-n">
-              {{- settings.gift_1_name -}}
-              {%- if settings.gift_1_name != blank and settings.gift_2_name != blank %} · {% endif -%}
+              {%- if e1 > 0 -%}
+                {{- settings.gift_1_name -}}
+                {%- if settings.gift_1_name != blank and settings.gift_2_name != blank %} · {% endif -%}
+              {%- endif -%}
               {{- settings.gift_2_name -}}
             </span>
           </div>

@@ -113,6 +113,13 @@
         "default": "25 stickers dorados"
       },
       {
+        "type": "text",
+        "id": "gift_1_no_en",
+        "label": "Regalo 1: no viene con estas ediciones",
+        "info": "Nombres de variante separados por coma. Vacío: viene con todas.",
+        "default": "Embosador clásico"
+      },
+      {
         "type": "image_picker",
         "id": "gift_1_image",
         "label": "Regalo 1: foto (carrito)"
@@ -247,7 +254,7 @@
         "type": "text",
         "id": "cart_msg_pending_bold",
         "label": "Barra de metas, sin embosador: texto en negrita",
-        "default": "25 stickers de regalo"
+        "default": "tu estuche de viaje de regalo"
       },
       {
         "type": "text",

@@ -405,8 +405,20 @@
                     capture g_plata
                       render 'plata', cents: g_cents
                     endcapture
+                    # Regalo que no viene con alguna edición (p. ej. los stickers con el clásico): candado mientras esa edición esté elegida
+                    assign no_en = block.settings.no_en | downcase | strip | replace: ', ', ',' | replace: ' ,', ','
+                    assign no_en_lista = no_en | prepend: ',' | append: ','
+                    assign actual_coma = actual_t | prepend: ',' | append: ','
+                    assign bloq = false
+                    if excl
+                      unless pack_inicial
+                        assign bloq = true
+                      endunless
+                    elsif no_en != blank and no_en_lista contains actual_coma
+                      assign bloq = true
+                    endif
                   -%}
-                  <div class="rov-rg{% if excl %} rov-ex{% unless pack_inicial %} lock{% endunless %}{% endif %}{% if g_img == blank and g_url == blank %} rov-cerrada{% endif %}" {{ block.shopify_attributes }}>
+                  <div class="rov-rg{% if excl %} rov-ex{% endif %}{% if bloq %} lock{% endif %}{% if g_img == blank and g_url == blank %} rov-cerrada{% endif %}"{% if no_en != blank and excl == false %} data-no-en="{{ no_en | escape }}"{% endif %} {{ block.shopify_attributes }}>
                     <div class="rov-ft">
                       <span class="rov-tag">
                         {{- section.settings.gift_tag }}
@@ -423,6 +435,12 @@
                           <b>{{ section.settings.lock_top }}</b>
                           {%- render 'rov-icono', icono: 'candado', size: 26 -%}
                           <b>{{ section.settings.lock_bottom }}</b>
+                        </span>
+                      {%- elsif no_en != blank -%}
+                        <span class="rov-cand">
+                          <b>{{ block.settings.candado_arriba }}</b>
+                          {%- render 'rov-icono', icono: 'candado', size: 26 -%}
+                          <b>{{ block.settings.candado_abajo }}</b>
                         </span>
                       {%- endif -%}
                     </div>
@@ -898,6 +916,24 @@
           "type": "text",
           "id": "image_url",
           "label": "Foto: dirección externa"
+        },
+        {
+          "type": "text",
+          "id": "no_en",
+          "label": "No viene con estas ediciones",
+          "info": "Nombres de variante separados por coma (p. ej. Embosador clásico). Con esa edición elegida, el regalo queda con candado."
+        },
+        {
+          "type": "text",
+          "id": "candado_arriba",
+          "label": "Candado: línea de arriba",
+          "default": "Desde"
+        },
+        {
+          "type": "text",
+          "id": "candado_abajo",
+          "label": "Candado: línea de abajo",
+          "default": "de Autor"
         },
         {
           "type": "checkbox",

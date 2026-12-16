@@ -129,15 +129,24 @@
     }
 
     /* Regalo exclusivo del Pack: con candado hasta elegir el Pack; cada vez que se abre, sale de su caja */
-    function candado(pack) {
-      var gx = reg && q('.rov-ex', reg);
-      if (!gx) return;
-      var cerrar = !pack;
-      var era = gx.classList.contains('lock');
+    function trabar(g, cerrar) {
+      var era = g.classList.contains('lock');
       if (era === cerrar) return;
-      gx.classList.toggle('lock', cerrar);
-      if (cerrar) gx.classList.remove('rov-anim');
-      else if (!quieto && !gx.classList.contains('rov-cerrada')) abrir(gx);
+      g.classList.toggle('lock', cerrar);
+      if (cerrar) g.classList.remove('rov-anim');
+      else if (!quieto && !g.classList.contains('rov-cerrada')) abrir(g);
+    }
+
+    /* Regalos que no vienen con alguna edición (data-no-en): con candado mientras esa edición esté elegida */
+    function candado(pack, titulo) {
+      if (!reg) return;
+      var gx = q('.rov-ex', reg);
+      if (gx) trabar(gx, !pack);
+      var t = (titulo || '').toLowerCase().trim();
+      Array.prototype.forEach.call(reg.querySelectorAll('[data-no-en]'), function (g) {
+        var lista = g.getAttribute('data-no-en').split(',').map(function (x) { return x.trim(); });
+        trabar(g, lista.indexOf(t) > -1);
+      });
     }
 
     function estado() {
@@ -172,7 +181,7 @@
         q('[data-rov-fj-p]', fijo).textContent = plata(v.precio);
         q('[data-rov-fj-c]', fijo).textContent = v.antes > v.precio ? plata(v.antes) : '';
       }
-      candado(!!(v && v.pack));
+      candado(!!(v && v.pack), v ? v.titulo : '');
       if (comprar) comprar.disabled = !v || !v.disponible;
       ultimo = e;
       oyentes.forEach(function (fn) {

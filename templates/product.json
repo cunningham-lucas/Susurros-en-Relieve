@@ -79,6 +79,9 @@
           "type": "regalo",
           "settings": {
             "nombre": "25 stickers dorados",
+            "no_en": "Embosador clásico",
+            "candado_arriba": "Desde",
+            "candado_abajo": "de Autor",
             "valor": 15000,
             "image_url": "https://dcdn-us.mitiendanube.com/stores/008/442/578/media/2cc8206b-chat-98e572016099/webp/240.webp",
             "exclusivo": false
