@@ -18,6 +18,7 @@
     assign es_clip = true
   endif
   assign orden = section.settings.embossers_order | remove: ' ' | split: ','
+  assign ocultos = section.settings.embossers_hidden | remove: ' ' | split: ','
 -%}
 
 {%- if es_emb or es_clip -%}
@@ -85,7 +86,7 @@
           {%- endfor -%}
         {%- endfor -%}
         {%- for product in collection.products -%}
-          {%- unless orden contains product.handle -%}
+          {%- unless orden contains product.handle or ocultos contains product.handle -%}
             <li>{%- render 'ms-tarjeta-col', product: product, vista: true -%}</li>
           {%- endunless -%}
         {%- endfor -%}
@@ -166,6 +167,12 @@
       "id": "embossers_order",
       "label": "Orden de las tarjetas (handles separados por coma)",
       "default": "sello-personalizado, embosador-de-iniciales, embosador-mitologia, embosador-zodiaco, embosador-fe, embosador-gatos, embosador-perros, embosador-otono, embosador-san-valentin"
+    },
+    {
+      "type": "text",
+      "id": "embossers_hidden",
+      "label": "No mostrar en la grilla (handles separados por coma)",
+      "default": "embosador-de-inicial-unica"
     },
     {
       "type": "header",
