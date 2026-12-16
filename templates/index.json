@@ -336,7 +336,7 @@
         "pregunta_4": {
           "type": "pregunta",
           "settings": {
-            "question": "¿Cómo lo cuido?",
+            "question": "¿Qué cuidados necesita?",
             "answer": "<p>Presioná con fuerza moderada, guardalo en un lugar seco y limpialo con un paño seco. Las primeras veces probá en un papel borrador.</p>"
           }
         },

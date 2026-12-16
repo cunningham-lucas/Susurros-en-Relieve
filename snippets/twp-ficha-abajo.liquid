@@ -21,46 +21,46 @@
     assign nom = product.title | downcase
   endif
   capture sd_items
-    echo 'Política de envíos a todo el país::Recibís tu '
+    echo 'Envíos a toda Argentina::Enviamos tu '
     echo nom
-    echo ' de Susurros en Relieve en 14 días corridos como máximo, contando fabricación y envío. Normalmente llega antes. Hacemos envíos a todo el país, para que todos puedan disfrutar de nuestro producto único. El número de seguimiento se emite apenas comienza la producción, así estás al tanto en cada paso.'
-    echo '||Garantía de 90 días - 100% de reembolso::Si no quedás completamente conforme con tu '
+    echo ' a todo el país. El plazo máximo de entrega es de 14 días corridos desde la compra e incluye tanto la fabricación como el traslado de tu pedido, aunque generalmente lo recibís antes. Una vez iniciada la producción, vas a recibir un número de seguimiento para consultar el estado de tu pedido.'
+    echo '||90 días de garantía con devolución del 100%::Queremos que estés conforme con tu compra. Por eso, si tu '
     echo nom
-    echo ' de Susurros en Relieve, podés devolverlo dentro de los 90 días desde la entrega y recibir un reembolso total o un cambio. Asegurate de que el producto esté en su estado y empaque originales. Escribile a nuestro equipo de atención al cliente desde el formulario de contacto de la web para iniciar la devolución, y te vamos a guiar paso a paso para que todo sea simple.'
+    echo ' no cumple con tus expectativas, podés solicitar un cambio o recuperar el total de lo que pagaste hasta 90 días después de recibirlo. Para gestionar la devolución, conservá el producto en su estado y empaque originales. Contactanos mediante el formulario de nuestra web y nuestro equipo te acompañará durante todo el proceso.'
   endcapture
 
-  assign q1 = '¡Crear tu diseño único es muy fácil! Elegí el diseño de tu sello, escribí tu nombre y hacé clic en "Agregar al carrito". Empezamos a fabricar tu sello al siguiente día hábil y lo despachamos apenas está listo.'
+  assign q1 = 'Elegí uno de nuestros diseños, ingresá el nombre que querés que aparezca en el sello y agregalo al carrito. El siguiente día hábil comenzamos a preparar tu pedido.'
   if tipo == 'ini'
     if ini_max == 1
-      assign q1 = '¡Es muy fácil! Elegí el diseño, el color y tu inicial en esta página, y mirá la vista previa antes de comprar. Empezamos a fabricar tu sello al siguiente día hábil y lo despachamos apenas está listo.'
+      assign q1 = 'Elegí el diseño, el color y tu inicial en esta página, y mirá la vista previa antes de comprar. El siguiente día hábil comenzamos a preparar tu pedido.'
     else
-      assign q1 = '¡Es muy fácil! Elegí el diseño, el color y tus iniciales en esta página, y mirá la vista previa antes de comprar. Empezamos a fabricar tu sello al siguiente día hábil y lo despachamos apenas está listo.'
+      assign q1 = 'Elegí el diseño, el color y tus iniciales en esta página, y mirá la vista previa antes de comprar. El siguiente día hábil comenzamos a preparar tu pedido.'
     endif
   elsif tipo == 'logo'
-    assign q1 = '¡Es muy fácil! Después de comprar, mandanos por mail una imagen de tu logo o de tu diseño, legible y de buena calidad; aceptamos cualquier formato. Empezamos a fabricar tu sello al día hábil siguiente de recibir tu imagen y lo despachamos apenas está listo.'
+    assign q1 = 'Después de comprar, mandanos por mail una imagen de tu logo o de tu diseño, legible y de buena calidad; aceptamos cualquier formato. Comenzamos a preparar tu pedido el día hábil siguiente a recibir tu imagen.'
   endif
   capture faq_items
     case tipo
       when 'clip'
-        echo '¿Cómo armo el diseño de mi clip?::¡Es muy fácil! Elegí el diseño y el color, escribí tu texto (hasta 20 caracteres) y mirá la vista previa antes de comprar. Con esos datos fabricamos tu clip.'
+        echo '¿Cómo armo el diseño de mi clip?::Elegí el diseño y el color, escribí tu texto (hasta 20 caracteres) y mirá la vista previa antes de comprar. Con esos datos fabricamos tu clip.'
         echo '||¿Con qué materiales se puede usar el clip?::Puesto en tu embosador, el clip marca hojas de libro, sobres, tarjetas, papeles gruesos y nuestros stickers. No sirve para cartón.'
         echo '||¿Cuánto tarda en llegar mi clip?::Lo recibís en 14 días corridos como máximo desde la compra, contando fabricación y envío. Normalmente llega antes.'
         echo '||¿Cómo uso y cuido mi clip para que dure mucho tiempo?::Para usarlo, sacá el clip que tenés puesto en tu embosador y poné el nuevo: se cambia en segundos, sin herramientas. Para que dure, presioná con fuerza moderada, guardalo en un lugar seco y, si se ensucia, limpialo con un paño seco. Las primeras veces, probalo en un papel borrador.'
-        echo '||¿Qué hago si mi clip llega con algún problema?::Si tu clip llega con algún problema, escribile enseguida a nuestro equipo de atención al cliente. Contanos en detalle qué pasó y, si podés, mandanos fotos. Vamos a resolverlo con vos, ya sea enviándote un reemplazo o haciéndote un reembolso según nuestra política de devolución de 90 días.'
+        echo '||¿Qué hago si mi clip llega con algún problema?::Contactanos apenas detectes el inconveniente y contanos qué problema encontraste. Si tenés la posibilidad, adjuntá algunas fotos. Nuestro equipo buscará una solución con vos, mediante un reemplazo o un reembolso, de acuerdo con nuestra política de devolución de 90 días.'
       when 'gift'
         echo '¿Dónde recibo mi tarjeta de regalo digital?::Te enviaremos tu Gift Card al correo electrónico que ingreses al finalizar la compra, dentro de las 24 horas. Podrás compartirla con quien quieras.'
-        echo '||¿Cómo puedo personalizar mi sello en relieve?::¡Crear tu sello personalizado es muy fácil! Elegí el diseño que más te guste, escribí el nombre que quieras incluir y hacé clic en «Agregar al carrito». Nos encargaremos de preparar tu sello y dejarlo listo para su envío.'
-        echo '||¿En qué materiales puedo utilizar mi sello?::Nuestro sello funciona mejor sobre papel de libros, stickers y sobres. También podés utilizarlo sobre papeles de mayor gramaje, aunque no recomendamos usarlo sobre cartón u otros materiales demasiado gruesos.'
+        echo '||¿Cómo puedo personalizar mi sello en relieve?::Elegí uno de nuestros diseños, ingresá el nombre que querés que aparezca en el sello y agregalo al carrito. El siguiente día hábil comenzamos a preparar tu pedido.'
+        echo '||¿En qué materiales puedo utilizar mi sello?::Podés utilizarlo en las hojas de tus libros, sobres y stickers. Si bien admite papeles de mayor gramaje, está diseñado principalmente para papel del grosor habitual de los libros. No recomendamos utilizarlo sobre cartón u otros materiales más gruesos.'
         echo '||¿Cuánto tarda en llegar mi sello personalizado?::Tu sello llega en 14 días corridos como máximo desde la compra, contando fabricación y envío. Normalmente llega antes.'
-        echo '||¿Cómo debo usar y cuidar mi sello?::Para prolongar la vida útil de tu sello, utilizalo sobre papeles de grosor adecuado, evitá aplicar demasiada fuerza y guardalo en un lugar limpio y seco. Si se ensucia, limpialo suavemente con un paño seco. Antes de usarlo por primera vez, te recomendamos probarlo sobre una hoja de descarte para eliminar posibles residuos de fabricación.'
-        echo '||¿Qué hago si mi sello llega con algún problema?::Si tu sello presenta algún inconveniente al recibirlo, comunicate con nosotros lo antes posible. Contanos qué sucedió y, si es posible, envianos fotos del problema. Vamos a ayudarte a encontrar una solución, ya sea mediante un reemplazo o un reembolso, según nuestra política de devoluciones de 90 días.'
+        echo '||¿Cómo debo usar y cuidar mi sello?::Antes de empezar a marcar tus libros, hacé algunas pruebas sobre papel borrador para eliminar posibles residuos de fabricación. Durante el uso, evitá ejercer demasiada presión y elegí papeles de un grosor adecuado. Guardá el sello en un espacio limpio y seco. Si necesitás limpiarlo, hacelo suavemente con un paño seco.'
+        echo '||¿Qué hago si mi sello llega con algún problema?::Contactanos apenas detectes el inconveniente y contanos qué problema encontraste. Si tenés la posibilidad, adjuntá algunas fotos. Nuestro equipo buscará una solución con vos, mediante un reemplazo o un reembolso, de acuerdo con nuestra política de devolución de 90 días.'
       else
-        echo '¿Cómo envío mi diseño personalizado para el embosador?::'
+        echo '¿Cómo personalizo mi embosador?::'
         echo q1
-        echo '||¿Con qué materiales se puede usar el embosador?::El embosador está pensado para funcionar mejor con papel de libro estándar, stickers y sobres. También se puede usar en papeles de mayor gramaje, pero no lo recomendamos para cartón ni materiales más gruesos.'
+        echo '||¿En qué tipos de papel puedo usar mi embosador?::Podés utilizarlo en las hojas de tus libros, sobres y stickers. Si bien admite papeles de mayor gramaje, está diseñado principalmente para papel del grosor habitual de los libros. No recomendamos utilizarlo sobre cartón u otros materiales más gruesos.'
         echo '||¿Cuánto tarda en llegar mi embosador personalizado?::Lo recibís en 14 días corridos como máximo desde la compra, contando fabricación y envío. Normalmente llega antes.'
-        echo '||¿Cómo uso y cuido mi embosador para que dure mucho tiempo?::Para que tu embosador dure, usalo en papel del grosor adecuado, no hagas fuerza de más y guardalo en un lugar seco y limpio. Si se ensucia, pasale suavemente un paño seco por las superficies. Las primeras veces, probalo en papel borrador para quitar cualquier residuo de fabricación.'
-        echo '||¿Qué hago si mi embosador llega con algún problema?::Si tu embosador llega con algún problema, escribile enseguida a nuestro equipo de atención al cliente. Contanos en detalle qué pasó y, si podés, mandanos fotos. Vamos a resolverlo con vos, ya sea enviándote un reemplazo o haciéndote un reembolso según nuestra política de devolución de 90 días.'
+        echo '||¿Qué cuidados necesita mi embosador?::Antes de empezar a marcar tus libros, hacé algunas pruebas sobre papel borrador para eliminar posibles residuos de fabricación. Durante el uso, evitá ejercer demasiada presión y elegí papeles de un grosor adecuado. Guardá el embosador en un espacio limpio y seco. Si necesitás limpiarlo, hacelo suavemente con un paño seco.'
+        echo '||¿Qué pasa si recibo mi embosador con algún inconveniente?::Contactanos apenas detectes el inconveniente y contanos qué problema encontraste. Si tenés la posibilidad, adjuntá algunas fotos. Nuestro equipo buscará una solución con vos, mediante un reemplazo o un reembolso, de acuerdo con nuestra política de devolución de 90 días.'
     endcase
   endcapture
 
@@ -76,9 +76,9 @@
     <div>
       <div class="ex-sd-tit">
         <svg class="ex-ic" width="35" height="35" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6.5c3-1.5 6.5-1.5 10 .5 3.5-2 7-2 10-.5v12c-3-1.5-6.5-1.5-10 .5-3.5-2-7-2-10-.5zM12 7v12"/></svg>
-        <h2 id="ex-sd-t">Transformá cada libro de tu colección en un recuerdo personalizado.</h2>
+        <h2 id="ex-sd-t">Personalizá tu biblioteca a tu manera</h2>
       </div>
-      <p>Sentí el toque cálido y nostálgico de la elegancia vintage: con cada presión, tu firma personal queda grabada en el corazón de tu colección más querida. Convertí tu biblioteca en un tesoro hecho a medida, donde cada página susurra tu nombre y te une para siempre a tus historias favoritas.</p>
+      <p>Cada biblioteca es diferente. Por eso, podés elegir un diseño que vaya con tu estilo y agregarle tu nombre. Marcá tus libros en relieve y hacé que tu colección sea un poco más personal.</p>
       {%- if foto_desc != blank -%}
         <div class="ex-sd-foto ex-sd-m"><img data-ex-src="{{ foto_desc | escape }}" alt="" width="800" height="800" loading="lazy" decoding="async"></div>
       {%- endif -%}

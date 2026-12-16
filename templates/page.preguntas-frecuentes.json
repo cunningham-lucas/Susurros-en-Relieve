@@ -30,7 +30,7 @@
         "pregunta_4": {
           "type": "pregunta",
           "settings": {
-            "question": "¿Cómo lo cuido?",
+            "question": "¿Qué cuidados necesita?",
             "answer": "<p>Presioná con fuerza moderada, guardalo en un lugar seco y limpialo con un paño seco. Las primeras veces probá en un papel borrador.</p>"
           }
         },
@@ -44,8 +44,8 @@
         "pregunta_x1": {
           "type": "pregunta",
           "settings": {
-            "question": "¿Cómo envío mi diseño personalizado para el embosador?",
-            "answer": "<p>¡Crear tu diseño único es muy fácil! Elegí el diseño de tu sello, escribí tu nombre y hacé clic en \"Agregar al carrito\". Empezamos a fabricar tu sello al siguiente día hábil y lo despachamos apenas está listo.</p>"
+            "question": "¿Cómo personalizo mi embosador?",
+            "answer": "<p>Elegí uno de nuestros diseños, ingresá el nombre que querés que aparezca en el sello y agregalo al carrito. El siguiente día hábil comenzamos a preparar tu pedido.</p>"
           }
         },
         "pregunta_x2": {
@@ -59,7 +59,7 @@
           "type": "pregunta",
           "settings": {
             "question": "¿Cuál es la política de devolución?",
-            "answer": "<p>Tenés 90 días desde que recibís tu pedido para pedir el reembolso total o un cambio. El producto tiene que estar en su estado original. Escribinos desde el <a href=\"/pages/contacto\">formulario de contacto</a> y te explicamos cómo seguir.</p>"
+            "answer": "<p>Para solicitar un cambio o la devolución del importe total, contactanos a través del <a href=\"/pages/contacto\">formulario de nuestra web</a>. Podés hacerlo hasta 90 días después de recibir tu pedido, siempre que el producto conserve su estado original. Te indicaremos cómo proceder.</p>"
           }
         }
       },

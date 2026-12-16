@@ -119,20 +119,20 @@
   assign armo_x = 'escribí el nombre que quieras incluir'
   case tipo
     when 'emb'
-      assign bullets = 'Tu firma personal en cada libro|Funciona en libros, sobres y stickers|Sin tinta, muy fácil de usar|100 % acero, dura toda la vida' | split: '|'
+      assign bullets = 'Identificá tus libros con tu propio nombre|Ideal para hojas de libros, stickers y sobres|Fácil de usar y sin necesidad de tinta|Fabricado en acero para durar toda la vida' | split: '|'
     when 'ini'
       assign armo_q = '¿Cómo armo mi sello?'
       if ini_max == 1
-        assign bullets = 'Hacelo tuyo con tu inicial|Un relieve que no se borra|Sin tinta, muy fácil de usar|100 % acero, dura toda la vida' | split: '|'
+        assign bullets = 'Hacelo tuyo con tu inicial|Un relieve que no se borra|Fácil de usar y sin necesidad de tinta|Fabricado en acero para durar toda la vida' | split: '|'
         assign armo_x = 'escribí tu inicial'
       else
-        assign bullets = 'Hacelo tuyo con tus iniciales|Un relieve que no se borra|Sin tinta, muy fácil de usar|100 % acero, dura toda la vida' | split: '|'
+        assign bullets = 'Hacelo tuyo con tus iniciales|Un relieve que no se borra|Fácil de usar y sin necesidad de tinta|Fabricado en acero para durar toda la vida' | split: '|'
         assign armo_x = 'escribí tus iniciales'
       endif
     when 'clip'
-      assign bullets = 'Un diseño nuevo para tu embosador|Se cambia en segundos, sin herramientas|Con tu nombre en el sello|100 % acero, dura toda la vida' | split: '|'
+      assign bullets = 'Un diseño nuevo para tu embosador|Se cambia en segundos, sin herramientas|Con tu nombre en el sello|Fabricado en acero para durar toda la vida' | split: '|'
     when 'logo'
-      assign bullets = 'Tu logo o tu diseño, en relieve|Para tu biblioteca, tu emprendimiento o tu marca|Sin tinta, muy fácil de usar|100 % acero, dura toda la vida' | split: '|'
+      assign bullets = 'Tu logo o tu diseño, en relieve|Para tu biblioteca, tu emprendimiento o tu marca|Fácil de usar y sin necesidad de tinta|Fabricado en acero para durar toda la vida' | split: '|'
     when 'gift'
       assign bullets = 'Llega por email dentro de las 24 horas, sin envío|El regalo ideal para un lector|Devolución en 90 días|Que elija su propio diseño' | split: '|'
     when 'stk'
@@ -141,9 +141,9 @@
       assign bullets = '' | split: '|'
   endcase
   capture armo_r
-    echo '¡Crear tu sello personalizado es muy fácil! Simplemente elegí el diseño que más te guste, '
+    echo 'Elegí uno de nuestros diseños, '
     echo armo_x
-    echo ' y hacé clic en «Agregar al carrito». Empezamos a preparar tu sello el siguiente día hábil.'
+    echo ' y agregalo al carrito. El siguiente día hábil comenzamos a preparar tu pedido.'
   endcapture
 -%}
 
@@ -569,7 +569,7 @@
           {%- elsif tipo != 'stk' -%}
             <div><svg class="ex-ic" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h12v9H2zM14 10h4l3 3v3h-7z"/><circle cx="6" cy="17.5" r="1.7"/><circle cx="17" cy="17.5" r="1.7"/></svg>Envío rápido y gratis</div>
           {%- endif -%}
-          <div><svg class="ex-ic" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>Amado por miles de lectores</div>
+          <div><svg class="ex-ic" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>Pensado para quienes disfrutan de leer</div>
           <div><svg class="ex-ic" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg>Devolución gratis en 90 días</div>
         </div>
         {%- if tipo == 'emb' or tipo == 'ini' or tipo == 'logo' -%}
@@ -683,7 +683,7 @@
     { "type": "header", "content": "Botón y regalos" },
     { "type": "text", "id": "button", "label": "Botón de compra", "default": "Agregar al carrito" },
     { "type": "text", "id": "button_sold_out", "label": "Botón sin stock", "default": "Sin stock" },
-    { "type": "text", "id": "incl_title", "label": "Título de «Incluido GRATIS»", "default": "Incluido GRATIS con cada embosador:" },
+    { "type": "text", "id": "incl_title", "label": "Título de «Incluido GRATIS»", "default": "Con tu embosador llevate GRATIS:" },
     { "type": "image_picker", "id": "incl_image", "label": "Foto de «Incluido GRATIS»" },
     {
       "type": "text",
