@@ -21,14 +21,14 @@
           "type": "linea",
           "settings": {
             "emoji": "⚡",
-            "text": "Sin tinta y nítido, listo en segundos"
+            "text": "Una marca nítida en segundos, sin usar tinta"
           }
         },
         "linea_4": {
           "type": "linea",
           "settings": {
             "emoji": "🛡️",
-            "text": "De acero, para toda la vida"
+            "text": "Fabricado en acero para durar toda la vida"
           }
         },
         "catalogo_ori": {
@@ -173,7 +173,7 @@
           "settings": {
             "icon": "corazon",
             "title": "¿Cómo personalizo mi embosador?",
-            "text": "<p>¡Crear tu sello personalizado es muy fácil! Simplemente elegí el diseño que más te guste, escribí el nombre que quieras incluir y hacé clic en «Agregar al carrito». Empezamos a preparar tu sello el siguiente día hábil.</p>"
+            "text": "<p>Elegí uno de nuestros diseños, ingresá el nombre que querés que aparezca en el sello y agregalo al carrito. El siguiente día hábil comenzamos a preparar tu pedido.</p>"
           }
         },
         "acordeon_2": {
@@ -181,7 +181,7 @@
           "settings": {
             "icon": "camion",
             "title": "Envío seguro con seguimiento",
-            "text": "<p>Hacemos envíos gratis a toda Argentina, con número de seguimiento. Lo recibís en 14 días hábiles como máximo desde la compra, contando fabricación y envío; normalmente llega antes. El seguimiento te llega apenas empieza la producción.</p>"
+            "text": "<p>El envío es gratuito a cualquier punto del país. Desde que realizás la compra, la preparación y entrega de tu sello demoran un máximo de 14 días hábiles, aunque suele llegar antes. Te enviamos el número de seguimiento cuando comienza la producción.</p>"
           }
         },
         "acordeon_3": {
@@ -189,7 +189,7 @@
           "settings": {
             "icon": "escudo",
             "title": "Garantía de 90 días",
-            "text": "<p>Tenés 90 días desde que recibís tu pedido para pedir el reembolso total o un cambio. El producto tiene que estar en su estado original. Escribinos desde el formulario de contacto y te explicamos cómo seguir.</p>"
+            "text": "<p>Para solicitar un cambio o la devolución del importe total, contactanos a través del formulario de nuestra web. Podés hacerlo hasta 90 días después de recibir tu pedido, siempre que el producto conserve su estado original. Te indicaremos cómo proceder.</p>"
           }
         }
       },
@@ -272,7 +272,7 @@
         "video_5"
       ],
       "settings": {
-        "title": "Amado por miles de lectores"
+        "title": "Pensado para quienes disfrutan de leer"
       }
     },
     "faq": {
@@ -283,7 +283,7 @@
           "settings": {
             "icon": "escudo",
             "question": "¿Daña o arruga las páginas de mis libros?",
-            "answer": "<p>No. El embosador marca la hoja en relieve, sin romperla ni mancharla: no usa tinta. Las primeras veces probalo en un papel borrador.</p>"
+            "answer": "<p>El sello genera una marca en relieve sin romper el papel ni dejar manchas, ya que funciona sin tinta. Te recomendamos practicar sobre una hoja borrador durante los primeros usos.</p>"
           }
         },
         "pregunta_2": {
@@ -299,23 +299,23 @@
           "settings": {
             "icon": "lapiz",
             "question": "¿Cómo personalizo mi sello?",
-            "answer": "<p>¡Crear tu sello personalizado es muy fácil! Simplemente elegí el diseño que más te guste, escribí el nombre que quieras incluir (hasta 20 caracteres, con mayúsculas y minúsculas) y hacé clic en «Agregar al carrito». Empezamos a preparar tu sello el siguiente día hábil.</p>"
+            "answer": "<p>Seleccioná tu diseño favorito y personalizalo con el nombre que quieras incluir. Podés usar hasta 20 caracteres, con mayúsculas y minúsculas. Agregalo al carrito y comenzaremos a preparar tu sello el siguiente día hábil.</p>"
           }
         },
         "pregunta_4": {
           "type": "pregunta",
           "settings": {
             "icon": "mano",
-            "question": "¿Es difícil de usar? ¿Necesita tinta o recambios?",
-            "answer": "<p>Es muy fácil: ponés la hoja entre las dos caras del sello y presionás. No necesita tinta ni recambios. Presioná con fuerza moderada, guardalo en un lugar seco y limpialo con un paño seco.</p>"
+            "question": "¿Cómo funciona? ¿Tengo que comprar tinta o recambios?",
+            "answer": "<p>No necesitás tinta ni repuestos. Para marcar una hoja, basta con colocarla entre las dos caras del sello y ejercer una presión moderada. Para mantenerlo en buen estado, guardalo en un lugar seco y limpialo con un paño seco.</p>"
           }
         },
         "pregunta_5": {
           "type": "pregunta",
           "settings": {
             "icon": "capas",
-            "question": "¿Sobre qué materiales puedo usarlo?",
-            "answer": "<p>El embosador está pensado para funcionar mejor con papel de libro estándar, stickers y sobres. También se puede usar en papeles de mayor gramaje, pero no lo recomendamos para cartón ni materiales más gruesos.</p>"
+            "question": "¿En qué tipos de papel puedo usar mi embosador?",
+            "answer": "<p>Podés utilizarlo en las hojas de tus libros, sobres y stickers. Si bien admite papeles de mayor gramaje, está diseñado principalmente para papel del grosor habitual de los libros. No recomendamos utilizarlo sobre cartón u otros materiales más gruesos.</p>"
           }
         },
         "pregunta_6": {
@@ -323,7 +323,7 @@
           "settings": {
             "icon": "diamante",
             "question": "¿El embosador es de metal?",
-            "answer": "<p>Sí. Es de acero y está hecho para durar toda la vida.</p>"
+            "answer": "<p>Sí. Su estructura de acero está pensada para durar toda la vida.</p>"
           }
         }
       },
