@@ -1,0 +1,26 @@
+{% doc %}
+  Íconos de las franjas verdes (beneficios y confianza), los mismos trazos de la landing tipo MiSello.
+
+  @param {string} icono - corazon, brillos, mancha, libros, camion, carro, corazon2 o sobre
+
+  @example
+  {% render 'ms-icono-franja', icono: 'corazon' %}
+{% enddoc %}
+{%- case icono -%}
+  {%- when 'corazon' -%}
+    <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 84C30 70 13 55 13 37 13 25 22 16 33 16c8 0 13 4 17 11 4-7 9-11 17-11 11 0 20 9 20 21 0 18-17 33-37 47z"/><path d="M58 30c6-3 13 0 15 7" stroke-width="2"/></svg>
+  {%- when 'brillos' -%}
+    <svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#fff" stroke="none" d="M50 16c3 20 9 27 26 30-17 3-23 10-26 32-3-22-9-29-26-32 17-3 23-10 26-30z"/><path fill="#fff" stroke="none" d="M25 18c1 8 4 11 11 12-7 1-10 4-11 13-1-9-4-12-11-13 7-1 10-4 11-12zM78 12c1 6 3 8 8 9-5 1-7 3-8 9-1-6-3-8-8-9 5-1 7-3 8-9z"/></svg>
+  {%- when 'mancha' -%}
+    <svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#fff" stroke="none" d="M48 14c4 0 5 9 7 13 3 5 9-4 13-1 4 4-5 9-2 13 2 4 11-1 13 3 2 5-9 6-8 11 1 4 13 4 12 9-1 6-12 0-14 4-2 5 6 12 2 16-5 4-9-6-14-5-4 1-3 14-8 14s-5-12-9-14c-5-2-10 9-15 5-4-4 5-11 2-16-2-4-13 2-15-3-1-6 11-6 11-10 0-5-12-6-10-11 2-5 12 2 14-2 2-5-6-12-2-16 4-3 9 5 13 2 4-4 3-16 8-16z"/><circle cx="20" cy="24" r="4" fill="#fff" stroke="none"/><circle cx="84" cy="80" r="5" fill="#fff" stroke="none"/><circle cx="16" cy="70" r="3" fill="#fff" stroke="none"/></svg>
+  {%- when 'libros' -%}
+    <svg viewBox="0 0 100 100" aria-hidden="true"><rect x="18" y="64" width="64" height="12" rx="2"/><rect x="22" y="52" width="58" height="12" rx="2"/><rect x="16" y="40" width="62" height="12" rx="2"/><rect x="24" y="28" width="56" height="12" rx="2"/><path d="M30 64v12M70 52v12M28 40v12M66 28v12" stroke-width="2"/></svg>
+  {%- when 'camion' -%}
+    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 18h34v28H4zM38 28h12l8 9v9H38z"/><circle cx="15" cy="48" r="5"/><circle cx="48" cy="48" r="5"/><path d="M2 26h10M2 32h7"/></svg>
+  {%- when 'carro' -%}
+    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 8h8l8 34h32l6-24H16"/><circle cx="24" cy="52" r="4"/><circle cx="48" cy="52" r="4"/></svg>
+  {%- when 'corazon2' -%}
+    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 54C18 44 8 35 8 24c0-8 6-14 13-14 5 0 9 3 11 7 2-4 6-7 11-7 7 0 13 6 13 14 0 11-10 20-24 30z"/></svg>
+  {%- when 'sobre' -%}
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="14" width="52" height="36" rx="2"/><path d="M6 16l26 20 26-20M6 48l19-16M58 48L39 32"/></svg>
+{%- endcase -%}

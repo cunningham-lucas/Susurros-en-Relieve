@@ -1,0 +1,43 @@
+{% doc %}
+  Menú de respaldo del encabezado y del pie, para cuando en el admin todavía no existen los menús `main-menu` y `footer`.
+  Es el menú del tipo MiSello de Tiendanube (sin «Mi cuenta»). Devuelve texto con este formato, una entrada por línea:
+  `Título|dirección` para un enlace suelto y `>Título|dirección` para un hijo de la entrada anterior.
+
+  @param {string} menu - 'principal' o 'pie'
+
+  @example
+  {% capture datos %}{% render 'ms-menu-datos', menu: 'principal' %}{% endcapture %}
+{% enddoc %}
+{%- liquid
+  assign u_emb = collections['embosadores'].url | default: '/collections/embosadores'
+  assign u_clip = collections['clips'].url | default: '/collections/clips'
+  assign u_logo = all_products['embosador-con-tu-diseno'].url | default: '/products/embosador-con-tu-diseno'
+  assign u_gift = all_products['gift-card-embosador'].url | default: '/products/gift-card-embosador'
+-%}
+{%- if menu == 'principal' -%}
+Tienda|{{ u_emb }}
+>Embosadores|{{ u_emb }}
+>Clip personalizado|{{ u_clip }}
+>Embosador con tu diseño|{{ u_logo }}
+>Gift card|{{ u_gift }}
+Nosotros|/pages/nosotros
+Ayuda|/pages/contacto
+>Contacto|/pages/contacto
+>Envíos|/pages/envios
+>Cambios y devoluciones|/pages/cambios-y-devoluciones
+Seguí tu pedido|/pages/seguimiento
+{%- else -%}
+Tienda|{{ u_emb }}
+>Embosadores|{{ u_emb }}
+>Clip personalizado|{{ u_clip }}
+>Embosador con tu diseño|{{ u_logo }}
+>Gift card|{{ u_gift }}
+Ayuda|/pages/contacto
+>Contacto|/pages/contacto
+>Envíos|/pages/envios
+>Cambios y devoluciones|/pages/cambios-y-devoluciones
+>Seguí tu pedido|/pages/seguimiento
+Legales|/pages/terminos-y-condiciones
+>Términos y condiciones|{{ shop.terms_of_service.url | default: '/pages/terminos-y-condiciones' }}
+>Política de privacidad|{{ shop.privacy_policy.url | default: '/pages/politica-de-privacidad' }}
+{%- endif -%}

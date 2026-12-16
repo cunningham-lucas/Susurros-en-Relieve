@@ -1,0 +1,94 @@
+{% comment %}
+  «Un embosador, más de 200 diseños intercambiables» (ficha del Embosador con tu diseño): video a la izquierda y
+  carrusel con los clips de la colección elegida. Era la sección `ex-kv` de la ficha de Tiendanube.
+{% endcomment %}
+
+{%- capture ver -%}{%- render 'ms-ver', solo: section.settings.only_types, menos: section.settings.except_types -%}{%- endcapture -%}
+{%- liquid
+  assign col = section.settings.collection
+  if col == blank
+    assign col = collections['clips']
+  endif
+-%}
+{%- if ver == 'si' and col.products.size > 0 -%}
+  <section class="ms-kv" aria-labelledby="kv-{{ section.id }}">
+    {%- if section.settings.video_url != blank -%}
+      <div class="ms-kv__vid">
+        <video width="720" height="720" muted loop playsinline preload="none" {% if section.settings.poster_url != blank %}data-poster="{{ section.settings.poster_url | escape }}"{% endif %} data-src="{{ section.settings.video_url | escape }}" aria-hidden="true"></video>
+        <button type="button" class="ms-pp" aria-label="Pausar el video" data-ms-pausa></button>
+      </div>
+    {%- endif -%}
+    <div class="ms-kv__tx" data-ms-car>
+      <h2 id="kv-{{ section.id }}">{{ section.settings.title }}</h2>
+      <div class="ms-kv__car">
+        <button type="button" class="ms-am__fl" data-d="-1" aria-label="Anterior" hidden><svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><path d="M8 1L2 8l6 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+        <button type="button" class="ms-am__fl" data-d="1" aria-label="Siguiente"><svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 1l6 7-6 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+        <ul class="ms-kv__pista" tabindex="0" aria-label="Clips" data-ms-pista>
+          {%- for p in col.products limit: 8 -%}
+            <li>{%- render 'ms-tarjeta', product: p, boton: section.settings.button_label, estilo: 'clip' -%}</li>
+          {%- endfor -%}
+        </ul>
+        <p class="rov-sr" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Clips intercambiables",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Título",
+      "default": "Un embosador, más de 200 diseños intercambiables"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Colección de clips",
+      "info": "Vacío = la colección con handle «clips»."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Botón de cada tarjeta",
+      "default": "Ver más"
+    },
+    {
+      "type": "text",
+      "id": "video_url",
+      "label": "Video (dirección del .mp4)",
+      "default": "https://videos-susurros.pages.dev/embosador-con-logo-v1.mp4"
+    },
+    {
+      "type": "text",
+      "id": "poster_url",
+      "label": "Imagen de espera del video",
+      "default": "https://dcdn-us.mitiendanube.com/stores/008/442/578/media/f916d46e-video-logo-espera/avif/404.avif"
+    },
+    {
+      "type": "header",
+      "content": "Dónde se muestra (solo en la ficha)"
+    },
+    {
+      "type": "text",
+      "id": "only_types",
+      "label": "Solo en estos tipos de producto",
+      "info": "Separados por coma, en minúsculas y con guiones: embosador, embosador-iniciales, embosador-inicial-unica, embosador-con-tu-diseno, clip, stickers, gift-card. Vacío = todos."
+    },
+    {
+      "type": "text",
+      "id": "except_types",
+      "label": "No mostrar en estos tipos"
+    }
+
+  ],
+  "presets": [
+    {
+      "name": "Clips intercambiables"
+    }
+  ]
+}
+{% endschema %}

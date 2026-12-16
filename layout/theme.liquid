@@ -8,9 +8,11 @@
     {% render 'fuentes' %}
 
     {{ 'base.css' | asset_url | stylesheet_tag: preload: true }}
-    {%- if template.name == 'product' -%}
+    {{ 'misello.css' | asset_url | stylesheet_tag: preload: true }}
+    {%- if template.name == 'index' -%}
+      {{ 'home.css' | asset_url | stylesheet_tag }}
+    {%- elsif template.name == 'product' -%}
       {{ 'ficha.css' | asset_url | stylesheet_tag }}
-      {{ 'secciones.css' | asset_url | stylesheet_tag }}
     {%- endif -%}
 
     <script>
@@ -23,11 +25,12 @@
       };
     </script>
     <script src="{{ 'theme.js' | asset_url }}" defer></script>
+    <script src="{{ 'misello.js' | asset_url }}" defer></script>
 
     {{ content_for_header }}
   </head>
 
-  <body class="ser-body template-{{ template.name }}">
+  <body class="ser-body ms-body template-{{ template.name }}">
     <a class="rov-sr rov-saltar" href="#MainContent">{{ 'general.skip_to_content' | t }}</a>
 
     {% sections 'header-group' %}

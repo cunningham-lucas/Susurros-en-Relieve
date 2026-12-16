@@ -1,0 +1,32 @@
+{% doc %}
+  Catálogo de diseños de cada producto: ÚNICO lugar donde se decide qué diseños ofrece cada ficha.
+  Devuelve el prefijo de los códigos de diseño (ORI, GAT, PER, MIT, ZOD, FE, SVA, OTO): la ficha ofrece todos los diseños de
+  assets/sellos.js cuyo código empieza con ese prefijo, en ese orden. Para los monogramas devuelve `MONO` (los cinco bordes
+  de assets/mono.js). Vacío = la ficha no tiene selector de diseño.
+  Para sumar un producto: agregar su handle acá. Para sumar diseños: regenerar assets/sellos.js y subir sus imágenes.
+
+  @param {string} handle - Handle del producto
+
+  @example
+  {% capture prefijo %}{% render 'catalogo-disenos', handle: product.handle %}{% endcapture %}
+{% enddoc %}
+{%- case handle -%}
+  {%- when 'sello-personalizado', 'clip-personalizado' -%}
+    ORI
+  {%- when 'embosador-gatos' -%}
+    GAT
+  {%- when 'embosador-perros' -%}
+    PER
+  {%- when 'embosador-mitologia', 'clip-mitologia' -%}
+    MIT
+  {%- when 'embosador-zodiaco', 'clip-zodiaco' -%}
+    ZOD
+  {%- when 'embosador-fe' -%}
+    FE
+  {%- when 'embosador-san-valentin', 'clip-romance' -%}
+    SVA
+  {%- when 'embosador-otono', 'clip-otono' -%}
+    OTO
+  {%- when 'embosador-de-iniciales', 'embosador-de-inicial-unica' -%}
+    MONO
+{%- endcase -%}

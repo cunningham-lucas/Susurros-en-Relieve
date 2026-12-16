@@ -1,0 +1,29 @@
+{% doc %}
+  Decide si una sección de la ficha se muestra para el tipo del producto. Devuelve `si` o nada.
+  Los tipos van como en el admin, pasados a minúsculas y con guiones: embosador, embosador-iniciales,
+  embosador-inicial-unica, embosador-con-tu-diseno, clip, stickers, gift-card.
+
+  @param {string} tipo - Tipo del producto (product.type | handleize)
+  @param {string} [solo] - Lista separada por comas: la sección se muestra solo en esos tipos (vacío = todos)
+  @param {string} [menos] - Lista separada por comas: tipos en los que no se muestra
+
+  @example
+  {% capture ver %}{% render 'ms-tipo', tipo: tipo, solo: section.settings.only_types, menos: section.settings.except_types %}{% endcapture %}
+{% enddoc %}
+{%- liquid
+  assign ms_t = tipo | prepend: ',' | append: ','
+  assign ms_solo = solo | downcase | remove: ' ' | prepend: ',' | append: ','
+  assign ms_menos = menos | downcase | remove: ' ' | prepend: ',' | append: ','
+  assign ms_ver = true
+  if ms_solo != ',,'
+    unless ms_solo contains ms_t
+      assign ms_ver = false
+    endunless
+  endif
+  if ms_menos contains ms_t
+    assign ms_ver = false
+  endif
+  if ms_ver
+    echo 'si'
+  endif
+-%}

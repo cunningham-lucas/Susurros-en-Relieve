@@ -1,56 +1,114 @@
 {% comment %}
-  Pie sobrio: marca, contacto, políticas de la tienda y el «Botón de arrepentimiento» (requisito legal en Argentina).
+  Pie tipo MiSello: marca y bajada, columnas de enlaces (Tienda, Ayuda, Legales), suscripción a los emails, medios de pago,
+  Defensa del consumidor, «Botón de arrepentimiento» (requisito legal en Argentina) y copyright.
+  Las columnas salen del menú `footer` si tiene entradas con hijos; si no, del respaldo fijo (snippets/ms-menu-datos.liquid).
 {% endcomment %}
 
-<footer class="ser-footer">
-  <div class="ser-footer__in">
-    <div class="ser-footer__col">
-      <p class="ser-footer__marca">{{ shop.name }}</p>
+{%- liquid
+  assign menu = linklists[section.settings.menu]
+  assign con_hijos = false
+  for link in menu.links
+    if link.links.size > 0
+      assign con_hijos = true
+    endif
+  endfor
+  capture respaldo
+    render 'ms-menu-datos', menu: 'pie'
+  endcapture
+  assign respaldo = respaldo | strip | newline_to_br | split: '<br />'
+-%}
+
+<footer class="ms-footer">
+  <div class="ms-footer__in">
+    <div class="ms-footer__marca">
+      <p class="ms-footer__nombre">{{ section.settings.brand | default: shop.name }}</p>
       {%- if section.settings.text != blank -%}
         <p>{{ section.settings.text }}</p>
       {%- endif -%}
     </div>
 
-    <div class="ser-footer__col">
-      <h2>{{ section.settings.contact_title }}</h2>
-      <ul>
-        {%- if settings.contact_email != blank -%}
-          <li><a href="mailto:{{ settings.contact_email | escape }}">{{ settings.contact_email }}</a></li>
+    {%- if con_hijos -%}
+      {%- for link in menu.links -%}
+        <div class="ms-footer__col">
+          <h2>{{ link.title }}</h2>
+          <ul>
+            {%- for sub in link.links -%}
+              <li><a href="{{ sub.url }}">{{ sub.title }}</a></li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endfor -%}
+    {%- else -%}
+      {%- for linea in respaldo -%}
+        {%- liquid
+          assign l = linea | strip
+          if l == blank
+            continue
+          endif
+          assign ini = l | slice: 0
+          assign partes = l | remove_first: '>' | split: '|'
+          assign sig = respaldo[forloop.index] | strip | slice: 0
+        -%}
+        {%- if ini == '>' -%}
+          <li><a href="{{ partes[1] }}">{{ partes[0] }}</a></li>
+          {%- if sig != '>' -%}</ul></div>{%- endif -%}
+        {%- else -%}
+          <div class="ms-footer__col"><h2>{{ partes[0] }}</h2><ul>
         {%- endif -%}
-        {%- if settings.whatsapp_url != blank -%}
-          <li>
-            <a href="{{ settings.whatsapp_url | escape }}" target="_blank" rel="noopener">WhatsApp {{ settings.whatsapp_label }}</a>
-          </li>
-        {%- endif -%}
-      </ul>
-    </div>
+      {%- endfor -%}
+    {%- endif -%}
 
-    {%- if shop.policies.size > 0 -%}
-      <div class="ser-footer__col">
-        <h2>{{ section.settings.policies_title }}</h2>
-        <ul>
-          {%- for policy in shop.policies -%}
-            <li><a href="{{ policy.url }}">{{ policy.title }}</a></li>
-          {%- endfor -%}
-        </ul>
+    {%- if section.settings.show_newsletter -%}
+      <div class="ms-footer__col ms-footer__news">
+        <h2>{{ section.settings.newsletter_title }}</h2>
+        <p>{{ section.settings.newsletter_text }}</p>
+        {%- form 'customer', class: 'ms-news' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          {%- if form.posted_successfully? -%}
+            <p class="ms-news__ok" role="status">{{ section.settings.newsletter_ok }}</p>
+          {%- else -%}
+            <label class="rov-sr" for="ms-news-{{ section.id }}">Email</label>
+            <input id="ms-news-{{ section.id }}" type="email" name="contact[email]" placeholder="Tu email" autocomplete="email" required>
+            <button type="submit" aria-label="Enviar">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+            </button>
+            {%- if form.errors -%}
+              <p class="ms-news__err" role="alert">{{ form.errors | default_errors }}</p>
+            {%- endif -%}
+          {%- endif -%}
+        {%- endform -%}
       </div>
     {%- endif -%}
   </div>
 
-  <div class="ser-footer__legal">
-    {%- if settings.arrepentimiento_url != blank -%}
-      <a class="ser-footer__arrep" href="{{ settings.arrepentimiento_url | escape }}">{{ settings.arrepentimiento_label }}</a>
-    {%- endif -%}
-
-    {%- if section.settings.show_payment_icons -%}
-      <div class="ser-footer__pagos">
-        {%- for type in shop.enabled_payment_types -%}
-          {{ type | payment_type_svg_tag: class: 'ser-footer__pago' }}
+  {%- if section.settings.show_payment_icons -%}
+    {%- liquid
+      assign tipos = shop.enabled_payment_types
+      if tipos.size == 0
+        assign tipos = 'visa,master,american_express,maestro' | split: ','
+      endif
+    -%}
+    <div class="ms-footer__pagos">
+      <h2>{{ section.settings.payments_title }}</h2>
+      <ul>
+        {%- for type in tipos -%}
+          <li>{{ type | payment_type_svg_tag: class: 'ms-pago' }}</li>
         {%- endfor -%}
-      </div>
-    {%- endif -%}
+      </ul>
+    </div>
+  {%- endif -%}
 
-    <p class="ser-footer__copy">&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}</p>
+  <div class="ms-footer__legal">
+    <p class="ms-footer__defensa">
+      {{ section.settings.consumer_text }}
+      {% if section.settings.consumer_url != blank -%}
+        <a href="{{ section.settings.consumer_url | escape }}" target="_blank" rel="noopener">{{ section.settings.consumer_link }}</a>
+      {%- endif %}
+    </p>
+    {%- if settings.arrepentimiento_url != blank -%}
+      <a class="ms-footer__arrep" href="{{ settings.arrepentimiento_url | escape }}">{{ settings.arrepentimiento_label }}</a>
+    {%- endif -%}
+    <p class="ms-footer__copy">Copyright {{ section.settings.brand | default: shop.name }}{% if section.settings.cuit != blank %} - {{ section.settings.cuit }}{% endif %} - {{ 'now' | date: '%Y' }}. Todos los derechos reservados.</p>
   </div>
 </footer>
 
@@ -60,30 +118,87 @@
   "settings": [
     {
       "type": "text",
+      "id": "brand",
+      "label": "Nombre de la marca",
+      "default": "Susurros en Relieve - Sellos Personalizados"
+    },
+    {
+      "type": "text",
       "id": "text",
-      "label": "Línea bajo la marca (opcional)"
+      "label": "Línea bajo la marca",
+      "default": "Embosadores personalizados para tus libros. Hechos a pedido."
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menú del pie",
+      "default": "footer",
+      "info": "Cada entrada de primer nivel con sus hijos es una columna. Si el menú no tiene hijos se muestran las columnas fijas del tipo MiSello (Tienda, Ayuda, Legales)."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_newsletter",
+      "label": "Mostrar la suscripción a los emails",
+      "default": true
     },
     {
       "type": "text",
-      "id": "contact_title",
-      "label": "Título de contacto",
-      "default": "Contacto"
+      "id": "newsletter_title",
+      "label": "Título de la suscripción",
+      "default": "Suscribite a nuestros emails"
     },
     {
       "type": "text",
-      "id": "policies_title",
-      "label": "Título de las políticas",
-      "default": "Legales"
+      "id": "newsletter_text",
+      "label": "Texto de la suscripción",
+      "default": "Novedades y colecciones nuevas"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_ok",
+      "label": "Mensaje al suscribirse",
+      "default": "¡Gracias por suscribirte!"
     },
     {
       "type": "checkbox",
       "id": "show_payment_icons",
-      "label": "Mostrar los medios de pago activos de la tienda",
-      "default": false
+      "label": "Mostrar los medios de pago",
+      "info": "Los que tiene activos la tienda; si no informa ninguno, Visa, Mastercard, American Express y Maestro.",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "payments_title",
+      "label": "Título de los medios de pago",
+      "default": "Medios de pago"
+    },
+    {
+      "type": "text",
+      "id": "consumer_text",
+      "label": "Texto de Defensa del consumidor",
+      "default": "Defensa de las y los consumidores. Para reclamos"
+    },
+    {
+      "type": "text",
+      "id": "consumer_link",
+      "label": "Texto del enlace",
+      "default": "ingresá acá."
+    },
+    {
+      "type": "text",
+      "id": "consumer_url",
+      "label": "Dirección del enlace",
+      "default": "https://www.argentina.gob.ar/produccion/defensadelconsumidor/formulario"
+    },
+    {
+      "type": "text",
+      "id": "cuit",
+      "label": "CUIT (en la línea de copyright)",
+      "default": "20460898170"
     },
     {
       "type": "paragraph",
-      "content": "El mail, el WhatsApp y el Botón de arrepentimiento se cambian en Configuración del tema > Contacto y legales. Las políticas salen de Configuración de la tienda > Políticas."
+      "content": "El Botón de arrepentimiento se cambia en Configuración del tema > Contacto y legales."
     }
   ]
 }

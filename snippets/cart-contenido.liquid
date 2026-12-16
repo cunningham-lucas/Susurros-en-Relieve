@@ -7,7 +7,8 @@
   - Barra de metas con el nombre de la promo y la meta de regalo; con un embosador en el carrito, llena y con tildes.
   - Artículos con sus datos de personalización, cantidad, tacho, tachado arriba, precio en verde y «(Ahorrás $X)».
   - Pack regalo en tres filas (opcional): embosador de Autor, stickers y gift card. Es una sola línea del pedido.
-  - Fila «+ Regalos incluidos»: informativa, los regalos no son líneas del pedido.
+  - Fila «+ Regalos incluidos»: informativa, los regalos no son líneas del pedido. Con embosador: stickers y estuche
+    (oferta original: los stickers vienen con todas las ediciones); solo con clips: los stickers.
   - Opcionales, solo si hay producto elegido en la configuración del tema: «Te van a encantar» y garantía.
   - Pie: «Ahorrás», botón de transferencia (informativo) y botón de pago.
 
@@ -21,7 +22,9 @@
 {%- liquid
   assign pct = settings.transfer_discount_percent | default: 0
   assign pct_resto = 100 | minus: pct
-  assign main_handle = settings.main_product.handle | default: 'embosador-personalizado'
+  assign main_handle = settings.main_product.handle | default: 'sello-personalizado'
+  assign tag_clip = settings.clip_tag | strip
+  assign cl = 0
   assign tag_emb = settings.embosser_tag | strip
   assign warr = settings.warranty_product
   assign ups = settings.upsell_product
@@ -56,6 +59,9 @@
       assign item_emb = true
     elsif tag_emb != blank and item.product.tags contains tag_emb
       assign item_emb = true
+    endif
+    if tag_clip != blank and item.product.tags contains tag_clip
+      assign cl = cl | plus: item.quantity
     endif
     if item_emb
       assign e = e | plus: item.quantity
@@ -118,6 +124,7 @@
             assign p_color = item.properties['Color']
             assign p_frase = item.properties['Frase superior']
             assign p_nombre = item.properties['Nombre']
+            assign p_diseno_n = item.properties['_Nombre del diseño'] | default: p_diseno
 
             # Pack regalo en tres filas: solo si es el Pack de un embosador, existe la variante de Autor y la línea no tiene descuentos
             assign pk = false
@@ -181,7 +188,7 @@
                   <div class="rc-props">
                     {%- if p_diseno != blank or p_color != blank -%}
                       <small>
-                        {%- if p_diseno != blank -%}Diseño: {{ p_diseno }}{%- endif -%}
+                        {%- if p_diseno != blank -%}Diseño: {{ p_diseno_n }}{%- endif -%}
                         {%- if p_diseno != blank and p_color != blank %} · {% endif -%}
                         {%- if p_color != blank -%}Color: {{ p_color }}{%- endif -%}
                       </small>
@@ -302,6 +309,18 @@
             {%- if e1 > 0 -%}
               {%- render 'rov-img', image: settings.gift_1_image, url: settings.gift_1_image_url, alt: '', width: 46, height: 46, sizes: '46px' -%}
             {%- endif -%}
+      {%- comment -%} Clips sin embosador en el carrito: su regalo son los stickers (el estuche va con los embosadores) {%- endcomment -%}
+      {%- if e == 0 and cl > 0 and settings.gift_1_name != blank -%}
+        <div class="rc-reg">
+          <div class="rc-reg-f" aria-hidden="true">
+            {%- render 'rov-img', image: settings.gift_1_image, url: settings.gift_1_image_url, alt: '', width: 46, height: 46, sizes: '46px' -%}
+          </div>
+          <div>
+            <span class="rc-reg-t">{{ settings.cart_gifts_title }}</span>
+            <span class="rc-reg-n">{{ settings.gift_1_name }}</span>
+          </div>
+        </div>
+      {%- endif -%}
             {%- render 'rov-img', image: settings.gift_2_image, url: settings.gift_2_image_url, alt: '', width: 46, height: 46, sizes: '46px' -%}
           </div>
           <div>

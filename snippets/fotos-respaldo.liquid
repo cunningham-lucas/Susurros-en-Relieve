@@ -1,0 +1,50 @@
+{% doc %}
+  Fotos de respaldo de cada producto, para cuando el producto todavía no tiene fotos cargadas en Shopify (product.media vacío).
+  Son las fotos que tenía la tienda en Tiendanube, servidas desde su CDN (pueden dejar de responder: ver docs/PENDIENTES.md).
+  Devuelve los identificadores separados por coma; la dirección se arma como
+  https://dcdn-us.mitiendanube.com/stores/008/442/578/products/<id>-<ancho>-0.webp (anchos 240, 480, 640 y 1024).
+  ÚNICO lugar: para sacar el respaldo de un producto, borrar su renglón.
+
+  @param {string} handle - Handle del producto
+
+  @example
+  {% capture fotos %}{% render 'fotos-respaldo', handle: product.handle %}{% endcapture %}
+{% enddoc %}
+{%- case handle -%}
+  {%- when 'sello-personalizado' -%}
+    embosador-personalizado-f7a37a5c8b283fca6f17954470485122,source-06eb0f9d50fdcdcae517950298996022,source-fea4ac857cf58bea9017950299028372,source-2746d4f8f929d0f37817950299043910,source-358a451454fe4ad9d817950299078732
+  {%- when 'embosador-gatos' -%}
+    embosador-gatos-20dafb413c2f4d241717954530209148,source-ae096f5dd55550708a17950330287318,source-358d73142413c547c617950330320686,source-70eed3be5ab4c6a6e817950330331430,source-ee71f668d8972b61d117950330364539
+  {%- when 'embosador-perros' -%}
+    embosador-perros-f99805a01cb0c0ceac17954473564755,source-06eb0f9d50fdcdcae517950298996022,source-fea4ac857cf58bea9017950299028372,source-2746d4f8f929d0f37817950299043910,source-358a451454fe4ad9d817950299078732
+  {%- when 'embosador-mitologia' -%}
+    embosador-mitologia-877b53d66fe111922217954473120388,source-06eb0f9d50fdcdcae517950298996022,source-fea4ac857cf58bea9017950299028372,source-2746d4f8f929d0f37817950299043910,source-358a451454fe4ad9d817950299078732
+  {%- when 'embosador-zodiaco' -%}
+    embosador-zodiaco-d6abe2c2112e2fb40e17954473995780,source-06eb0f9d50fdcdcae517950298996022,source-fea4ac857cf58bea9017950299028372,source-2746d4f8f929d0f37817950299043910,source-358a451454fe4ad9d817950299078732
+  {%- when 'embosador-fe' -%}
+    embosador-fe-a755ef4ad67e58e66517954539870694,source-06eb0f9d50fdcdcae517950298996022,source-fea4ac857cf58bea9017950299028372,source-2746d4f8f929d0f37817950299043910,source-358a451454fe4ad9d817950299078732
+  {%- when 'embosador-san-valentin' -%}
+    embosador-san-valentin-fc5e78432128d5e1a417954472267896,source-06eb0f9d50fdcdcae517950298996022,source-fea4ac857cf58bea9017950299028372,source-2746d4f8f929d0f37817950299043910,source-358a451454fe4ad9d817950299078732
+  {%- when 'embosador-otono' -%}
+    embosador-otono-47f563166c807419f917954472683656,source-06eb0f9d50fdcdcae517950298996022,source-fea4ac857cf58bea9017950299028372,source-2746d4f8f929d0f37817950299043910,source-358a451454fe4ad9d817950299078732
+  {%- when 'embosador-de-iniciales' -%}
+    embosador-de-iniciales-7399e6d2dc79af456c17954471099783,source-5e35ae5304c209eaa717950330414657,source-0c851b68c236b8fc3717950330452196,source-e7d337b25ac8ecca2117950330464844,source-4b4efd22307d56a1af17950330500192
+  {%- when 'embosador-de-inicial-unica' -%}
+    embosador-de-inicial-unica-3224ab9a8e64d66d6b17954471871119,source-30df01e4fef5d5b3c617950330545486,source-89f969cf4e173b010d17950330578652,source-fd62e9cafced62499017950330590946,source-8a3ff0013aafd866e417950330625359
+  {%- when 'embosador-con-tu-diseno' -%}
+    1-embosador-con-tu-diseno-fc38e2cefcd0bc7c2b17955741410627,2-relieve-y-disenos-29f55078a3e4cfaf8917955741446349,3-embosador-marcando-hoja-6cb7c99382f0c2c5b317955741489137,4b-como-enviar-tu-logo-476516abc011d3b40f17955746252608,5-embosador-sobre-libro-59487b6df67964b33417955746284933
+  {%- when 'clip-personalizado' -%}
+    source-7f47eb16068dd9141f17950299182812,source-04d446c9226e43e27917950299192057,source-da737dc0c37b6e508817950299224537,source-d5f4b255b125a7c8df17950299237284,source-7968eae12c08066dcf17950299272717
+  {%- when 'clip-zodiaco' -%}
+    clips-zodiacos-358c4e797437bbbbb717954439679243,source-04d446c9226e43e27917950299192057,source-da737dc0c37b6e508817950299224537,source-d5f4b255b125a7c8df17950299237284,source-7968eae12c08066dcf17950299272717
+  {%- when 'clip-romance' -%}
+    source-fc125383ee10270f1117950332445780,source-04d446c9226e43e27917950299192057,source-da737dc0c37b6e508817950299224537,source-d5f4b255b125a7c8df17950299237284,source-7968eae12c08066dcf17950299272717
+  {%- when 'clip-otono' -%}
+    source-1e6e4fc919b71a5bcb17950332114330,source-04d446c9226e43e27917950299192057,source-da737dc0c37b6e508817950299224537,source-d5f4b255b125a7c8df17950299237284,source-7968eae12c08066dcf17950299272717
+  {%- when 'clip-mitologia' -%}
+    source-20b4e1b23afc2d8e3e17950331910007,source-04d446c9226e43e27917950299192057,source-da737dc0c37b6e508817950299224537,source-d5f4b255b125a7c8df17950299237284,source-7968eae12c08066dcf17950299272717
+  {%- when 'stickers-pack-de-100' -%}
+    1-bokstampel-stickers-e51cad07f366f3def717960645945414,2-stickers-for-praglingsstampel-9e060fc6bc0e30fbad17960645968850,3-bokstickers-cb8f75a346dcad4d2c17960645993531,4-minstampel-stickers-guld-silver-1114cea42ba3624a2f17960646018756,5-boksticker-storlek-2c8ad65dce0239067217960646043266
+  {%- when 'gift-card-embosador' -%}
+    gift-card-961e7036edf1ed686117954438860928,gift-card-como-funciona-679808118d3e68575917954050944508
+{%- endcase -%}

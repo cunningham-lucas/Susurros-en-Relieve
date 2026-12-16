@@ -1,0 +1,56 @@
+{% doc %}
+  Tarjeta de producto de los listados, la búsqueda y el inicio: foto, nombre, bajada opcional, precio con tachado,
+  cuotas (según el tipo) y botón. La foto es la del producto o, si todavía no tiene, la de respaldo.
+
+  @param {product} product - Producto
+  @param {string} [boton] - Texto del botón (sin texto, sin botón)
+  @param {string} [bajada] - Línea bajo el nombre
+  @param {string} [estilo] - 'clip' para la tarjeta del carrusel de clips
+  @param {string} [sizes] - Atributo sizes de la foto
+  @param {boolean} [desde] - Antepone «Desde» al precio si las variantes tienen precios distintos
+
+  @example
+  {% render 'ms-tarjeta', product: product, boton: 'Compra ahora' %}
+{% enddoc %}
+{%- liquid
+  assign sizes = sizes | default: '(min-width: 990px) 280px, (min-width: 768px) 25vw, 50vw'
+  assign t_tipo = product.type | handleize
+  assign t_cuotas = 1
+  if t_tipo contains 'embosador'
+    assign t_cuotas = settings.installments | default: 1
+  elsif t_tipo == 'clip'
+    assign t_cuotas = settings.installments_clip | default: 1
+  endif
+  assign t_cuota = product.price | divided_by: 1.0 | divided_by: t_cuotas
+  assign t_antes = 0
+  if product.compare_at_price > product.price
+    assign t_antes = product.compare_at_price
+  endif
+-%}
+<article class="ms-tj{% if estilo == 'clip' %} ms-tj--clip{% endif %}">
+  <a class="ms-tj__foto" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
+    {%- if product.featured_image -%}
+      {{ product.featured_image | image_url: width: 640 | image_tag: loading: 'lazy', sizes: sizes, widths: '240, 360, 480, 640', alt: '' }}
+    {%- else -%}
+      {%- capture t_fotos -%}{%- render 'fotos-respaldo', handle: product.handle -%}{%- endcapture -%}
+      {%- assign t_foto = t_fotos | strip | split: ',' | first -%}
+      {%- if t_foto != blank -%}
+        {%- render 'ms-foto', id: t_foto, alt: '', sizes: sizes -%}
+      {%- endif -%}
+    {%- endif -%}
+  </a>
+  <a class="ms-tj__n" href="{{ product.url }}">{{ product.title }}</a>
+  {%- if bajada != blank -%}
+    <p class="ms-tj__baj">{{ bajada }}</p>
+  {%- endif -%}
+  <p class="ms-tj__p">
+    {%- if t_antes > 0 -%}<s>{% render 'plata', cents: t_antes %}</s>{%- endif -%}
+    <span>{% if desde and product.price_varies %}Desde {% endif %}{% render 'plata', cents: product.price %}</span>
+    {%- if t_cuotas > 1 -%}
+      <span class="ms-tj__cuotas">{{ t_cuotas }} cuotas sin interés de {% render 'plata', cents: t_cuota %}</span>
+    {%- endif -%}
+  </p>
+  {%- if boton != blank -%}
+    <a class="ms-btn" href="{{ product.url }}">{{ boton }}</a>
+  {%- endif -%}
+</article>

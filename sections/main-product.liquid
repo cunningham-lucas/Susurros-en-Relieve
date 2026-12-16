@@ -1,572 +1,676 @@
 {% comment %}
-  Ficha del embosador, parte de arriba, en el orden de la «Plantilla tipo Rovemira»:
-  galería, estrellas, título, líneas con emoji, color, 1. diseño (grilla), 2. nombre y frase, 3. edición (tarjetas),
-  regalos, botón de compra, medios de pago, testimonios y acordeones; barra fija y botón de volver arriba.
-
-  Datos del pedido (line item properties): Color, Diseño (código), Nombre y Frase superior. La edición es la variante.
-  Los precios salen siempre de las variantes; transferencia y cuotas, de la configuración del tema.
-  El comportamiento está en assets/ficha.js.
+  Ficha tipo MiSello, parte de arriba (galería + columna de compra). Una sola sección para todos los productos: qué se
+  muestra lo decide el TIPO del producto (product.type), no un sufijo de plantilla:
+    Embosador / Clip ................ personalizador con diseños reales (motor de assets/sellos.js) y ediciones
+    Embosador iniciales / inicial unica  personalizador de monogramas (assets/mono.js) y ediciones
+    Embosador con tu diseno ......... packs (variantes), color y aviso para mandar el logo
+    Stickers ........................ color (variantes)
+    Gift card ....................... valor (variantes)
+  El catálogo de diseños sale del handle (snippets/catalogo-disenos.liquid).
+  El bloque de personalización y compra es el de Susurros en Relieve (el mismo del tipo TWP); el precio de arriba, los
+  tildes, los medios de pago y «Amado por…» son los de la ficha tipo MiSello (bloque code_sdlfi de Tiendanube).
+  Diseño, color, frase y nombre viajan como propiedades de la línea; la edición es la variante. Precios: siempre de las variantes.
+  Comportamiento: assets/ficha.js.
 {% endcomment %}
 
-{%- unless template.name == 'product' -%}
-  {{ 'ficha.css' | asset_url | stylesheet_tag }}
-{%- endunless -%}
-<script src="{{ 'ficha.js' | asset_url }}" defer></script>
-
 {%- liquid
+  assign tipo = product.type | handleize
   assign actual = product.selected_or_first_available_variant
-  assign form_id = 'rov-form-' | append: section.id
+  assign form_id = 'ms-form-' | append: section.id
+  capture prefijo
+    render 'catalogo-disenos', handle: product.handle
+  endcapture
+  assign prefijo = prefijo | strip
+
+  assign modo = 'simple'
+  assign familia = ''
+  assign letras = 0
+  case tipo
+    when 'embosador'
+      assign modo = 'sello'
+      assign familia = 'embosador'
+    when 'clip'
+      assign modo = 'sello'
+      assign familia = 'clip'
+    when 'embosador-iniciales'
+      assign modo = 'mono'
+      assign familia = 'embosador'
+      assign letras = 2
+    when 'embosador-inicial-unica'
+      assign modo = 'mono'
+      assign familia = 'embosador'
+      assign letras = 1
+    when 'embosador-con-tu-diseno'
+      assign modo = 'logo'
+    when 'stickers'
+      assign modo = 'stickers'
+    when 'gift-card'
+      assign modo = 'gift'
+  endcase
+  if prefijo == blank and modo == 'sello'
+    assign modo = 'simple'
+  endif
+  if prefijo == blank and modo == 'mono'
+    assign modo = 'simple'
+  endif
+
   assign pct = settings.transfer_discount_percent | default: 0
   assign pct_resto = 100 | minus: pct
-  assign cuotas = settings.installments | default: 1
+  assign cuotas = 1
+  if tipo contains 'embosador'
+    assign cuotas = settings.installments | default: 1
+  elsif tipo == 'clip'
+    assign cuotas = settings.installments_clip | default: 1
+  endif
   assign cuotas_f = cuotas | times: 1.0
   assign max = section.settings.name_max | default: 20
+  if letras > 0
+    assign max = letras
+  endif
   assign gc_cents = settings.gift_card_value | default: 0 | times: 100
   capture gc_plata
     render 'plata', cents: gc_cents
   endcapture
-
-  # Bloque de edición de la variante elegida al entrar: de ahí salen los colores tachados y si el regalo exclusivo arranca abierto
-  assign no_inicial = ','
-  assign pack_inicial = false
-  assign actual_t = actual.title | downcase | strip
-  for block in section.blocks
-    if block.type == 'edicion'
-      assign bt = block.settings.variante | downcase | strip
-      if bt == actual_t
-        assign no_inicial = block.settings.colores_no | strip | replace: ', ', ',' | replace: ' ,', ',' | prepend: ',' | append: ','
-        assign pack_inicial = block.settings.es_pack
-      endif
-    endif
-  endfor
+  assign stk_regalo_cents = section.settings.gift_stickers_value | default: 0 | times: 100
 
   assign colores = section.settings.colors | newline_to_br | split: '<br />'
   assign color_defecto = section.settings.default_color | strip
   assign frases = section.settings.phrases | newline_to_br | split: '<br />'
-  assign catalogos = section.blocks | where: 'type', 'catalogo'
+
+  # Edición (bloque) de la variante elegida al entrar: colores tachados y ocultos
+  assign actual_t = actual.title | downcase | strip
+  assign no_inicial = ','
+  assign ocultos = ','
+  for block in section.blocks
+    if block.type == 'edicion' and block.settings.familia == familia
+      assign bt = block.settings.variante | downcase | strip
+      if bt == actual_t
+        assign no_inicial = block.settings.colores_no | strip | replace: ', ', ',' | prepend: ',' | append: ','
+      endif
+      if block.settings.colores_ocultos != blank
+        assign ocultos = block.settings.colores_ocultos | strip | replace: ', ', ',' | prepend: ',' | append: ','
+      endif
+    endif
+  endfor
+  if modo == 'logo'
+    assign no_inicial = section.settings.logo_colors_no | strip | replace: ', ', ',' | prepend: ',' | append: ','
+  endif
+
+  # Variantes de referencia para los renglones del Pack regalo
+  assign v_pack = nil
+  assign v_base = nil
+  assign pack_t = settings.pack_variant_title | downcase | strip
+  assign autor_t = settings.author_variant_title | downcase | strip
+  for v in product.variants
+    assign vt = v.title | downcase | strip
+    if vt == pack_t
+      assign v_pack = v
+    elsif familia == 'embosador' and vt == autor_t
+      assign v_base = v
+    elsif familia == 'clip' and v_base == nil
+      assign v_base = v
+    endif
+  endfor
+
+  capture fotos_resp
+    render 'fotos-respaldo', handle: product.handle
+  endcapture
+  assign fotos_resp = fotos_resp | strip | split: ','
+  assign n_fotos = product.media.size
+  if n_fotos == 0
+    assign n_fotos = fotos_resp.size
+  endif
+
+  case modo
+    when 'stickers'
+      assign tildes = section.settings.checks_stickers
+    when 'gift'
+      assign tildes = section.settings.checks_gift
+    when 'logo'
+      assign tildes = section.settings.checks_logo
+    else
+      assign tildes = section.settings.checks
+  endcase
+  assign tildes = tildes | newline_to_br | split: '<br />'
 -%}
 
-<div class="rov-ficha" data-ser-ficha>
-  <div class="rov-ficha__cols">
-    {%- comment -%} Galería {%- endcomment -%}
-    <div class="rov-galeria" data-rov-galeria>
-      <div class="rov-gal-v" data-rov-gal-v tabindex="0" aria-label="Fotos del producto">
-        {%- for media in product.media -%}
-          <div class="rov-gal-s">
-            {%- if forloop.first -%}
-              {{
-                media.preview_image
-                | image_url: width: 1200
-                | image_tag:
-                  widths: '360, 480, 640, 828, 1200',
-                  sizes: '(min-width:768px) 584px, 100vw',
-                  loading: 'eager',
-                  fetchpriority: 'high',
-                  alt: media.alt
-              }}
-            {%- else -%}
-              {{
-                media.preview_image
-                | image_url: width: 1200
-                | image_tag:
-                  widths: '360, 480, 640, 828, 1200',
-                  sizes: '(min-width:768px) 584px, 100vw',
-                  loading: 'lazy',
-                  alt: media.alt
-              }}
-            {%- endif -%}
+{%- if modo == 'sello' or modo == 'mono' -%}
+  <script>
+    window.EX_IMG = {
+      base: {{ section.settings.designs_base_url | json }},
+      logo: ['logos/', '.svg'],
+      mini: ['miniaturas/', '.png'],
+      v: { 'MIT-05': 'MIT-05-v2', 'GAT-17': 'GAT-17-v2', 'MIT-16': 'MIT-16-v2', 'SVA-22': 'SVA-22-v2' }
+    };
+  </script>
+  {%- if modo == 'sello' -%}
+    <script src="{{ 'sellos.js' | asset_url }}" defer></script>
+  {%- else -%}
+    <script src="{{ 'mono.js' | asset_url }}" defer></script>
+  {%- endif -%}
+{%- endif -%}
+<script src="{{ 'ficha.js' | asset_url }}" defer></script>
+
+<div class="ms-ficha ms-ficha--{{ modo }}" data-ms-ficha>
+  <div class="ms-ficha__cols">
+    {%- comment -%} Galería: foto grande (se desliza) y miniaturas. Encima, la vista previa del sello mientras se personaliza {%- endcomment -%}
+    <div class="ms-gal" data-ms-gal>
+      <div class="ms-gal__marco">
+        <div class="ms-gal__v" data-ms-gal-v tabindex="0" aria-label="Fotos del producto">
+          {%- if product.media.size > 0 -%}
+            {%- for media in product.media -%}
+              <div class="ms-gal__s">
+                {%- if forloop.first -%}
+                  {{
+                    media.preview_image
+                    | image_url: width: 1200
+                    | image_tag:
+                      widths: '360, 480, 640, 828, 1200',
+                      sizes: '(min-width:768px) 584px, 100vw',
+                      loading: 'eager',
+                      fetchpriority: 'high',
+                      alt: media.alt
+                  }}
+                {%- else -%}
+                  {{
+                    media.preview_image
+                    | image_url: width: 1200
+                    | image_tag:
+                      widths: '360, 480, 640, 828, 1200',
+                      sizes: '(min-width:768px) 584px, 100vw',
+                      loading: 'lazy',
+                      alt: media.alt
+                  }}
+                {%- endif -%}
+              </div>
+            {%- endfor -%}
+          {%- elsif fotos_resp.size > 0 -%}
+            {%- for foto in fotos_resp -%}
+              <div class="ms-gal__s">
+                {%- if forloop.first -%}
+                  {%- render 'ms-foto', id: foto, alt: product.title, sizes: '(min-width:768px) 584px, 100vw', loading: 'eager', fetchpriority: 'high' -%}
+                {%- else -%}
+                  {%- render 'ms-foto', id: foto, alt: product.title, sizes: '(min-width:768px) 584px, 100vw' -%}
+                {%- endif -%}
+              </div>
+            {%- endfor -%}
+          {%- else -%}
+            <div class="ms-gal__s ms-gal__s--vacia">{{ 'product-1' | placeholder_svg_tag }}</div>
+          {%- endif -%}
+        </div>
+        {%- if n_fotos > 1 -%}
+          <span class="ms-gal__n" aria-hidden="true"><span data-ms-gal-i>1</span> / {{ n_fotos }}</span>
+        {%- endif -%}
+        {%- if modo == 'sello' or modo == 'mono' -%}
+          <div class="ex-stage" data-ms-stage>
+            <div data-ms-sello></div>
+            <button type="button" class="ex-fotos" data-ms-ver-fotos>{{ section.settings.photos_button }}</button>
           </div>
-        {%- else -%}
-          <div class="rov-gal-s rov-gal-s--vacia">
-            {{ 'product-1' | placeholder_svg_tag }}
-          </div>
-        {%- endfor -%}
+        {%- endif -%}
       </div>
-      {%- if product.media.size > 1 -%}
-        <span class="rov-gal-n" aria-hidden="true"><span data-rov-gal-i>1</span> / {{ product.media.size }}</span>
-        <div class="rov-gal-t" data-rov-gal-t>
-          {%- for media in product.media -%}
-            <button type="button" class="rov-gal-b{% if forloop.first %} sel{% endif %}" aria-label="Foto {{ forloop.index }}">
-              {{ media.preview_image | image_url: width: 200 | image_tag: loading: 'lazy', alt: '' }}
-            </button>
-          {%- endfor -%}
+      {%- if n_fotos > 1 -%}
+        <div class="ms-gal__t" data-ms-gal-t>
+          {%- if product.media.size > 0 -%}
+            {%- for media in product.media -%}
+              <button type="button" class="ms-gal__b{% if forloop.first %} sel{% endif %}" aria-label="Foto {{ forloop.index }}">
+                {{ media.preview_image | image_url: width: 200 | image_tag: loading: 'lazy', alt: '' }}
+              </button>
+            {%- endfor -%}
+          {%- else -%}
+            {%- for foto in fotos_resp -%}
+              <button type="button" class="ms-gal__b{% if forloop.first %} sel{% endif %}" aria-label="Foto {{ forloop.index }}">
+                <img src="https://dcdn-us.mitiendanube.com/stores/008/442/578/products/{{ foto }}-240-0.webp" alt="" width="240" height="240" loading="lazy" decoding="async">
+              </button>
+            {%- endfor -%}
+          {%- endif -%}
         </div>
       {%- endif -%}
-      {%- comment -%} Lugar reservado para un módulo de vista previa del sello (hoy no hay): ver SER.onPersonalizacion en ficha.js {%- endcomment -%}
-      <div data-ser-preview hidden></div>
     </div>
 
-    <div class="rov-info">
+    <div class="ms-info">
+      <h1 class="ms-titulo">{{ product.title }}</h1>
+
       {%- if section.settings.show_stars -%}
         {%- liquid
           assign r_n = product.metafields.reviews.rating_count.value | default: 0
-          assign r_v = product.metafields.reviews.rating.value.rating
         -%}
-        <a class="rov-estr" href="#rov-resenas" data-rov-estr>
-          <span class="rov-st" aria-hidden="true">★★★★★</span>
-          <span class="rov-nota">
-            {%- if r_n > 0 and r_v != blank -%}
-              {{ r_v | round: 1 | append: '' | remove: '.0' | replace: '.', ',' }}/5 de {{ r_n }} reseñas
-            {%- else -%}
-              {{ section.settings.stars_text }}
-            {%- endif -%}
-          </span>
+        <a class="ex-rating" href="#resenas">
+          <i aria-hidden="true">★★★★★</i>
+          <span class="rov-sr">5 de 5 estrellas.</span>
+          {%- if r_n > 0 -%}
+            <span>({{ r_n }})</span>
+          {%- elsif section.settings.stars_text != blank -%}
+            <span>{{ section.settings.stars_text }}</span>
+          {%- endif -%}
         </a>
       {%- endif -%}
 
-      <h1 class="rov-titulo">{{ product.title }}</h1>
+      {%- comment -%} Precio en una línea: tachado, precio y «Oferta»; debajo, transferencia (si hay descuento) y cuotas {%- endcomment -%}
+      {%- liquid
+        assign antes = 0
+        if actual.compare_at_price > actual.price
+          assign antes = actual.compare_at_price
+        endif
+        assign transf = actual.price | times: pct_resto | divided_by: 100.0
+        assign cuota = actual.price | divided_by: cuotas_f
+      -%}
+      <div class="ms-precio" data-ms-precio>
+        <p class="ms-precio__fila">
+          <s data-ms-antes {% if antes == 0 %}hidden{% endif %}>{% render 'plata', cents: antes %}</s>
+          <b data-ms-ahora>{% render 'plata', cents: actual.price %}</b>
+          <span class="ms-oferta" data-ms-oferta {% if antes == 0 %}hidden{% endif %}>{{ section.settings.offer_label }}</span>
+        </p>
+        {%- if pct > 0 -%}
+          <p class="ms-precio__tr"><b data-ms-transf>{% render 'plata', cents: transf %}</b> con Transferencia</p>
+        {%- endif -%}
+        {%- if cuotas > 1 -%}
+          <p class="ms-precio__cu">{{ cuotas }} cuotas sin interés de <span data-ms-cuota>{% render 'plata', cents: cuota %}</span></p>
+        {%- endif -%}
+      </div>
 
-      {%- assign lineas = section.blocks | where: 'type', 'linea' -%}
-      {%- if lineas.size > 0 -%}
-        <ul class="rov-emo">
-          {%- for block in lineas -%}
-            <li {{ block.shopify_attributes }}>
-              <span aria-hidden="true">{{ block.settings.emoji }}</span>
-              {{- block.settings.text -}}
-            </li>
+      {%- if tildes.size > 0 -%}
+        <ul class="ms-ok">
+          {%- for linea in tildes -%}
+            {%- assign t = linea | strip -%}
+            {%- if t != blank -%}
+              <li>
+                <span class="ex-ck"><svg class="ex-ic" width="10" height="10" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5 5 9l5-6"/></svg></span>
+                <p>{{ t }}</p>
+              </li>
+            {%- endif -%}
           {%- endfor -%}
         </ul>
       {%- endif -%}
+      {%- unless modo == 'stickers' -%}
+        <hr class="ms-hr">
+      {%- endunless -%}
 
-      {%- form 'product', product, id: form_id, class: 'rov-form', data-ser-form: '' -%}
-        <div class="rov-perso">
-          {%- if section.settings.enable_personalizer -%}
-            {%- comment -%} Color {%- endcomment -%}
-            <div class="rov-campo" role="radiogroup" aria-labelledby="rov-lc-{{ section.id }}">
-              <p class="rov-legend" id="rov-lc-{{ section.id }}">
-                {{ section.settings.color_title }}: <b data-rov-ln-c>{{ color_defecto }}</b>
-              </p>
-              <div class="rov-colores{% if section.settings.unavailable_colors == 'ocultar' %} rov-colores--ocultar{% endif %}">
-                {%- for linea in colores -%}
+      {%- form 'product', product, id: form_id, class: 'ms-form-compra', novalidate: 'novalidate', data-ms-form: '' -%}
+        {%- if modo == 'sello' or modo == 'mono' -%}
+          <div id="ex-perso" class="{% if familia == 'embosador' %}ed-rov{% endif %}">
+            {%- comment -%} Diseño: la grilla la arma ficha.js con el catálogo del producto (prefijo {{ prefijo }}) {%- endcomment -%}
+            <p class="ex-legend" id="ex-ld">{{ section.settings.design_title }}: <b data-ms-ln-d></b></p>
+            <div class="ex-disenos" role="group" aria-labelledby="ex-ld" data-ms-disenos></div>
+            <div class="ex-prog" aria-hidden="true"><i data-ms-prog></i></div>
+            <input type="hidden" name="properties[Diseño]" data-ms-cod>
+            <input type="hidden" name="properties[_Nombre del diseño]" data-ms-cod-nombre>
+
+            <p class="ex-legend" id="ex-lc">{{ section.settings.color_title }}: <b data-ms-ln-c>{{ color_defecto }}</b></p>
+            <div class="ex-colores" role="radiogroup" aria-labelledby="ex-lc" data-ms-colores>
+              {%- for linea in colores -%}
+                {%- liquid
+                  assign partes = linea | strip | split: '|'
+                  assign c_nombre = partes | first | strip
+                  assign c_hex = partes | last | strip
+                  if c_nombre == blank
+                    continue
+                  endif
+                  assign c_clave = c_nombre | prepend: ',' | append: ','
+                  if ocultos contains c_clave
+                    continue
+                  endif
+                  assign c_no = false
+                  if no_inicial contains c_clave
+                    assign c_no = true
+                  endif
+                -%}
+                <label class="ex-c{% if c_no %} ex-c-no{% endif %}" style="background:{{ c_hex | escape }}" title="{{ c_nombre | escape }}">
+                  <input class="rov-sr" type="radio" name="properties[Color]" value="{{ c_nombre | escape }}" {% if c_nombre == color_defecto and c_no == false %}checked{% endif %} {% if c_no %}disabled{% endif %}>
+                  <span class="rov-sr">{{ c_nombre }}</span>
+                </label>
+              {%- endfor -%}
+            </div>
+
+            {%- if modo == 'sello' and section.settings.phrases != blank -%}
+              <p class="ex-legend" id="ex-lf">{{ section.settings.phrase_title }}</p>
+              <div class="ex-frases" role="radiogroup" aria-labelledby="ex-lf">
+                {%- assign f_i = 0 -%}
+                {%- for linea in frases -%}
                   {%- liquid
-                    assign partes = linea | strip | split: '|'
-                    assign c_nombre = partes | first | strip
-                    assign c_hex = partes | last | strip
-                    if c_nombre == blank
+                    assign f = linea | strip
+                    if f == blank
                       continue
                     endif
-                    assign c_clave = c_nombre | prepend: ',' | append: ','
-                    assign c_no = false
-                    if no_inicial contains c_clave
-                      assign c_no = true
-                    endif
-                    assign c_sel = false
-                    if c_nombre == color_defecto and c_no == false
-                      assign c_sel = true
-                    endif
+                    assign f_i = f_i | plus: 1
                   -%}
-                  <label class="rov-c{% if c_no %} rov-c-no{% endif %}" title="{{ c_nombre | escape }}">
-                    <input
-                      class="rov-sr"
-                      type="radio"
-                      name="properties[Color]"
-                      value="{{ c_nombre | escape }}"
-                      {% if c_sel %}checked{% endif %}
-                      {% if c_no %}disabled{% endif %}
-                    >
-                    <span class="rov-c__m" style="background:{{ c_hex | escape }}" aria-hidden="true"></span>
-                    <span class="rov-sr">{{ c_nombre }}</span>
+                  <label class="ex-f">
+                    <input class="rov-sr" type="radio" name="properties[Frase superior]" value="{{ f | escape }}" {% if f_i == 1 %}checked{% endif %}>
+                    <span>{{ f }}</span>
                   </label>
                 {%- endfor -%}
               </div>
-            </div>
-
-            {%- comment -%} 1. Diseño: todos a la vista, en grilla. Cada bloque «Catálogo de diseños» es una pestaña {%- endcomment -%}
-            {%- if catalogos.size > 0 -%}
-              <div class="rov-campo" role="radiogroup" aria-labelledby="rov-ld-{{ section.id }}" data-rov-disenos>
-                <p class="rov-legend rov-l1" id="rov-ld-{{ section.id }}">
-                  <span>{{ section.settings.design_title }}<i class="rov-req" aria-hidden="true">*</i></span>
-                  <b data-rov-ln-d></b>
-                </p>
-                {%- if catalogos.size > 1 -%}
-                  <div class="rov-tabs" role="tablist" aria-label="{{ section.settings.design_title | escape }}">
-                    {%- for block in catalogos -%}
-                      <button
-                        type="button"
-                        class="rov-tab"
-                        role="tab"
-                        id="rov-tab-{{ block.id }}"
-                        aria-controls="rov-cat-{{ block.id }}"
-                        aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
-                        {% unless forloop.first %}tabindex="-1"{% endunless %}
-                      >
-                        {{- block.settings.title -}}
-                      </button>
-                    {%- endfor -%}
-                  </div>
-                {%- endif -%}
-                {%- for block in catalogos -%}
-                  {%- liquid
-                    assign cat_primero = forloop.first
-                    assign patron = block.settings.thumb_url_pattern | default: settings.design_thumb_url_pattern
-                    assign disenos = block.settings.designs | newline_to_br | split: '<br />'
-                    assign d_i = 0
-                  -%}
-                  <div
-                    class="rov-disenos"
-                    id="rov-cat-{{ block.id }}"
-                    {% if catalogos.size > 1 %}
-                      role="tabpanel" aria-labelledby="rov-tab-{{ block.id }}"
-                    {% endif %}
-                    {% unless cat_primero %}hidden{% endunless %}
-                    {{ block.shopify_attributes }}
-                  >
-                    {%- for linea in disenos -%}
-                      {%- liquid
-                        assign partes = linea | strip | split: '|'
-                        assign d_cod = partes[0] | strip
-                        if d_cod == blank
-                          continue
-                        endif
-                        assign d_nombre = partes[1] | strip | default: d_cod
-                        assign d_archivo = partes[2] | strip | default: d_cod
-                        assign d_i = d_i | plus: 1
-                      -%}
-                      <label class="rov-d" title="{{ d_nombre | escape }}">
-                        <input
-                          class="rov-sr"
-                          type="radio"
-                          name="properties[Diseño]"
-                          value="{{ d_cod | escape }}"
-                          data-nombre="{{ d_nombre | escape }}"
-                          {% if cat_primero and d_i == 1 %}checked{% endif %}
-                        >
-                        <img
-                          src="{{ patron | replace: '[codigo]', d_archivo | escape }}"
-                          alt=""
-                          width="400"
-                          height="400"
-                          loading="lazy"
-                          decoding="async"
-                        >
-                        <span class="rov-sr">{{ d_nombre }}</span>
-                      </label>
-                    {%- endfor -%}
-                  </div>
-                {%- endfor -%}
-              </div>
             {%- endif -%}
 
-            {%- comment -%} 2. Nombre y frase {%- endcomment -%}
-            <div class="rov-campo">
-              <label class="rov-flabel" for="rov-nombre-{{ section.id }}">
-                {{- section.settings.name_title | replace: '[max]', max -}}
-                <i class="rov-req" aria-hidden="true">*</i>
-              </label>
-              <div class="rov-slot" data-rov-slot>
-                <input
-                  id="rov-nombre-{{ section.id }}"
-                  type="text"
-                  name="properties[Nombre]"
-                  maxlength="{{ max }}"
-                  placeholder="{{ section.settings.name_placeholder | escape }}"
-                  autocomplete="off"
-                  autocapitalize="words"
-                  spellcheck="false"
-                  required
-                  aria-describedby="rov-err-{{ section.id }}"
-                  data-rov-nombre
-                >
-                <span class="rov-cont" data-rov-cont aria-hidden="true">0/{{ max }}</span>
-              </div>
-              <div class="rov-err" id="rov-err-{{ section.id }}" role="alert" data-rov-err></div>
-
-              {%- if frases.size > 0 and section.settings.phrases != blank -%}
-                <div class="rov-frase" role="radiogroup" aria-labelledby="rov-lf-{{ section.id }}">
-                  <p class="rov-legend" id="rov-lf-{{ section.id }}">{{ section.settings.phrase_title }}</p>
-                  <div class="rov-frases">
-                    {%- assign f_i = 0 -%}
-                    {%- for linea in frases -%}
-                      {%- liquid
-                        assign f = linea | strip
-                        if f == blank
-                          continue
-                        endif
-                        assign f_i = f_i | plus: 1
-                      -%}
-                      <label class="rov-f">
-                        <input
-                          class="rov-sr"
-                          type="radio"
-                          name="properties[Frase superior]"
-                          value="{{ f | escape }}"
-                          {% if f_i == 1 %}checked{% endif %}
-                        >
-                        <span>{{ f }}</span>
-                      </label>
-                    {%- endfor -%}
-                  </div>
-                </div>
-              {%- endif -%}
+            <label class="ex-flabel" for="ex-texto">
+              <span>
+                {%- if letras == 2 -%}
+                  {{ section.settings.initials_title_2 }}
+                {%- elsif letras == 1 -%}
+                  {{ section.settings.initials_title_1 }}
+                {%- else -%}
+                  {{ section.settings.name_title | replace: '[max]', max }}
+                {%- endif -%}
+              </span>
+              <span data-ms-cont>0/{{ max }}</span>
+            </label>
+            <div id="ex-slot" data-ms-slot>
+              <input
+                id="ex-texto"
+                type="text"
+                name="properties[{% if letras > 0 %}Iniciales{% else %}Nombre{% endif %}]"
+                maxlength="{{ max }}"
+                placeholder="ej.: {% if letras == 2 %}AG{% elsif letras == 1 %}A{% else %}tu nombre{% endif %}"
+                autocomplete="off"
+                autocapitalize="{% if letras > 0 %}characters{% else %}words{% endif %}"
+                spellcheck="false"
+                required
+                aria-describedby="ex-err"
+                data-ms-texto
+              >
             </div>
-          {%- endif -%}
+            {%- if letras > 0 -%}
+              <div class="ex-ok">
+                <span class="ex-ck"><svg class="ex-ic" width="10" height="10" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5 5 9l5-6"/></svg></span>
+                {%- if letras == 2 -%}Centramos las letras antes de grabarlas{%- else -%}Centramos la letra antes de grabarla{%- endif -%}
+              </div>
+            {%- endif -%}
+            <div class="ex-err" id="ex-err" role="alert" data-ms-err></div>
 
-          {%- comment -%} 3. Edición: una tarjeta por variante, con el precio y el tachado de la variante {%- endcomment -%}
-          <div class="rov-campo rov-ediciones" role="radiogroup" aria-labelledby="rov-ofertas">
-            <p class="rov-sep" id="rov-ofertas"><span>{{ section.settings.edition_title }}</span></p>
-            {%- for variant in product.variants -%}
-              {%- liquid
-                assign ed = nil
-                assign vt = variant.title | downcase | strip
-                for block in section.blocks
-                  if block.type == 'edicion'
-                    assign bt = block.settings.variante | downcase | strip
-                    if bt == vt
-                      assign ed = block
-                      break
-                    endif
-                  endif
-                endfor
-                assign ed_nombre = ed.settings.nombre | default: variant.title
-                assign antes = 0
-                if variant.compare_at_price > variant.price
-                  assign antes = variant.compare_at_price
-                endif
-                assign ahorro = antes | minus: variant.price
-                assign transf = variant.price | times: pct_resto | divided_by: 100.0
-                assign cuota = variant.price | divided_by: cuotas_f
-              -%}
-              <label class="rov-deal{% if ed.settings.cartel != blank %} rov-deal--cartel{% endif %}{% unless variant.available %} rov-deal--no{% endunless %}" {{ ed.shopify_attributes }}>
-                {%- if ed.settings.cartel != blank -%}
-                  <span class="rov-cartel">{{ ed.settings.cartel }}</span>
-                {%- endif -%}
-                <input
-                  class="rov-sr"
-                  type="radio"
-                  name="id"
-                  value="{{ variant.id }}"
-                  {% if variant.id == actual.id %}checked{% endif %}
-                  {% unless variant.available %}disabled{% endunless %}
-                >
-                <span class="rov-radio" aria-hidden="true"></span>
-                <span class="rov-dm">
-                  <span class="rov-dn">{{ ed_nombre }}</span>
-                  {%- if antes > 0 -%}
-                    <span class="rov-save">{{ section.settings.save_prefix }} {% render 'plata', cents: ahorro %}</span>
-                  {%- endif -%}
-                  {%- if ed.settings.linea_1 != blank -%}
-                    <span class="rov-ds">{{ ed.settings.linea_1 | replace: '[gift_card]', gc_plata }}</span>
-                  {%- endif -%}
-                  {%- if ed.settings.linea_2 != blank -%}
-                    <span class="rov-extra">{{ ed.settings.linea_2 | replace: '[gift_card]', gc_plata }}</span>
-                  {%- endif -%}
-                </span>
-                <span class="rov-dp">
-                  <b>{% render 'plata', cents: variant.price %}</b>
-                  {%- if antes > 0 -%}
-                    <s>{% render 'plata', cents: antes %}</s>
-                  {%- endif -%}
-                </span>
-                {%- if pct > 0 or cuotas > 1 -%}
-                  <span class="rov-pago">
-                    {%- if pct > 0 -%}
-                      <b>{% render 'plata', cents: transf %}</b> con transferencia
-                    {%- endif -%}
-                    {%- if pct > 0 and cuotas > 1 %} · {% endif -%}
-                    {%- if cuotas > 1 -%}
-                      {{ cuotas }} cuotas sin interés de {% render 'plata', cents: cuota %}
-                    {%- endif -%}
-                  </span>
-                {%- endif -%}
-                {%- if section.settings.shipping_row != blank -%}
-                  <span class="rov-envio">
-                    {%- render 'rov-icono', icono: 'camion', size: 22 -%}
-                    {{- section.settings.shipping_row -}}
-                  </span>
-                {%- endif -%}
-              </label>
-            {%- endfor -%}
-          </div>
-
-          {%- comment -%} Regalos: cada uno «sale» de una caja de regalo; el exclusivo va con candado hasta elegir el Pack {%- endcomment -%}
-          {%- assign regalos = section.blocks | where: 'type', 'regalo' -%}
-          {%- if regalos.size > 0 -%}
-            <div class="rov-reg" data-rov-reg>
-              <h3>
-                {%- if section.settings.gifts_emoji != blank -%}
-                  <span aria-hidden="true">{{ section.settings.gifts_emoji }}</span>
-                {% endif -%}
-                {{ section.settings.gifts_title }}
-              </h3>
-              <div class="rov-reg3" style="--rov-reg-n: {{ regalos.size }}">
-                {%- for block in regalos -%}
-                  {%- liquid
-                    assign excl = block.settings.exclusivo
-                    assign g_cents = block.settings.valor | default: 0 | times: 100
-                    assign g_img = block.settings.image
-                    assign g_url = block.settings.image_url
-                    if excl
-                      assign g_cents = gc_cents
-                      if g_img == blank and g_url == blank
-                        assign g_img = settings.gift_card_image
-                        assign g_url = settings.gift_card_image_url
+            {%- comment -%} Ediciones: una tarjeta por variante, con su precio, su tachado y «Ahorrás» {%- endcomment -%}
+            <div class="ex-ptit" id="ex-lp">{{ section.settings.edition_title }}</div>
+            <div role="radiogroup" aria-labelledby="ex-lp">
+              {%- for variant in product.variants -%}
+                {%- liquid
+                  assign ed = nil
+                  assign vt = variant.title | downcase | strip
+                  for block in section.blocks
+                    if block.type == 'edicion' and block.settings.familia == familia
+                      assign bt = block.settings.variante | downcase | strip
+                      if bt == vt
+                        assign ed = block
+                        break
                       endif
                     endif
-                    capture g_plata
-                      render 'plata', cents: g_cents
-                    endcapture
-                    # Regalo que no viene con alguna edición (p. ej. los stickers con el clásico): candado mientras esa edición esté elegida
-                    assign no_en = block.settings.no_en | downcase | strip | replace: ', ', ',' | replace: ' ,', ','
-                    assign no_en_lista = no_en | prepend: ',' | append: ','
-                    assign actual_coma = actual_t | prepend: ',' | append: ','
-                    assign bloq = false
-                    if excl
-                      unless pack_inicial
-                        assign bloq = true
-                      endunless
-                    elsif no_en != blank and no_en_lista contains actual_coma
-                      assign bloq = true
-                    endif
-                  -%}
-                  <div class="rov-rg{% if excl %} rov-ex{% endif %}{% if bloq %} lock{% endif %}{% if g_img == blank and g_url == blank %} rov-cerrada{% endif %}"{% if no_en != blank and excl == false %} data-no-en="{{ no_en | escape }}"{% endif %} {{ block.shopify_attributes }}>
-                    <div class="rov-ft">
-                      <span class="rov-tag">
-                        {{- section.settings.gift_tag }}
-                        {% if g_cents > 0 %}<s>{{ g_plata }}</s>{% endif -%}
+                  endfor
+                  assign ed_nombre = ed.settings.nombre | default: variant.title
+                  if familia == 'clip' and ed.settings.es_pack != true
+                    assign ed_nombre = product.title
+                  endif
+                  assign v_antes = 0
+                  if variant.compare_at_price > variant.price
+                    assign v_antes = variant.compare_at_price
+                  endif
+                  assign v_ahorro = v_antes | minus: variant.price
+                -%}
+                <label class="ex-deal{% if ed.settings.cartel != blank %} ed-cc{% endif %}{% unless variant.available %} ex-deal-no{% endunless %}" {{ ed.shopify_attributes }}>
+                  {%- if ed.settings.cartel != blank -%}
+                    <span class="ex-cartel{% if ed.settings.cartel_negro %} ed-ahorro{% endif %}">{{ ed.settings.cartel }}</span>
+                  {%- endif -%}
+                  <input class="rov-sr" type="radio" name="id" value="{{ variant.id }}" {% if variant.id == actual.id %}checked{% endif %} {% unless variant.available %}disabled{% endunless %}>
+                  <span class="ex-radio" aria-hidden="true"></span>
+                  <span class="ex-dm">
+                    <span class="ex-dn">{{ ed_nombre }}</span>
+                    {%- if v_antes > 0 -%}
+                      <span class="ex-save">{{ section.settings.save_prefix }} {% render 'plata', cents: v_ahorro %}</span>
+                    {%- endif -%}
+                    {%- if ed.settings.linea != blank -%}
+                      <span class="ex-ds">{{ ed.settings.linea }}</span>
+                    {%- endif -%}
+                  </span>
+                  <span class="ex-dp">
+                    <b>{% render 'plata', cents: variant.price %}</b>
+                    {%- if v_antes > 0 -%}
+                      <s>{% render 'plata', cents: v_antes %}</s>
+                    {%- endif -%}
+                  </span>
+
+                  {%- comment -%} Renglones del Pack regalo: los pagos suman el precio del pack (stickers = pack − producto solo) {%- endcomment -%}
+                  {%- if ed.settings.es_pack and v_base != nil and variant.price > v_base.price -%}
+                    {%- liquid
+                      assign stk_p = variant.price | minus: v_base.price
+                      assign stk_t = 0
+                      if variant.compare_at_price > variant.price and v_base.compare_at_price > v_base.price
+                        assign stk_t = variant.compare_at_price | minus: v_base.compare_at_price
+                      endif
+                      assign base_nombre = v_base.title
+                      if familia == 'clip'
+                        assign base_nombre = product.title
+                      endif
+                    -%}
+                    <span class="ex-items">
+                      <span class="ex-item">
+                        <i>
+                          {%- if product.featured_image -%}
+                            {{ product.featured_image | image_url: width: 100 | image_tag: loading: 'lazy', alt: '' }}
+                          {%- elsif fotos_resp.size > 0 -%}
+                            <img src="https://dcdn-us.mitiendanube.com/stores/008/442/578/products/{{ fotos_resp[0] }}-240-0.webp" alt="" width="40" height="40" loading="lazy">
+                          {%- endif -%}
+                        </i>
+                        <span>{{ base_nombre }}</span>
+                        <em><b>{% render 'plata', cents: v_base.price %}</b>{% if v_base.compare_at_price > v_base.price %}<s>{% render 'plata', cents: v_base.compare_at_price %}</s>{% endif %}</em>
                       </span>
-                      <div class="rov-fi">
-                        {%- render 'rov-img', image: g_img, url: g_url, alt: '', width: 160, height: 160, sizes: '160px' -%}
-                      </div>
-                      <div class="rov-caja" aria-hidden="true">
-                        <div class="rov-cj-c"><div class="rov-cj-t"><i class="rov-cj-m"></i></div></div>
-                      </div>
-                      {%- if excl -%}
-                        <span class="rov-cand">
-                          <b>{{ section.settings.lock_top }}</b>
-                          {%- render 'rov-icono', icono: 'candado', size: 26 -%}
-                          <b>{{ section.settings.lock_bottom }}</b>
+                      <span class="ex-mas"><i>+</i></span>
+                      <span class="ex-item">
+                        <i class="ex-pk2">{%- render 'rov-img', image: settings.gift_1_image, url: section.settings.pack_stickers_image_url, alt: '', width: 40, height: 40, sizes: '40px' -%}</i>
+                        <span>{% if familia == 'clip' %}{{ section.settings.pack_stickers_clip }}{% else %}{{ settings.pack_stickers_name }}{% endif %}</span>
+                        <em><b>{% render 'plata', cents: stk_p %}</b>{% if stk_t > stk_p %}<s>{% render 'plata', cents: stk_t %}</s>{% endif %}</em>
+                      </span>
+                      <span class="ex-mas"><i>+</i></span>
+                      {%- if familia == 'clip' -%}
+                        <span class="ex-item">
+                          <i class="ex-pk2">{%- render 'rov-img', image: settings.gift_1_image, url: section.settings.pack_stickers_image_url, alt: '', width: 40, height: 40, sizes: '40px' -%}</i>
+                          <span>{{ settings.gift_1_name }} <b class="ex-gr">GRATIS</b></span>
+                          <em><b>$0</b>{% if stk_regalo_cents > 0 %}<s>{% render 'plata', cents: stk_regalo_cents %}</s>{% endif %}</em>
                         </span>
-                      {%- elsif no_en != blank -%}
-                        <span class="rov-cand">
-                          <b>{{ block.settings.candado_arriba }}</b>
-                          {%- render 'rov-icono', icono: 'candado', size: 26 -%}
-                          <b>{{ block.settings.candado_abajo }}</b>
+                      {%- else -%}
+                        <span class="ex-item">
+                          <i class="ex-pk3">{%- render 'rov-img', image: settings.gift_card_image, url: settings.gift_card_image_url, alt: '', width: 40, height: 40, sizes: '40px' -%}</i>
+                          <span>{{ settings.pack_gift_card_name | replace: '[gift_card]', gc_plata }} <b class="ex-gr">GRATIS</b></span>
+                          <em><b>$0</b>{% if gc_cents > 0 %}<s>{{ gc_plata }}</s>{% endif %}</em>
                         </span>
                       {%- endif -%}
-                    </div>
-                    <p>{{ block.settings.nombre | replace: '[valor]', g_plata }}</p>
-                  </div>
-                {%- endfor -%}
-              </div>
-            </div>
-          {%- endif -%}
-        </div>
+                    </span>
+                  {%- endif -%}
 
-        <div class="rov-acciones">
-          <button type="submit" class="rov-comprar" data-rov-comprar {% unless actual.available %}disabled{% endunless %}>
-            {{- section.settings.button_label -}}
-          </button>
-          <div class="rov-err rov-err--form" role="alert" data-rov-err-form></div>
-        </div>
+                  {%- if familia == 'embosador' and section.settings.shipping_row != blank -%}
+                    <span class="ed-envio">
+                      {%- render 'rov-icono', icono: 'camion', size: 22 -%}
+                      {{- section.settings.shipping_row -}}
+                    </span>
+                  {%- endif -%}
+                </label>
+              {%- endfor -%}
+            </div>
+          </div>
+        {%- elsif modo == 'logo' -%}
+          <div id="ex-perso" class="ex-logo">
+            <label class="ex-legend" for="ex-pack">{{ section.settings.logo_pack_title }}</label>
+            <select id="ex-pack" class="ex-select" name="id" data-ms-select>
+              {%- for variant in product.variants -%}
+                <option value="{{ variant.id }}" {% if variant.id == actual.id %}selected{% endif %} {% unless variant.available %}disabled{% endunless %}>{{ variant.title }}</option>
+              {%- endfor -%}
+            </select>
+
+            <p class="ex-legend" id="ex-lc">{{ section.settings.color_title }}: <b data-ms-ln-c>{{ color_defecto }}</b></p>
+            <div class="ex-colores" role="radiogroup" aria-labelledby="ex-lc" data-ms-colores>
+              {%- for linea in colores -%}
+                {%- liquid
+                  assign partes = linea | strip | split: '|'
+                  assign c_nombre = partes | first | strip
+                  assign c_hex = partes | last | strip
+                  if c_nombre == blank
+                    continue
+                  endif
+                  assign c_clave = c_nombre | prepend: ',' | append: ','
+                  assign c_no = false
+                  if no_inicial contains c_clave
+                    assign c_no = true
+                  endif
+                -%}
+                <label class="ex-c{% if c_no %} ex-c-no{% endif %}" style="background:{{ c_hex | escape }}" title="{{ c_nombre | escape }}{% if c_no %}: no disponible{% endif %}">
+                  <input class="rov-sr" type="radio" name="properties[Color]" value="{{ c_nombre | escape }}" {% if c_nombre == color_defecto and c_no == false %}checked{% endif %} {% if c_no %}disabled{% endif %}>
+                  <span class="rov-sr">{{ c_nombre }}</span>
+                </label>
+              {%- endfor -%}
+            </div>
+
+            <p class="ex-legend">{{ section.settings.logo_title }}</p>
+            <div class="ex-envio">
+              <svg class="ex-ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3 7 9 7 9-7"/></svg>
+              <span>{{ section.settings.logo_text | replace: '[email]', settings.contact_email }}</span>
+            </div>
+            <div class="ex-reco">
+              <b>{{ section.settings.logo_tips_title }}</b>
+              <ul>
+                {%- assign tips = section.settings.logo_tips | newline_to_br | split: '<br />' -%}
+                {%- for tip in tips -%}
+                  {%- if tip != blank -%}<li>{{ tip | strip }}</li>{%- endif -%}
+                {%- endfor -%}
+              </ul>
+              <p>{{ section.settings.logo_tips_foot }}</p>
+            </div>
+            <div class="ex-pprice"><b data-ms-pp>{% render 'plata', cents: actual.price %}</b> <s data-ms-pp-antes>{% if antes > 0 %}{% render 'plata', cents: antes %}{% endif %}</s></div>
+          </div>
+        {%- elsif product.has_only_default_variant -%}
+          <input type="hidden" name="id" value="{{ actual.id }}">
+        {%- elsif modo == 'stickers' -%}
+          <div id="ex-perso" class="ex-stk-col">
+            <p class="ex-legend" id="ex-lc">{{ product.options.first | default: 'Color' }}: <b data-ms-ln-v>{{ actual.title }}</b></p>
+            <div class="ex-colores" role="radiogroup" aria-labelledby="ex-lc">
+              {%- assign muestras = section.settings.sticker_colors | newline_to_br | split: '<br />' -%}
+              {%- for variant in product.variants -%}
+                {%- liquid
+                  assign hex = '#9A9A9A'
+                  for m in muestras
+                    assign mp = m | strip | split: '|'
+                    assign mn = mp | first | strip
+                    if mn == variant.title
+                      assign hex = mp | last | strip
+                    endif
+                  endfor
+                -%}
+                <label class="ex-c" style="background:{{ hex | escape }}" title="{{ variant.title | escape }}">
+                  <input class="rov-sr" type="radio" name="id" value="{{ variant.id }}" {% if variant.id == actual.id %}checked{% endif %} {% unless variant.available %}disabled{% endunless %}>
+                  <span class="rov-sr">{{ variant.title }}</span>
+                </label>
+              {%- endfor -%}
+            </div>
+          </div>
+        {%- else -%}
+          <div id="ex-perso" class="ex-valores">
+            <p class="ex-legend" id="ex-lv">{{ product.options.first }}: <b data-ms-ln-v>{{ actual.title }}</b></p>
+            <div class="ex-frases" role="radiogroup" aria-labelledby="ex-lv">
+              {%- for variant in product.variants -%}
+                <label class="ex-f">
+                  <input class="rov-sr" type="radio" name="id" value="{{ variant.id }}" {% if variant.id == actual.id %}checked{% endif %} {% unless variant.available %}disabled{% endunless %}>
+                  <span>{{ variant.title }}</span>
+                </label>
+              {%- endfor -%}
+            </div>
+          </div>
+        {%- endif -%}
+
+        <button type="submit" class="ms-comprar" data-ms-comprar {% unless actual.available %}disabled{% endunless %}>
+          {%- if actual.available -%}{{ section.settings.button_label }}{%- else -%}{{ section.settings.sold_out_label }}{%- endif -%}
+        </button>
+        <div class="ex-err ex-err--form" role="alert" data-ms-err-form></div>
       {%- endform -%}
 
-      {%- assign pagos = section.blocks | where: 'type', 'pago' -%}
-      {%- if pagos.size > 0 -%}
-        <div class="rov-pagos">
-          {%- for block in pagos -%}
-            {%- if block.settings.image != blank -%}
-              <img
-                src="{{ block.settings.image | image_url: height: 48 }}"
-                alt="{{ block.settings.alt | escape }}"
-                width="{{ block.settings.image.aspect_ratio | times: 24 | round }}"
-                height="24"
-                loading="lazy"
-                {{ block.shopify_attributes }}
-              >
-            {%- elsif block.settings.image_url != blank -%}
-              <img
-                src="{{ block.settings.image_url | escape }}"
-                alt="{{ block.settings.alt | escape }}"
-                width="38"
-                height="24"
-                loading="lazy"
-                {{ block.shopify_attributes }}
-              >
-            {%- endif -%}
-          {%- endfor -%}
-        </div>
+      {%- comment -%} Debajo del botón: «Incluido GRATIS», medios de pago y «Amado por…» {%- endcomment -%}
+      {%- if section.settings.incl_title != blank -%}
+        {%- if tipo contains 'embosador' -%}
+          <div class="ex-incl">
+            {%- render 'rov-img', image: settings.gift_2_image, url: section.settings.incl_image_url, alt: 'Estuche y stickers', width: 120, height: 120, sizes: '165px' -%}
+            <div>
+              <b>{{ section.settings.incl_title }}</b>
+              <ul>
+                {%- if settings.gift_1_name != blank -%}<li>{{ settings.gift_1_name }}</li>{%- endif -%}
+                {%- if section.settings.incl_item_2 != blank -%}<li>{{ section.settings.incl_item_2 }}</li>{%- endif -%}
+              </ul>
+            </div>
+          </div>
+        {%- endif -%}
       {%- endif -%}
 
-      {%- assign testimonios = section.blocks | where: 'type', 'testimonio' -%}
-      {%- if testimonios.size > 0 -%}
-        <section class="rov-tes" aria-label="Opiniones de clientes" data-rov-carrusel>
-          <div class="rov-tes-v" data-rov-tira>
-            {%- for block in testimonios -%}
-              <figure {{ block.shopify_attributes }}>
-                <span class="rov-st" aria-hidden="true">★★★★★</span>
-                <blockquote>{{ block.settings.text }}</blockquote>
-                <figcaption>{{ block.settings.author }}</figcaption>
-              </figure>
+      {%- unless modo == 'stickers' -%}
+        {%- if section.settings.show_payments -%}
+          {%- liquid
+            assign tipos_pago = section.settings.payment_types | remove: ' ' | split: ','
+          -%}
+          <ul class="ms-pagos" aria-label="Medios de pago">
+            {%- for tp in tipos_pago -%}
+              <li>{{ tp | payment_type_svg_tag: class: 'ms-pago' }}</li>
             {%- endfor -%}
-          </div>
-          <div class="rov-nav rov-nt">
-            <button type="button" class="rov-fl" data-d="-1" aria-label="Opinión anterior">
-              {%- render 'rov-icono', icono: 'izq', size: 20 -%}
-            </button>
-            <span class="rov-dots" aria-hidden="true" data-rov-dots></span>
-            <button type="button" class="rov-fl" data-d="1" aria-label="Opinión siguiente">
-              {%- render 'rov-icono', icono: 'der', size: 20 -%}
-            </button>
-          </div>
-        </section>
-      {%- endif -%}
+          </ul>
+        {%- endif -%}
 
-      {%- assign acordeones = section.blocks | where: 'type', 'acordeon' -%}
-      {%- if acordeones.size > 0 -%}
-        <div class="rov-acc">
-          {%- for block in acordeones -%}
-            <details {{ block.shopify_attributes }}>
-              <summary>
-                {%- render 'rov-icono', icono: block.settings.icon, size: 22 -%}
-                <span>{{ block.settings.title }}</span>
-                {%- render 'rov-icono', icono: 'mas', size: 18 -%}
-              </summary>
-              <div class="rov-acc-tx">{{ block.settings.text }}</div>
-            </details>
-          {%- endfor -%}
-        </div>
-      {%- endif -%}
+        {%- assign amados = section.blocks | where: 'type', 'amado' -%}
+        {%- if amados.size > 0 and modo != 'gift' -%}
+          <section class="ms-am" aria-roledescription="carrusel" aria-labelledby="ms-am-t" data-ms-car>
+            <h2 id="ms-am-t">{{ section.settings.loved_title }}</h2>
+            <div class="ms-am__car">
+              <button type="button" class="ms-am__fl" data-d="-1" aria-label="Anterior" hidden><svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><path d="M8 1L2 8l6 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+              <button type="button" class="ms-am__fl" data-d="1" aria-label="Siguiente"><svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 1l6 7-6 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+              <ul class="ms-am__tr" tabindex="0" aria-label="Fotos y video de clientes" data-ms-pista>
+                {%- for block in amados -%}
+                  <li role="group" aria-roledescription="diapositiva" aria-label="{{ forloop.index }} de {{ amados.size }}" {{ block.shopify_attributes }}>
+                    {%- if block.settings.video_url != blank -%}
+                      <video width="404" height="404" muted loop playsinline preload="none" {% if block.settings.image_url != blank %}poster="{{ block.settings.image_url | escape }}"{% endif %} data-src="{{ block.settings.video_url | escape }}" aria-hidden="true"></video>
+                      <button type="button" class="ms-pp" aria-label="Pausar el video" data-ms-pausa></button>
+                    {%- else -%}
+                      {%- render 'rov-img', image: block.settings.image, url: block.settings.image_url, alt: block.settings.alt, width: 480, height: 480, sizes: '(max-width: 767px) 33vw, 184px' -%}
+                    {%- endif -%}
+                  </li>
+                {%- endfor -%}
+              </ul>
+              <p class="rov-sr" role="status" aria-live="polite"></p>
+            </div>
+          </section>
+        {%- endif -%}
+      {%- endunless -%}
     </div>
   </div>
 
-  {%- comment -%} Barra fija de abajo (aparece al pasar el botón de compra) y botón de volver arriba {%- endcomment -%}
-  <div class="rov-fijo" aria-hidden="true" data-rov-fijo>
-    <div class="rov-fj-t">
-      <b>{{ product.title }}</b>
-      <span><b class="rov-fj-p" data-rov-fj-p>{% render 'plata', cents: actual.price %}</b> <s class="rov-fj-c" data-rov-fj-c>{% if actual.compare_at_price > actual.price %}{% render 'plata', cents: actual.compare_at_price %}{% endif %}</s></span>
-    </div>
-    <button type="button" class="rov-btn rov-fj-b" tabindex="-1" data-rov-fj-b>{{ section.settings.sticky_button }}</button>
-  </div>
-  <button type="button" class="rov-arriba" aria-label="Volver arriba" tabindex="-1" data-rov-arriba>
-    {%- render 'rov-icono', icono: 'arriba', size: 24 -%}
-  </button>
+  {%- if modo == 'sello' or modo == 'mono' -%}
+    {%- comment -%} Vista previa fija arriba, en celular, mientras se personaliza {%- endcomment -%}
+    <div class="ex-fija" role="region" aria-label="Vista previa del sello mientras editás" data-ms-fija><div data-ms-sello></div></div>
+  {%- endif -%}
 
-  <script type="application/json" data-ser-ficha-data>
+  <script type="application/json" data-ms-ficha-data>
     {
+      "modo": {{ modo | json }},
+      "prefijo": {{ prefijo | json }},
+      "letras": {{ letras | json }},
       "max": {{ max | json }},
       "colorDefecto": {{ color_defecto | json }},
+      "cuotas": {{ cuotas | json }},
+      "transferencia": {{ pct | json }},
+      "textoAgotado": {{ section.settings.sold_out_label | json }},
+      "textoComprar": {{ section.settings.button_label | json }},
+      "vacio": {% if letras == 2 %}"AB"{% elsif letras == 1 %}"A"{% else %}{{ section.settings.preview_empty | json }}{% endif %},
       "errores": {
-        "vacio": {{ section.settings.error_empty | json }},
+        "vacio": {% if letras == 2 %}{{ section.settings.error_initials_2 | json }}{% elsif letras == 1 %}{{ section.settings.error_initials_1 | json }}{% else %}{{ section.settings.error_empty | json }}{% endif %},
         "largo": {{ section.settings.error_long | replace: '[max]', max | json }},
-        "caracteres": {{ section.settings.error_chars | json }},
+        "caracteres": {% if letras > 0 %}{{ section.settings.error_letters | json }}{% else %}{{ section.settings.error_chars | json }}{% endif %},
         "carrito": {{ section.settings.error_cart | json }}
       },
       "variantes": [
         {%- for variant in product.variants -%}
           {%- liquid
             assign v_no = ''
-            assign v_pack = false
             assign vt = variant.title | downcase | strip
             for block in section.blocks
-              if block.type == 'edicion'
+              if block.type == 'edicion' and block.settings.familia == familia
                 assign bt = block.settings.variante | downcase | strip
                 if bt == vt
                   assign v_no = block.settings.colores_no
-                  assign v_pack = block.settings.es_pack
                   break
                 endif
               endif
             endfor
+            if modo == 'logo'
+              assign v_no = section.settings.logo_colors_no
+            endif
           -%}
           {
             "id": {{ variant.id | json }},
@@ -574,7 +678,7 @@
             "precio": {{ variant.price | json }},
             "antes": {{ variant.compare_at_price | default: 0 | json }},
             "disponible": {{ variant.available | json }},
-            "pack": {{ v_pack | json }},
+            "foto": {% if variant.featured_media %}{{ variant.featured_media.position | json }}{% else %}0{% endif %},
             "coloresNo": {{ v_no | json }}
           }
           {%- unless forloop.last -%},{%- endunless -%}
@@ -586,205 +690,197 @@
 
 {% schema %}
 {
-  "name": "Ficha del embosador",
+  "name": "Ficha de producto",
   "tag": "section",
-  "class": "rov-ficha-wrap",
+  "class": "ms-ficha-wrap",
   "settings": [
     {
-      "type": "checkbox",
-      "id": "enable_personalizer",
-      "label": "Mostrar el personalizador (color, diseño, nombre y frase)",
-      "default": true
+      "type": "paragraph",
+      "content": "Una sola ficha para todos los productos: lo que muestra depende del tipo del producto (Embosador, Embosador iniciales, Embosador inicial unica, Embosador con tu diseno, Clip, Stickers, Gift card). Los precios salen de las variantes; las cuotas y el descuento por transferencia, de Configuración del tema > Producto y precios."
     },
     {
       "type": "header",
-      "content": "Estrellas"
+      "content": "Estrellas y precio"
     },
     {
       "type": "checkbox",
       "id": "show_stars",
-      "label": "Mostrar las estrellas arriba del título",
-      "info": "Si el producto tiene los metacampos estándar de reseñas (reviews.rating y reviews.rating_count) se muestra «X/5 de N reseñas». Si no, el texto de abajo.",
+      "label": "Mostrar las estrellas bajo el título",
+      "info": "Con los metacampos estándar de reseñas (reviews.rating_count) se muestra la cantidad entre paréntesis. Si no, el texto de abajo (puede quedar vacío).",
       "default": true
     },
     {
       "type": "text",
       "id": "stars_text",
-      "label": "Texto junto a las estrellas (sin datos de reseñas)",
-      "default": "Reseñas de clientes"
+      "label": "Texto junto a las estrellas (sin datos de reseñas)"
+    },
+    {
+      "type": "text",
+      "id": "offer_label",
+      "label": "Etiqueta junto al precio cuando hay tachado",
+      "default": "Oferta"
     },
     {
       "type": "header",
-      "content": "Color"
+      "content": "Tildes bajo el precio"
+    },
+    {
+      "type": "textarea",
+      "id": "checks",
+      "label": "Embosadores y clips (uno por línea)",
+      "default": "Haz que cada libro sea parte de tu colección\nEl regalo perfecto para amantes de los libros\nMarcado elegante, sin tinta y atemporal\nLos libros que se prestan - regresan a casa\n100 % acero, hecho para durar toda la vida"
+    },
+    {
+      "type": "textarea",
+      "id": "checks_logo",
+      "label": "Embosador con tu diseño",
+      "default": "Haz que cada libro sea parte de tu colección\nEl regalo perfecto para amantes de los libros\nMarcado elegante, sin tinta y atemporal\nLos libros que se prestan - regresan a casa\n100 % acero, hecho para durar toda la vida"
+    },
+    {
+      "type": "textarea",
+      "id": "checks_stickers",
+      "label": "Stickers",
+      "default": "100 stickers\nPapel recubierto con doble lámina dorada\nTamaño: 50 mm de diámetro\nPerfectas para usar con Susurros en Relieve"
+    },
+    {
+      "type": "textarea",
+      "id": "checks_gift",
+      "label": "Gift card",
+      "default": "Llega por email dentro de las 24 horas, sin envío\nEl regalo ideal para un lector\nQue elija su propio diseño\nDevolución en 90 días"
+    },
+    {
+      "type": "header",
+      "content": "Personalizador"
+    },
+    {
+      "type": "text",
+      "id": "designs_base_url",
+      "label": "Dirección de las imágenes de los diseños",
+      "info": "Carpeta con logos/<CÓDIGO>.svg, miniaturas/<CÓDIGO>.png e iniciales.json.",
+      "default": "https://sellos-susurros.pages.dev/"
+    },
+    {
+      "type": "text",
+      "id": "design_title",
+      "label": "Rótulo del diseño",
+      "default": "Diseño"
+    },
+    {
+      "type": "text",
+      "id": "photos_button",
+      "label": "Botón para volver a las fotos",
+      "default": "Ver fotos"
     },
     {
       "type": "text",
       "id": "color_title",
-      "label": "Título",
+      "label": "Rótulo del color",
       "default": "Color"
     },
     {
       "type": "textarea",
       "id": "colors",
       "label": "Colores",
-      "info": "Uno por línea: Nombre | #color. El nombre es el que llega al pedido.",
-      "default": "Negro clásico | #1c1c1c\nDorado brillante | #d4af37\nOro rosa | #c9958a\nPlata brillante | #d9d9d9\nPlata mate | #8f9296\nBlanco crema | #f3ecdc"
+      "info": "Uno por línea: Nombre | #color. El nombre es el que llega al pedido. Qué colores se tachan u ocultan en cada edición se define en los bloques «Edición».",
+      "default": "Negro clásico | #1c1c1c\nDorado brillante | #d4af37\nOro rosa | #c9958a\nPlata brillante | #d9d9d9\nPlata mate | #8f9296\nPlata esmerilada | #a7a9ac\nBlanco crema | #f3ecdc"
     },
     {
       "type": "text",
       "id": "default_color",
       "label": "Color por defecto",
-      "info": "También es al que se vuelve si el color elegido no existe en la edición nueva.",
+      "info": "También es al que se vuelve si el color elegido queda tachado al cambiar de edición.",
       "default": "Negro clásico"
     },
     {
-      "type": "select",
-      "id": "unavailable_colors",
-      "label": "Colores que no existen en la edición elegida",
-      "options": [
-        {
-          "value": "tachar",
-          "label": "Tachados"
-        },
-        {
-          "value": "ocultar",
-          "label": "Ocultos"
-        }
-      ],
-      "default": "tachar"
-    },
-    {
-      "type": "header",
-      "content": "Diseño"
-    },
-    {
       "type": "text",
-      "id": "design_title",
-      "label": "Título",
-      "default": "1. Elegí tu diseño"
+      "id": "phrase_title",
+      "label": "Rótulo de la frase",
+      "default": "Frase superior"
     },
     {
-      "type": "header",
-      "content": "Nombre y frase"
+      "type": "textarea",
+      "id": "phrases",
+      "label": "Frases superiores (una por línea; la primera sale elegida)",
+      "default": "DE LA BIBLIOTECA DE\nFROM THE LIBRARY OF"
     },
     {
       "type": "text",
       "id": "name_title",
-      "label": "Título",
+      "label": "Rótulo del nombre",
       "info": "[max] se reemplaza por el límite de caracteres.",
-      "default": "2. Escribí tu nombre (límite [max] caracteres)"
+      "default": "Texto inferior (hasta [max] caracteres)"
     },
     {
       "type": "range",
       "id": "name_max",
-      "label": "Límite de caracteres",
-      "min": 5,
-      "max": 40,
+      "label": "Límite de caracteres del nombre",
+      "min": 10,
+      "max": 30,
       "step": 1,
       "default": 20
     },
     {
       "type": "text",
-      "id": "name_placeholder",
-      "label": "Texto de ayuda del campo",
-      "default": "Tu nombre aquí"
+      "id": "preview_empty",
+      "label": "Texto de la vista previa mientras no se escribe nada",
+      "default": "TU NOMBRE"
     },
     {
       "type": "text",
-      "id": "phrase_title",
-      "label": "Título de la frase",
-      "default": "Frase de arriba del sello"
-    },
-    {
-      "type": "textarea",
-      "id": "phrases",
-      "label": "Frases",
-      "info": "Una por línea. La primera es la que sale por defecto.",
-      "default": "DE LA BIBLIOTECA DE\nFROM THE LIBRARY OF"
+      "id": "initials_title_2",
+      "label": "Rótulo de las iniciales (2 letras)",
+      "default": "Tus iniciales (2 letras)"
     },
     {
       "type": "text",
-      "id": "error_empty",
-      "label": "Aviso: nombre vacío",
-      "default": "Escribí el texto que va en el sello."
-    },
-    {
-      "type": "text",
-      "id": "error_long",
-      "label": "Aviso: nombre largo",
-      "default": "Máximo [max] caracteres."
-    },
-    {
-      "type": "text",
-      "id": "error_chars",
-      "label": "Aviso: caracteres no permitidos",
-      "default": "Usá solo letras, números y . , ' & -"
-    },
-    {
-      "type": "text",
-      "id": "error_cart",
-      "label": "Aviso: no se pudo agregar al carrito",
-      "default": "No pudimos agregar el producto al carrito. Probá de nuevo."
+      "id": "initials_title_1",
+      "label": "Rótulo de la inicial (1 letra)",
+      "default": "Tu inicial (1 letra)"
     },
     {
       "type": "header",
-      "content": "Ediciones"
+      "content": "Ediciones y pack"
     },
     {
       "type": "text",
       "id": "edition_title",
       "label": "Título",
-      "default": "3. Elegí tu edición"
+      "default": "ARMÁ TU PACK Y AHORRÁ"
     },
     {
       "type": "text",
       "id": "save_prefix",
-      "label": "Pastilla de ahorro",
+      "label": "Texto de la pastilla de ahorro",
       "default": "Ahorrás"
     },
     {
       "type": "text",
       "id": "shipping_row",
-      "label": "Fila de envío de cada tarjeta",
+      "label": "Fila de envío dentro de cada tarjeta (embosadores)",
       "default": "Envío gratis a toda Argentina"
     },
     {
-      "type": "header",
-      "content": "Regalos"
+      "type": "text",
+      "id": "pack_stickers_clip",
+      "label": "Renglón de stickers del Pack regalo del clip",
+      "default": "50 stickers dorados"
     },
     {
       "type": "text",
-      "id": "gifts_emoji",
-      "label": "Emoji del título",
-      "default": "🎁"
+      "id": "pack_stickers_image_url",
+      "label": "Imagen de los renglones de stickers (dirección externa)",
+      "info": "Se usa si no hay imagen del regalo 1 en Configuración del tema > Regalos.",
+      "default": "https://dcdn-us.mitiendanube.com/stores/008/442/578/media/4c20a711-regalo-25-stickers-dorados/webp/176.webp"
     },
     {
-      "type": "text",
-      "id": "gifts_title",
-      "label": "Título",
-      "default": "Regalos con tu embosador"
-    },
-    {
-      "type": "text",
-      "id": "gift_tag",
-      "label": "Etiqueta",
-      "default": "Gratis"
-    },
-    {
-      "type": "text",
-      "id": "lock_top",
-      "label": "Candado: línea de arriba",
-      "default": "Pack regalo"
-    },
-    {
-      "type": "text",
-      "id": "lock_bottom",
-      "label": "Candado: línea de abajo",
-      "default": "Exclusivo"
+      "type": "number",
+      "id": "gift_stickers_value",
+      "label": "Valor tachado de los stickers de regalo del Pack del clip (pesos)",
+      "default": 15000
     },
     {
       "type": "header",
-      "content": "Compra"
+      "content": "Botón y errores"
     },
     {
       "type": "text",
@@ -794,119 +890,224 @@
     },
     {
       "type": "text",
-      "id": "sticky_button",
-      "label": "Botón de la barra fija",
-      "default": "Elegir oferta"
+      "id": "sold_out_label",
+      "label": "Botón sin stock",
+      "default": "Sin stock"
+    },
+    {
+      "type": "text",
+      "id": "error_empty",
+      "label": "Error: nombre vacío",
+      "default": "Escribí el texto que va en el sello."
+    },
+    {
+      "type": "text",
+      "id": "error_long",
+      "label": "Error: nombre largo",
+      "default": "Máximo [max] caracteres."
+    },
+    {
+      "type": "text",
+      "id": "error_chars",
+      "label": "Error: caracteres no permitidos",
+      "default": "Usá solo letras, números y . , ' & -"
+    },
+    {
+      "type": "text",
+      "id": "error_initials_2",
+      "label": "Error: faltan las iniciales",
+      "default": "Escribí las 2 iniciales que van en el sello."
+    },
+    {
+      "type": "text",
+      "id": "error_initials_1",
+      "label": "Error: falta la inicial",
+      "default": "Escribí la inicial que va en el sello."
+    },
+    {
+      "type": "text",
+      "id": "error_letters",
+      "label": "Error: iniciales con otros caracteres",
+      "default": "Usá solo letras."
+    },
+    {
+      "type": "text",
+      "id": "error_cart",
+      "label": "Error al agregar al carrito",
+      "default": "No pudimos agregarlo al carrito. Probá de nuevo."
+    },
+    {
+      "type": "header",
+      "content": "Debajo del botón"
+    },
+    {
+      "type": "text",
+      "id": "incl_title",
+      "label": "Título del recuadro de regalos (embosadores)",
+      "info": "Vacío = sin recuadro. El primer renglón es el regalo 1 de Configuración del tema > Regalos.",
+      "default": "Incluido GRATIS con cada embosador:"
+    },
+    {
+      "type": "text",
+      "id": "incl_item_2",
+      "label": "Segundo renglón del recuadro",
+      "default": "Estuche de viaje de regalo"
+    },
+    {
+      "type": "text",
+      "id": "incl_image_url",
+      "label": "Imagen del recuadro (dirección externa)",
+      "default": "https://dcdn-us.mitiendanube.com/stores/008/442/578/media/633c21b0-incluido-gratis-480/webp/480.webp"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payments",
+      "label": "Mostrar los medios de pago",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "payment_types",
+      "label": "Medios de pago (nombres de Shopify, separados por coma)",
+      "default": "visa, master, american_express, maestro"
+    },
+    {
+      "type": "text",
+      "id": "loved_title",
+      "label": "Título del carrusel de clientes",
+      "default": "Amado por más de 25 000 clientes"
+    },
+    {
+      "type": "header",
+      "content": "Embosador con tu diseño"
+    },
+    {
+      "type": "text",
+      "id": "logo_pack_title",
+      "label": "Rótulo de las variantes",
+      "default": "Elegí tu pack"
+    },
+    {
+      "type": "text",
+      "id": "logo_colors_no",
+      "label": "Colores tachados",
+      "default": "Plata esmerilada, Plata mate"
+    },
+    {
+      "type": "text",
+      "id": "logo_title",
+      "label": "Título del aviso",
+      "default": "Tu logo o tu diseño"
+    },
+    {
+      "type": "textarea",
+      "id": "logo_text",
+      "label": "Aviso para mandar el logo",
+      "info": "[email] se reemplaza por el mail de Configuración del tema > Contacto y legales.",
+      "default": "Después de comprar, mandanos tu logo a <b>[email]</b>, con tu número de pedido. Tiene que ser legible y de buena calidad. Aceptamos cualquier formato."
+    },
+    {
+      "type": "text",
+      "id": "logo_tips_title",
+      "label": "Título de las recomendaciones",
+      "default": "💡 Recomendaciones para tu logo"
+    },
+    {
+      "type": "textarea",
+      "id": "logo_tips",
+      "label": "Recomendaciones (una por línea)",
+      "default": "Evitá detalles muy chicos o intrincados.\nElegí formas claras y líneas definidas.\nSi tu logo o ilustración es complejo, simplificalo.\nLas zonas muy llenas o con poco contraste pierden definición."
+    },
+    {
+      "type": "text",
+      "id": "logo_tips_foot",
+      "label": "Línea final",
+      "default": "Si hace falta, te ayudamos a adaptarlo."
+    },
+    {
+      "type": "header",
+      "content": "Stickers"
+    },
+    {
+      "type": "textarea",
+      "id": "sticker_colors",
+      "label": "Muestra de cada color",
+      "info": "Uno por línea: Nombre de la variante | #color.",
+      "default": "Dorado | #D4AF37\nPlateado | #C0C0C0\nRojo | #B3261E"
     }
   ],
   "blocks": [
-    {
-      "type": "linea",
-      "name": "Línea con emoji",
-      "settings": [
-        {
-          "type": "text",
-          "id": "emoji",
-          "label": "Emoji",
-          "default": "🎁"
-        },
-        {
-          "type": "text",
-          "id": "text",
-          "label": "Texto",
-          "default": "El regalo que emociona a cualquier lector"
-        }
-      ]
-    },
-    {
-      "type": "catalogo",
-      "name": "Catálogo de diseños",
-      "settings": [
-        {
-          "type": "text",
-          "id": "title",
-          "label": "Nombre de la pestaña",
-          "info": "Solo se ve si hay más de un catálogo.",
-          "default": "Originales"
-        },
-        {
-          "type": "textarea",
-          "id": "designs",
-          "label": "Diseños",
-          "info": "Uno por línea: CÓDIGO | Nombre | archivo. El nombre y el archivo son opcionales (por defecto, el código). El código es lo que llega al pedido como «Diseño».",
-          "default": "ORI-01 | Daga y laurel"
-        },
-        {
-          "type": "text",
-          "id": "thumb_url_pattern",
-          "label": "Patrón de las miniaturas (opcional)",
-          "info": "Vacío: el de Configuración del tema. [codigo] se reemplaza por el archivo."
-        }
-      ]
-    },
     {
       "type": "edicion",
       "name": "Edición",
       "settings": [
         {
+          "type": "select",
+          "id": "familia",
+          "label": "Productos",
+          "options": [
+            {
+              "value": "embosador",
+              "label": "Embosadores"
+            },
+            {
+              "value": "clip",
+              "label": "Clips"
+            }
+          ],
+          "default": "embosador"
+        },
+        {
           "type": "text",
           "id": "variante",
-          "label": "Nombre exacto de la variante",
+          "label": "Título exacto de la variante",
           "default": "Embosador clásico"
         },
         {
           "type": "text",
           "id": "nombre",
-          "label": "Nombre que se muestra",
-          "info": "Vacío: el de la variante."
+          "label": "Nombre a mostrar (vacío = el de la variante)"
+        },
+        {
+          "type": "text",
+          "id": "linea",
+          "label": "Línea bajo el nombre"
         },
         {
           "type": "text",
           "id": "cartel",
-          "label": "Cartel sobre la tarjeta"
+          "label": "Cartel"
         },
         {
-          "type": "text",
-          "id": "linea_1",
-          "label": "Línea 1",
-          "info": "[gift_card] se reemplaza por el valor de la gift card."
-        },
-        {
-          "type": "text",
-          "id": "linea_2",
-          "label": "Línea 2"
-        },
-        {
-          "type": "text",
-          "id": "colores_no",
-          "label": "Colores que no existen en esta edición",
-          "info": "Separados por coma, escritos igual que en la lista de colores."
+          "type": "checkbox",
+          "id": "cartel_negro",
+          "label": "Cartel negro (si no, verde)",
+          "default": false
         },
         {
           "type": "checkbox",
           "id": "es_pack",
-          "label": "Es el Pack regalo (abre el regalo exclusivo)",
+          "label": "Es el Pack regalo (muestra sus renglones)",
           "default": false
+        },
+        {
+          "type": "text",
+          "id": "colores_no",
+          "label": "Colores tachados en esta edición",
+          "info": "Separados por coma, con el nombre exacto."
+        },
+        {
+          "type": "text",
+          "id": "colores_ocultos",
+          "label": "Colores que no se muestran en estos productos",
+          "info": "Separados por coma. Vale para toda la familia (embosadores o clips)."
         }
       ]
     },
     {
-      "type": "regalo",
-      "name": "Regalo",
+      "type": "amado",
+      "name": "Foto o video de clientes",
       "settings": [
-        {
-          "type": "text",
-          "id": "nombre",
-          "label": "Nombre",
-          "info": "[valor] se reemplaza por el valor del regalo.",
-          "default": "25 stickers dorados"
-        },
-        {
-          "type": "number",
-          "id": "valor",
-          "label": "Valor tachado (pesos)",
-          "default": 15000
-        },
         {
           "type": "image_picker",
           "id": "image",
@@ -915,119 +1116,18 @@
         {
           "type": "text",
           "id": "image_url",
-          "label": "Foto: dirección externa"
+          "label": "Foto: dirección externa (o imagen de espera del video)"
         },
         {
           "type": "text",
-          "id": "no_en",
-          "label": "No viene con estas ediciones",
-          "info": "Nombres de variante separados por coma (p. ej. Embosador clásico). Con esa edición elegida, el regalo queda con candado."
-        },
-        {
-          "type": "text",
-          "id": "candado_arriba",
-          "label": "Candado: línea de arriba",
-          "default": "Desde"
-        },
-        {
-          "type": "text",
-          "id": "candado_abajo",
-          "label": "Candado: línea de abajo",
-          "default": "de Autor"
-        },
-        {
-          "type": "checkbox",
-          "id": "exclusivo",
-          "label": "Exclusivo del Pack regalo (con candado)",
-          "info": "Usa el valor y la foto de la gift card de Configuración del tema.",
-          "default": false
-        }
-      ]
-    },
-    {
-      "type": "pago",
-      "name": "Logo de medio de pago",
-      "settings": [
-        {
-          "type": "image_picker",
-          "id": "image",
-          "label": "Logo"
-        },
-        {
-          "type": "text",
-          "id": "image_url",
-          "label": "Logo: dirección externa"
+          "id": "video_url",
+          "label": "Video (dirección del .mp4)"
         },
         {
           "type": "text",
           "id": "alt",
-          "label": "Nombre del medio de pago"
-        }
-      ]
-    },
-    {
-      "type": "testimonio",
-      "name": "Testimonio",
-      "settings": [
-        {
-          "type": "textarea",
-          "id": "text",
-          "label": "Texto",
-          "info": "Tiene que ser de una reseña real."
-        },
-        {
-          "type": "text",
-          "id": "author",
-          "label": "Nombre"
-        }
-      ]
-    },
-    {
-      "type": "acordeon",
-      "name": "Acordeón",
-      "settings": [
-        {
-          "type": "select",
-          "id": "icon",
-          "label": "Ícono",
-          "options": [
-            {
-              "value": "corazon",
-              "label": "Corazón"
-            },
-            {
-              "value": "camion",
-              "label": "Camión"
-            },
-            {
-              "value": "escudo",
-              "label": "Escudo"
-            },
-            {
-              "value": "lapiz",
-              "label": "Lápiz"
-            },
-            {
-              "value": "ojo",
-              "label": "Ojo"
-            },
-            {
-              "value": "medalla",
-              "label": "Medalla"
-            }
-          ],
-          "default": "corazon"
-        },
-        {
-          "type": "text",
-          "id": "title",
-          "label": "Título",
-          "default": "Título"
-        },
-        {
-          "type": "richtext",
-          "id": "text",
-          "label": "Texto"
+          "label": "Texto alternativo",
+          "default": "Foto de una clienta con su embosador"
         }
       ]
     }

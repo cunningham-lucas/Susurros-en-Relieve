@@ -1,0 +1,73 @@
+{% comment %}
+  Pasos numerados en una franja verde («Cómo funciona» de la ficha de la Gift card).
+{% endcomment %}
+
+{%- capture ver -%}{%- render 'ms-ver', solo: section.settings.only_types, menos: section.settings.except_types -%}{%- endcapture -%}
+{%- if ver == 'si' and section.blocks.size > 0 -%}
+  <section class="ms-pasos" aria-labelledby="pa-{{ section.id }}">
+    <h2 id="pa-{{ section.id }}">{{ section.settings.title }}</h2>
+    <ol>
+      {%- for block in section.blocks -%}
+        <li {{ block.shopify_attributes }}>
+          <b>{{ block.settings.title }}</b>
+          <span>{{ block.settings.text }}</span>
+        </li>
+      {%- endfor -%}
+    </ol>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Pasos",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Título",
+      "default": "Cómo funciona"
+    },
+    {
+      "type": "header",
+      "content": "Dónde se muestra (solo en la ficha)"
+    },
+    {
+      "type": "text",
+      "id": "only_types",
+      "label": "Solo en estos tipos de producto",
+      "info": "Separados por coma, en minúsculas y con guiones: embosador, embosador-iniciales, embosador-inicial-unica, embosador-con-tu-diseno, clip, stickers, gift-card. Vacío = todos."
+    },
+    {
+      "type": "text",
+      "id": "except_types",
+      "label": "No mostrar en estos tipos"
+    }
+
+  ],
+  "blocks": [
+    {
+      "type": "paso",
+      "name": "Paso",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Título",
+          "default": "1. Elegí tu Gift Card"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Texto",
+          "default": "Seleccioná el monto que querés regalar."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Pasos"
+    }
+  ]
+}
+{% endschema %}

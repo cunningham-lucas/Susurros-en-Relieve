@@ -1,7 +1,7 @@
 [
   {
     "name": "theme_info",
-    "theme_name": "Susurros - tipo Rovemira",
+    "theme_name": "Susurros - tipo MiSello",
     "theme_version": "0.1.0",
     "theme_author": "Susurros en Relieve",
     "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
@@ -30,13 +30,13 @@
         "max": 100,
         "step": 2,
         "unit": "px",
-        "default": 80
+        "default": 96
       },
       {
         "type": "color",
         "id": "color_brand",
         "label": "Verde de marca",
-        "default": "#40634F"
+        "default": "#366251"
       },
       {
         "type": "color",
@@ -70,17 +70,27 @@
         "max": 30,
         "step": 1,
         "unit": "%",
-        "default": 10
+        "default": 0
       },
       {
         "type": "range",
         "id": "installments",
-        "label": "Cuotas sin interés",
+        "label": "Cuotas sin interés en embosadores",
         "info": "Con 1 no se muestra el texto de cuotas.",
         "min": 1,
         "max": 12,
         "step": 1,
         "default": 3
+      },
+      {
+        "type": "range",
+        "id": "installments_clip",
+        "label": "Cuotas sin interés en clips",
+        "min": 1,
+        "max": 12,
+        "step": 1,
+        "default": 2,
+        "info": "Con 1 no se muestra la línea de cuotas."
       },
       {
         "type": "text",
@@ -108,6 +118,13 @@
       },
       {
         "type": "text",
+        "id": "clip_tag",
+        "label": "Etiqueta de los clips",
+        "default": "clip",
+        "info": "Con clips en el carrito (y sin embosador) la fila de regalos muestra solo los stickers."
+      },
+      {
+        "type": "text",
         "id": "gift_1_name",
         "label": "Regalo 1: nombre",
         "default": "25 stickers dorados"
@@ -116,8 +133,8 @@
         "type": "text",
         "id": "gift_1_no_en",
         "label": "Regalo 1: no viene con estas ediciones",
-        "info": "Nombres de variante separados por coma. Vacío: viene con todas.",
-        "default": "Embosador clásico"
+        "info": "Nombres de variante separados por coma. Vacío: viene con todas. En este tema va vacío: la oferta original trae los stickers con todas las ediciones.",
+        "default": ""
       },
       {
         "type": "image_picker",
@@ -276,7 +293,7 @@
         "type": "checkbox",
         "id": "show_transfer_button",
         "label": "Mostrar el botón de transferencia",
-        "default": true
+        "default": false
       },
       {
         "type": "text",
@@ -379,7 +396,7 @@
         "id": "arrepentimiento_url",
         "label": "Botón de arrepentimiento: destino",
         "info": "Requisito legal en Argentina: tiene que estar visible en el pie.",
-        "default": "mailto:susurrosenrelieve@gmail.com?subject=Arrepentimiento%20de%20compra"
+        "default": "/pages/contacto"
       }
     ]
   }

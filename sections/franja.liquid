@@ -1,0 +1,134 @@
+{% comment %}
+  Franja verde con íconos: sirve para «Beneficios» (hecho para ti, sin tinta…) y para la franja de confianza
+  (envío gratis, pago seguro…). En las fichas de clips, «sello» pasa a «clip» (como hacía la ficha de Tiendanube).
+{% endcomment %}
+
+{%- capture ver -%}{%- render 'ms-ver', solo: section.settings.only_types, menos: section.settings.except_types -%}{%- endcapture -%}
+{%- if ver == 'si' and section.blocks.size > 0 -%}
+  {%- liquid
+    assign tipo = product.type | handleize
+    assign n = 0
+    for block in section.blocks
+      capture ver_b
+        render 'ms-ver', solo: '', menos: block.settings.except_types
+      endcapture
+      if ver_b == 'si'
+        assign n = n | plus: 1
+      endif
+    endfor
+  -%}
+  <section class="ms-franja{% if section.settings.style == 'confianza' %} ms-franja--co{% endif %}" aria-label="{{ section.settings.aria_label | escape }}">
+    <ul style="--ms-franja-n: {{ n | at_most: 4 }}">
+      {%- for block in section.blocks -%}
+        {%- capture ver_b -%}{%- render 'ms-ver', solo: '', menos: block.settings.except_types -%}{%- endcapture -%}
+        {%- if ver_b != 'si' -%}{%- continue -%}{%- endif -%}
+        {%- liquid
+          assign b_titulo = block.settings.title
+          assign b_texto = block.settings.text
+          if tipo == 'clip'
+            assign b_titulo = b_titulo | replace: 'sellos', 'clips' | replace: 'sello', 'clip'
+            assign b_texto = b_texto | replace: 'sellos', 'clips' | replace: 'sello', 'clip'
+          endif
+        -%}
+        <li {{ block.shopify_attributes }}>
+          {%- render 'ms-icono-franja', icono: block.settings.icon -%}
+          <h3>{{ b_titulo }}</h3>
+          <p>{{ b_texto }}</p>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </section>
+  {%- if section.settings.spacer -%}<div class="ms-esp" aria-hidden="true"></div>{%- endif -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Franja verde con íconos",
+  "settings": [
+    {
+      "type": "select",
+      "id": "style",
+      "label": "Trazo de los íconos",
+      "options": [
+        { "value": "beneficios", "label": "Beneficios (trazo grueso)" },
+        { "value": "confianza", "label": "Confianza (trazo fino)" }
+      ],
+      "default": "beneficios"
+    },
+    {
+      "type": "text",
+      "id": "aria_label",
+      "label": "Nombre para lectores de pantalla",
+      "default": "Beneficios"
+    },
+    {
+      "type": "checkbox",
+      "id": "spacer",
+      "label": "Dejar un espacio en blanco debajo",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Dónde se muestra (solo en la ficha)"
+    },
+    {
+      "type": "text",
+      "id": "only_types",
+      "label": "Solo en estos tipos de producto",
+      "info": "Separados por coma, en minúsculas y con guiones: embosador, embosador-iniciales, embosador-inicial-unica, embosador-con-tu-diseno, clip, stickers, gift-card. Vacío = todos."
+    },
+    {
+      "type": "text",
+      "id": "except_types",
+      "label": "No mostrar en estos tipos"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Ítem",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Ícono",
+          "options": [
+            { "value": "corazon", "label": "Corazón con brillo" },
+            { "value": "brillos", "label": "Brillos" },
+            { "value": "mancha", "label": "Mancha de tinta" },
+            { "value": "libros", "label": "Libros" },
+            { "value": "camion", "label": "Camión" },
+            { "value": "carro", "label": "Carrito" },
+            { "value": "corazon2", "label": "Corazón" },
+            { "value": "sobre", "label": "Sobre" }
+          ],
+          "default": "corazon"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Título",
+          "default": "hecho para ti"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Texto",
+          "default": "un sello personal para tu colección única"
+        },
+        {
+          "type": "text",
+          "id": "except_types",
+          "label": "No mostrar en estos tipos de producto",
+          "info": "Por ejemplo, «stickers» para que «Envío gratis» no salga en la ficha de stickers."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Franja verde con íconos"
+    }
+  ]
+}
+{% endschema %}

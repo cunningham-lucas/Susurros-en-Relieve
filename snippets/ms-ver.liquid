@@ -1,0 +1,18 @@
+{% doc %}
+  ¿Se muestra esta sección en la página actual? Devuelve `si` o nada. Fuera de la ficha siempre se muestra;
+  en la ficha depende del tipo del producto (ver snippets/ms-tipo.liquid).
+
+  @param {string} [solo] - Tipos en los que se muestra (vacío = todos)
+  @param {string} [menos] - Tipos en los que no se muestra
+
+  @example
+  {% capture ver %}{% render 'ms-ver', solo: section.settings.only_types, menos: section.settings.except_types %}{% endcapture %}
+{% enddoc %}
+{%- liquid
+  if template.name == 'product'
+    assign ms_ver_tipo = product.type | handleize
+    render 'ms-tipo', tipo: ms_ver_tipo, solo: solo, menos: menos
+  else
+    echo 'si'
+  endif
+-%}

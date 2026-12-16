@@ -1,103 +1,49 @@
 {% comment %}
-  Reseñas en tarjetas apiladas, con el resumen arriba (promedio, cantidad y barras por estrella), calculado con los
-  bloques cargados. En Tiendanube venían de la app AVALA, que no existe en Shopify: acá cada reseña es un bloque que
-  se carga a mano. SIN BLOQUES LA SECCIÓN NO SE MUESTRA. Cargar solo reseñas reales.
+  Muro de reseñas con foto, como el de la app de reseñas que tenía la tienda en Tiendanube (AVALA, que no existe en
+  Shopify): estrellas y cantidad arriba, tarjetas en columnas (foto, nombre con tilde, estrellas y texto) y «Ver más reseñas».
+  Cada reseña es un bloque: nombre, estrellas, texto y foto. Sin fecha ni etiqueta de origen. SIN BLOQUES NO SE MUESTRA.
+  Cargar solo reseñas reales.
 {% endcomment %}
 
-{%- unless template.name == 'product' -%}
-  {{ 'secciones.css' | asset_url | stylesheet_tag }}
-{%- endunless -%}
-
-{%- if section.blocks.size > 0 -%}
+{%- capture ver -%}{%- render 'ms-ver', solo: section.settings.only_types, menos: section.settings.except_types -%}{%- endcapture -%}
+{%- if ver == 'si' and section.blocks.size > 0 -%}
   {%- liquid
     assign n = section.blocks.size
-    assign suma = 0
-    assign n5 = 0
-    assign n4 = 0
-    assign n3 = 0
-    assign n2 = 0
-    assign n1 = 0
-    for block in section.blocks
-      assign e = block.settings.stars
-      assign suma = suma | plus: e
-      case e
-        when 5
-          assign n5 = n5 | plus: 1
-        when 4
-          assign n4 = n4 | plus: 1
-        when 3
-          assign n3 = n3 | plus: 1
-        when 2
-          assign n2 = n2 | plus: 1
-        else
-          assign n1 = n1 | plus: 1
-      endcase
-    endfor
-    assign promedio = suma | times: 1.0 | divided_by: n | round: 1 | append: '' | remove: '.0' | replace: '.', ','
-    assign cuentas = n5 | append: ',' | append: n4 | append: ',' | append: n3 | append: ',' | append: n2 | append: ',' | append: n1 | split: ','
     assign visibles = section.settings.visible
   -%}
-  <div class="rov-abajo">
-    <section class="rov-res" id="rov-resenas" aria-label="{{ section.settings.aria_label | escape }}" data-rov-resenas>
-      <div class="rov-rs-cab">
-        <p class="rov-rs-prom"><span class="rov-rs-estrella" aria-hidden="true">★</span><span>{{ promedio }}</span></p>
-        <p class="rov-rs-n">{{ n }} {% if n == 1 %}{{ section.settings.label_one }}{% else %}{{ section.settings.label_many }}{% endif %}</p>
-        <ul class="rov-rs-dist">
-          {%- for c in cuentas -%}
-            {%- liquid
-              assign estrellas = 6 | minus: forloop.index
-              assign c_n = c | plus: 0
-              assign ancho = c_n | times: 100.0 | divided_by: n | round
-            -%}
-            <li>
-              <span class="rov-rs-st" role="img" aria-label="{{ estrellas }} de 5">
-                {%- for i in (1..5) -%}
-                  {%- if i <= estrellas -%}★{%- else -%}☆{%- endif -%}
-                {%- endfor -%}
-              </span>
-              <span class="rov-rs-barra"><i style="width:{{ ancho }}%"></i></span>
-              <span class="rov-rs-c">({{ c_n }})</span>
-            </li>
-          {%- endfor -%}
-        </ul>
-      </div>
-
-      <div class="rov-rs-lista">
-        {%- for block in section.blocks -%}
-          {%- liquid
-            assign tiene_foto = false
-            if block.settings.image != blank or block.settings.image_url != blank
-              assign tiene_foto = true
-            endif
-          -%}
-          <article
-            class="rov-rs-card{% if tiene_foto %} rov-rs-card--foto{% endif %}"
-            {% if forloop.index > visibles %}hidden data-rov-rs-mas{% endif %}
-            {{ block.shopify_attributes }}
-          >
-            <div class="rov-rs-tx">
-              <p class="rov-rs-autor">{{ block.settings.author }}</p>
-              <p class="rov-rs-st" role="img" aria-label="{{ block.settings.stars }} de 5">
-                {%- for i in (1..5) -%}
-                  {%- if i <= block.settings.stars -%}★{%- else -%}☆{%- endif -%}
-                {%- endfor -%}
-              </p>
-              <div class="rov-rs-texto">{{ block.settings.text | newline_to_br }}</div>
+  <section class="ms-res" id="resenas" aria-labelledby="res-{{ section.id }}" data-rov-resenas>
+    {%- if section.settings.title != blank -%}
+      <h2 class="ms-res__t" id="res-{{ section.id }}">{{ section.settings.title }}</h2>
+    {%- endif -%}
+    <p class="ms-res__cab" {% if section.settings.title == blank %}id="res-{{ section.id }}"{% endif %}>
+      <span class="ms-res__st" aria-hidden="true">★★★★★</span>
+      <span>{{ n }} {% if n == 1 %}{{ section.settings.label_one }}{% else %}{{ section.settings.label_many }}{% endif %}</span>
+    </p>
+    <div class="ms-res__muro">
+      {%- for block in section.blocks -%}
+        <article class="ms-res__c" {% if forloop.index > visibles %}hidden data-rov-rs-mas{% endif %} {{ block.shopify_attributes }}>
+          {%- if block.settings.image != blank or block.settings.image_url != blank -%}
+            <div class="ms-res__foto">
+              {%- render 'rov-img', image: block.settings.image, url: block.settings.image_url, alt: '', width: 400, height: 400, sizes: '(min-width: 990px) 220px, 45vw' -%}
             </div>
-            {%- if tiene_foto -%}
-              <div class="rov-rs-foto">
-                {%- render 'rov-img', image: block.settings.image, url: block.settings.image_url, alt: '', width: 186, height: 248, sizes: '93px' -%}
-              </div>
-            {%- endif -%}
-          </article>
-        {%- endfor -%}
-      </div>
-
-      {%- if n > visibles -%}
-        <button type="button" class="rov-rs-ver" data-rov-rs-ver>{{ section.settings.more_label }}</button>
-      {%- endif -%}
-    </section>
-  </div>
+          {%- endif -%}
+          <p class="ms-res__n">
+            {{ block.settings.author }}
+            <svg width="13" height="13" viewBox="0 0 13 13" role="img" aria-label="Compra verificada"><circle cx="6.5" cy="6.5" r="6.5" fill="#121212"/><path d="M3.6 6.7l2 2 3.8-4" fill="none" stroke="#fff" stroke-width="1.5"/></svg>
+          </p>
+          <p class="ms-res__st" role="img" aria-label="{{ block.settings.stars }} de 5 estrellas">
+            {%- for i in (1..5) -%}
+              {%- if i <= block.settings.stars -%}★{%- else -%}☆{%- endif -%}
+            {%- endfor -%}
+          </p>
+          <div class="ms-res__tx">{{ block.settings.text | newline_to_br }}</div>
+        </article>
+      {%- endfor -%}
+    </div>
+    {%- if n > visibles -%}
+      <p class="ms-res__mas"><button type="button" data-rov-rs-ver>{{ section.settings.more_label }}</button></p>
+    {%- endif -%}
+  </section>
 {%- endif -%}
 
 {% schema %}
@@ -107,18 +53,17 @@
   "settings": [
     {
       "type": "paragraph",
-      "content": "Sin reseñas cargadas esta sección no se muestra. Cargá solo reseñas reales de clientes."
+      "content": "Cada reseña es un bloque. Sin bloques la sección no se muestra. Cargar solo reseñas reales."
     },
     {
       "type": "text",
-      "id": "aria_label",
-      "label": "Nombre para lectores de pantalla",
-      "default": "Reseñas de clientes"
+      "id": "title",
+      "label": "Título (opcional)"
     },
     {
       "type": "text",
       "id": "label_many",
-      "label": "Palabra junto a la cantidad (plural)",
+      "label": "Palabra junto a la cantidad",
       "default": "Reseñas"
     },
     {
@@ -130,18 +75,34 @@
     {
       "type": "range",
       "id": "visible",
-      "label": "Reseñas a la vista antes de «Mostrar más»",
-      "min": 1,
-      "max": 20,
+      "label": "Reseñas visibles al entrar",
+      "min": 4,
+      "max": 50,
       "step": 1,
-      "default": 5
+      "default": 10
     },
     {
       "type": "text",
       "id": "more_label",
       "label": "Botón para ver el resto",
-      "default": "Mostrar más reseñas"
+      "default": "Ver más reseñas"
+    },
+    {
+      "type": "header",
+      "content": "Dónde se muestra (solo en la ficha)"
+    },
+    {
+      "type": "text",
+      "id": "only_types",
+      "label": "Solo en estos tipos de producto",
+      "info": "Separados por coma, en minúsculas y con guiones: embosador, embosador-iniciales, embosador-inicial-unica, embosador-con-tu-diseno, clip, stickers, gift-card. Vacío = todos."
+    },
+    {
+      "type": "text",
+      "id": "except_types",
+      "label": "No mostrar en estos tipos"
     }
+
   ],
   "blocks": [
     {
@@ -151,7 +112,8 @@
         {
           "type": "text",
           "id": "author",
-          "label": "Nombre"
+          "label": "Nombre",
+          "default": "Nombre"
         },
         {
           "type": "range",
@@ -170,12 +132,12 @@
         {
           "type": "image_picker",
           "id": "image",
-          "label": "Foto (opcional)"
+          "label": "Foto"
         },
         {
           "type": "text",
           "id": "image_url",
-          "label": "Foto: dirección externa (opcional)"
+          "label": "Foto: dirección externa (si no hay imagen subida)"
         }
       ]
     }

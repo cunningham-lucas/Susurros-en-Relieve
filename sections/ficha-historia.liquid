@@ -1,0 +1,119 @@
+{% comment %}
+  «Una historia personal en cada libro»: texto con acordeones en cajas grises a un lado y video cuadrado al otro
+  (en celular, el video arriba). Es la sección `sdl-fi-hi` de la ficha tipo MiSello. Los acordeones se abren de a uno.
+  El video se pide recién cerca de la pantalla (misello.js) y tiene botón de pausa.
+{% endcomment %}
+
+{%- capture ver -%}{%- render 'ms-ver', solo: section.settings.only_types, menos: section.settings.except_types -%}{%- endcapture -%}
+{%- if ver == 'si' -%}
+  {%- liquid
+    assign tipo = product.type | handleize
+    assign titulo = section.settings.title
+    assign texto = section.settings.text
+    if tipo == 'clip'
+      assign titulo = titulo | replace: 'sellos', 'clips' | replace: 'sello', 'clip'
+      assign texto = texto | replace: 'sellos', 'clips' | replace: 'sello', 'clip'
+    endif
+  -%}
+  <section class="sdl-fi-s sdl-fi-hi" aria-labelledby="hi-{{ section.id }}">
+    <div class="sdl-fi-tx">
+      <h2 id="hi-{{ section.id }}">{{ titulo }}</h2>
+      <p>{{ texto }}</p>
+      {%- if section.blocks.size > 0 -%}
+        <div class="sdl-fi-ac">
+          {%- for block in section.blocks -%}
+            <details name="hi-{{ section.id }}" {{ block.shopify_attributes }}>
+              <summary>{{ block.settings.title }}</summary>
+              <div>{{ block.settings.text }}</div>
+            </details>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+    <div class="sdl-fi-vi">
+      {%- if section.settings.video_url != blank -%}
+        <video width="1080" height="1080" muted loop playsinline preload="none" {% if section.settings.poster_url != blank %}data-poster="{{ section.settings.poster_url | escape }}"{% endif %} data-src="{{ section.settings.video_url | escape }}" aria-hidden="true"></video>
+        <button type="button" class="ms-pp" aria-label="Pausar el video" data-ms-pausa></button>
+      {%- elsif section.settings.image != blank -%}
+        {%- render 'rov-img', image: section.settings.image, alt: section.settings.image.alt, sizes: '(min-width: 768px) 50vw, 100vw' -%}
+      {%- endif -%}
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Historia con video",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Título",
+      "default": "Una historia personal en cada libro"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Texto",
+      "default": "Siente esa calidez nostálgica cuando cada sello deja tu firma personal en el corazón de tu querida colección. Convierte tu biblioteca en un tesoro hecho a medida, donde cada página susurra tu nombre y te une para siempre a tus historias favoritas."
+    },
+    {
+      "type": "text",
+      "id": "video_url",
+      "label": "Video (dirección del .mp4, cuadrado)",
+      "default": "https://cdn.shopify.com/videos/c/vp/3521394f1d1a47fdb49e669c3552103b/3521394f1d1a47fdb49e669c3552103b.HD-1080p-3.3Mbps-64150448.mp4"
+    },
+    {
+      "type": "text",
+      "id": "poster_url",
+      "label": "Imagen de espera del video (dirección)"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Imagen (si no hay video)"
+    },
+    {
+      "type": "header",
+      "content": "Dónde se muestra (solo en la ficha)"
+    },
+    {
+      "type": "text",
+      "id": "only_types",
+      "label": "Solo en estos tipos de producto",
+      "info": "Separados por coma, en minúsculas y con guiones: embosador, embosador-iniciales, embosador-inicial-unica, embosador-con-tu-diseno, clip, stickers, gift-card. Vacío = todos."
+    },
+    {
+      "type": "text",
+      "id": "except_types",
+      "label": "No mostrar en estos tipos"
+    }
+
+  ],
+  "blocks": [
+    {
+      "type": "acordeon",
+      "name": "Acordeón",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Título",
+          "default": "Política de Envíos"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Texto",
+          "default": "<p>Hacemos envíos a toda Argentina.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Historia con video"
+    }
+  ]
+}
+{% endschema %}

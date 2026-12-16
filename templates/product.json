@@ -3,327 +3,293 @@
     "main": {
       "type": "main-product",
       "blocks": {
-        "linea_1": {
-          "type": "linea",
-          "settings": {
-            "emoji": "🎁",
-            "text": "El regalo que emociona a cualquier lector"
-          }
-        },
-        "linea_2": {
-          "type": "linea",
-          "settings": {
-            "emoji": "✍️",
-            "text": "Hacé tuya tu biblioteca, con tu nombre"
-          }
-        },
-        "linea_3": {
-          "type": "linea",
-          "settings": {
-            "emoji": "⚡",
-            "text": "Sin tinta y nítido, listo en segundos"
-          }
-        },
-        "linea_4": {
-          "type": "linea",
-          "settings": {
-            "emoji": "🛡️",
-            "text": "De acero, para toda la vida"
-          }
-        },
-        "catalogo_ori": {
-          "type": "catalogo",
-          "settings": {
-            "title": "Originales",
-            "designs": "ORI-01 | Daga y laurel\nORI-02\nORI-03 | Girasol\nORI-05\nORI-06\nORI-07\nORI-08\nORI-09\nORI-10\nORI-11\nORI-12\nORI-13\nORI-14\nORI-15\nORI-16\nORI-17\nORI-18\nORI-19\nORI-20\nORI-21\nORI-22\nORI-23\nORI-24\nORI-25\nORI-26\nORI-27\nORI-28\nORI-29\nORI-30 | Gato con libros y mariposas",
-            "thumb_url_pattern": ""
-          }
-        },
-        "edicion_clasico": {
+        "edicion_1": {
           "type": "edicion",
           "settings": {
+            "familia": "embosador",
             "variante": "Embosador clásico",
-            "nombre": "Embosador clásico",
-            "cartel": "",
-            "linea_1": "",
-            "linea_2": "",
-            "colores_no": "Plata mate",
-            "es_pack": false
+            "colores_no": "Plata mate, Plata esmerilada"
           }
         },
-        "edicion_autor": {
+        "edicion_2": {
           "type": "edicion",
           "settings": {
+            "familia": "embosador",
             "variante": "Embosador de Autor",
-            "nombre": "Embosador de autor",
+            "linea": "Grabado Floral Premium ✨",
             "cartel": "ELEGIDO POR EL 95% DE LOS CLIENTES",
-            "linea_1": "",
-            "linea_2": "Grabado floral premium ✨",
-            "colores_no": "Blanco crema",
-            "es_pack": false
+            "colores_no": "Plata esmerilada, Blanco crema"
           }
         },
-        "edicion_pack": {
+        "edicion_3": {
           "type": "edicion",
           "settings": {
+            "familia": "embosador",
             "variante": "Pack regalo",
-            "nombre": "Pack regalo",
-            "cartel": "",
-            "linea_1": "¡El regalo perfecto! 🎁",
-            "linea_2": "75 stickers dorados extra (100 en total) + gift card de [gift_card] ✨",
-            "colores_no": "Blanco crema",
+            "linea": "¡El regalo perfecto! 🎁",
+            "cartel": "EL MAYOR AHORRO",
+            "cartel_negro": true,
+            "es_pack": true,
+            "colores_no": "Plata esmerilada, Blanco crema"
+          }
+        },
+        "edicion_4": {
+          "type": "edicion",
+          "settings": {
+            "familia": "clip",
+            "variante": "Clip",
+            "colores_ocultos": "Plata mate"
+          }
+        },
+        "edicion_5": {
+          "type": "edicion",
+          "settings": {
+            "familia": "clip",
+            "variante": "Pack regalo",
+            "linea": "¡El regalo perfecto! 🎁",
+            "cartel": "El regalo más completo",
+            "cartel_negro": true,
             "es_pack": true
           }
         },
-        "regalo_stickers": {
-          "type": "regalo",
+        "amado_1": {
+          "type": "amado",
           "settings": {
-            "nombre": "25 stickers dorados",
-            "no_en": "Embosador clásico",
-            "candado_arriba": "Desde",
-            "candado_abajo": "de Autor",
-            "valor": 15000,
-            "image_url": "https://dcdn-us.mitiendanube.com/stores/008/442/578/media/2cc8206b-chat-98e572016099/webp/240.webp",
-            "exclusivo": false
+            "video_url": "https://videos-susurros.pages.dev/embosador-con-logo-v1.mp4",
+            "image_url": "https://dcdn-us.mitiendanube.com/stores/008/442/578/media/f916d46e-video-logo-espera/avif/404.avif"
           }
         },
-        "regalo_estuche": {
-          "type": "regalo",
+        "amado_2": {
+          "type": "amado",
           "settings": {
-            "nombre": "Estuche de viaje",
-            "valor": 15000,
-            "image_url": "https://dcdn-us.mitiendanube.com/stores/008/442/578/media/cdab1ac0-chat-fbbafdc425e9/webp/240.webp",
-            "exclusivo": false
+            "image_url": "https://dcdn-us.mitiendanube.com/stores/008/442/578/media/10c00b5d-resena-1/avif/480.avif",
+            "alt": "Foto de una clienta con su embosador"
           }
         },
-        "regalo_giftcard": {
-          "type": "regalo",
+        "amado_3": {
+          "type": "amado",
           "settings": {
-            "nombre": "Gift card de [valor]",
-            "valor": 30000,
-            "image_url": "",
-            "exclusivo": true
+            "image_url": "https://dcdn-us.mitiendanube.com/stores/008/442/578/media/06a32671-resena-2/avif/480.avif",
+            "alt": "Foto de una clienta con su embosador"
           }
         },
-        "pago_visa": {
-          "type": "pago",
+        "amado_4": {
+          "type": "amado",
           "settings": {
-            "image_url": "https://d26lpennugtm8s.cloudfront.net/assets/common/img/logos/payment/new_logos_payment/visa@2x.png",
-            "alt": "visa"
+            "image_url": "https://dcdn-us.mitiendanube.com/stores/008/442/578/media/e1f0b8e9-resena-3/avif/480.avif",
+            "alt": "Foto de una clienta con su embosador"
           }
         },
-        "pago_mastercard": {
-          "type": "pago",
+        "amado_5": {
+          "type": "amado",
           "settings": {
-            "image_url": "https://d26lpennugtm8s.cloudfront.net/assets/common/img/logos/payment/new_logos_payment/mastercard@2x.png",
-            "alt": "mastercard"
+            "image_url": "https://dcdn-us.mitiendanube.com/stores/008/442/578/media/45333f28-resena-4/avif/480.avif",
+            "alt": "Foto de una clienta con su embosador"
+          }
+        }
+      },
+      "block_order": [
+        "edicion_1",
+        "edicion_2",
+        "edicion_3",
+        "edicion_4",
+        "edicion_5",
+        "amado_1",
+        "amado_2",
+        "amado_3",
+        "amado_4",
+        "amado_5"
+      ],
+      "settings": {}
+    },
+    "clips-logo": {
+      "type": "ficha-clips",
+      "settings": {
+        "only_types": "embosador-con-tu-diseno"
+      }
+    },
+    "pasos-gift": {
+      "type": "pasos",
+      "blocks": {
+        "paso_1": {
+          "type": "paso",
+          "settings": {
+            "title": "1. Elegí tu Gift Card",
+            "text": "Seleccioná el monto que querés regalar."
           }
         },
-        "pago_amex": {
-          "type": "pago",
+        "paso_2": {
+          "type": "paso",
           "settings": {
-            "image_url": "https://d26lpennugtm8s.cloudfront.net/assets/common/img/logos/payment/new_logos_payment/amex@2x.png",
-            "alt": "amex"
+            "title": "2. Enviá tu regalo",
+            "text": "Recibila por email, lista para sorprender."
           }
         },
-        "pago_tarjeta_naranja": {
-          "type": "pago",
+        "paso_3": {
+          "type": "paso",
           "settings": {
-            "image_url": "https://d26lpennugtm8s.cloudfront.net/assets/common/img/logos/payment/new_logos_payment/ar/tarjeta-naranja@2x.png",
-            "alt": "tarjeta naranja"
+            "title": "3. ¡Que lo personalice!",
+            "text": "Podrá elegir su diseño, color y nombre usando el código."
           }
-        },
-        "pago_cabal": {
-          "type": "pago",
-          "settings": {
-            "image_url": "https://d26lpennugtm8s.cloudfront.net/assets/common/img/logos/payment/new_logos_payment/ar/cabal@2x.png",
-            "alt": "cabal"
-          }
-        },
-        "pago_pagofacil": {
-          "type": "pago",
-          "settings": {
-            "image_url": "https://d26lpennugtm8s.cloudfront.net/assets/common/img/logos/payment/new_logos_payment/pagofacil@2x.png",
-            "alt": "pagofacil"
-          }
-        },
-        "testimonio_1": {
-          "type": "testimonio",
-          "settings": {
-            "text": "10/10, excelente calidad y muy bien empaquetado. ¡Sin duda volveré a comprar!",
-            "author": "Hemmy"
-          }
-        },
-        "testimonio_2": {
-          "type": "testimonio",
-          "settings": {
-            "text": "¡Es genial! Llegó sin ningún problema y con la personalización solicitada :)",
-            "author": "Rachel"
-          }
-        },
-        "testimonio_3": {
-          "type": "testimonio",
-          "settings": {
-            "text": "Perfecto y muy bonito, un artículo de calidad.",
-            "author": "Coralie"
-          }
-        },
+        }
+      },
+      "block_order": [
+        "paso_1",
+        "paso_2",
+        "paso_3"
+      ],
+      "settings": {
+        "title": "Cómo funciona",
+        "only_types": "gift-card"
+      }
+    },
+    "historia": {
+      "type": "ficha-historia",
+      "blocks": {
         "acordeon_1": {
           "type": "acordeon",
           "settings": {
-            "icon": "corazon",
-            "title": "¿Cómo personalizo mi embosador?",
-            "text": "<p>¡Crear tu sello personalizado es muy fácil! Simplemente elegí el diseño que más te guste, escribí el nombre que quieras incluir y hacé clic en «Agregar al carrito». Empezamos a preparar tu sello el siguiente día hábil.</p>"
+            "title": "Política de Envíos",
+            "text": "<p>Hacemos envíos a toda Argentina. Preparamos tu pedido en 14 días corridos como máximo desde la compra; normalmente está antes. Cuando lo despachamos, te enviamos por email el número de seguimiento para que puedas seguir tu envío hasta la puerta de tu casa.</p>"
           }
         },
         "acordeon_2": {
           "type": "acordeon",
           "settings": {
-            "icon": "camion",
-            "title": "Envío seguro con seguimiento",
-            "text": "<p>Hacemos envíos gratis a toda Argentina, con número de seguimiento. Lo recibís en 14 días hábiles como máximo desde la compra, contando fabricación y envío; normalmente llega antes. El seguimiento te llega apenas empieza la producción.</p>"
-          }
-        },
-        "acordeon_3": {
-          "type": "acordeon",
-          "settings": {
-            "icon": "escudo",
-            "title": "Garantía de 90 días",
-            "text": "<p>Tenés 90 días desde que recibís tu pedido para pedir el reembolso total o un cambio. El producto tiene que estar en su estado original. Escribinos desde el formulario de contacto y te explicamos cómo seguir.</p>"
+            "title": "Garantía de Satisfacción de 90 Días",
+            "text": "<p>Queremos que estés completamente satisfecho con tu compra. Por eso ofrecemos una garantía de satisfacción de 90 días. Si no quedas totalmente contento con <strong>Susurros en Relieve</strong>, puedes devolverlo y recibir un reembolso completo — sin preguntas.</p>"
           }
         }
       },
       "block_order": [
-        "linea_1",
-        "linea_2",
-        "linea_3",
-        "linea_4",
-        "catalogo_ori",
-        "edicion_clasico",
-        "edicion_autor",
-        "edicion_pack",
-        "regalo_stickers",
-        "regalo_estuche",
-        "regalo_giftcard",
-        "pago_visa",
-        "pago_mastercard",
-        "pago_amex",
-        "pago_tarjeta_naranja",
-        "pago_cabal",
-        "pago_pagofacil",
-        "testimonio_1",
-        "testimonio_2",
-        "testimonio_3",
         "acordeon_1",
-        "acordeon_2",
-        "acordeon_3"
-      ],
-      "settings": {}
-    },
-    "videos": {
-      "type": "videos-clientes",
-      "blocks": {
-        "video_1": {
-          "type": "video",
-          "settings": {
-            "poster_url": "https://dcdn-us.mitiendanube.com/stores/008/442/578/media/33e0ca2c-chat-344255b39430/webp/480.webp",
-            "anim_url": "https://rovemira-susurros.pages.dev/rov-cliente-1-v1.webp",
-            "alt": "Clienta sellando la primera hoja de un libro"
-          }
-        },
-        "video_2": {
-          "type": "video",
-          "settings": {
-            "poster_url": "https://dcdn-us.mitiendanube.com/stores/008/442/578/media/0ee0755e-chat-14aea097c55f/webp/480.webp",
-            "anim_url": "https://rovemira-susurros.pages.dev/rov-cliente-2-v1.webp",
-            "alt": "Clienta sellando un sticker dorado sobre la tapa de un libro"
-          }
-        },
-        "video_3": {
-          "type": "video",
-          "settings": {
-            "poster_url": "https://dcdn-us.mitiendanube.com/stores/008/442/578/media/e2e2b860-chat-ea846f563f12/webp/480.webp",
-            "anim_url": "https://rovemira-susurros.pages.dev/rov-cliente-3-v1.webp",
-            "alt": "Clienta sellando un sticker entre libros y girasoles"
-          }
-        },
-        "video_4": {
-          "type": "video",
-          "settings": {
-            "poster_url": "https://dcdn-us.mitiendanube.com/stores/008/442/578/media/17f7ff42-chat-7d186b2385aa/webp/480.webp",
-            "anim_url": "https://rovemira-susurros.pages.dev/rov-cliente-4-v1.webp",
-            "alt": "Clienta mostrando un libro con su sello en la primera hoja"
-          }
-        },
-        "video_5": {
-          "type": "video",
-          "settings": {
-            "poster_url": "https://dcdn-us.mitiendanube.com/stores/008/442/578/media/5d49902e-chat-7474eed97acc/webp/480.webp",
-            "anim_url": "https://rovemira-susurros.pages.dev/rov-cliente-5-v1.webp",
-            "alt": "Stickers dorados con el sello en relieve"
-          }
-        }
-      },
-      "block_order": [
-        "video_1",
-        "video_2",
-        "video_3",
-        "video_4",
-        "video_5"
+        "acordeon_2"
       ],
       "settings": {
-        "title": "Amado por miles de lectores"
+        "video_url": "https://cdn.shopify.com/videos/c/vp/3521394f1d1a47fdb49e669c3552103b/3521394f1d1a47fdb49e669c3552103b.HD-1080p-3.3Mbps-64150448.mp4",
+        "except_types": "stickers, gift-card"
+      }
+    },
+    "beneficios": {
+      "type": "franja",
+      "blocks": {
+        "item_1": {
+          "type": "item",
+          "settings": {
+            "icon": "corazon",
+            "title": "hecho para ti",
+            "text": "un sello personal para tu colección única"
+          }
+        },
+        "item_2": {
+          "type": "item",
+          "settings": {
+            "icon": "brillos",
+            "title": "precisión & artesanía",
+            "text": "diseñado para grabados nítidos y definidos"
+          }
+        },
+        "item_3": {
+          "type": "item",
+          "settings": {
+            "icon": "mancha",
+            "title": "sin tinta",
+            "text": "olvídate de los sellos manchados: los nuestros graban de forma limpia y rápida"
+          }
+        },
+        "item_4": {
+          "type": "item",
+          "settings": {
+            "icon": "libros",
+            "title": "cuida tus páginas",
+            "text": "graba tus tesoros con suavidad en solo unos segundos"
+          }
+        }
+      },
+      "block_order": [
+        "item_1",
+        "item_2",
+        "item_3",
+        "item_4"
+      ],
+      "settings": {
+        "style": "beneficios",
+        "aria_label": "Beneficios",
+        "except_types": "stickers, gift-card"
+      }
+    },
+    "sin-riesgo": {
+      "type": "imagen-con-texto",
+      "settings": {
+        "style": "ficha",
+        "title": "Una compra sin riesgo",
+        "text": "<p>Queremos que estés completamente satisfecho con tu compra. Por eso ofrecemos una garantía de satisfacción de 90 días. Si no estás 100 % feliz con <strong>Susurros en Relieve</strong>, puedes devolverlo y recibir un reembolso completo. Sin preguntas.</p>",
+        "image_url": "https://dcdn-us.mitiendanube.com/stores/008/442/578/media/c0f09757-04/avif/640.avif",
+        "alt": "El embosador marcando el relieve «From the library of» en la hoja de un libro",
+        "except_types": "stickers, gift-card"
+      }
+    },
+    "stickers-texto": {
+      "type": "imagen-con-texto",
+      "settings": {
+        "style": "stickers",
+        "title": "Stickers para amantes de los libros",
+        "text": "<p>Haz que tu colección sea aún más personal con nuestros stickers, diseñados para usarse con tu sello personalizado. Estampa y coloca los stickers en la portada o en el interior del libro para dejar una firma única que perdura. Perfectos para quienes quieren dar a cada libro un toque especial y convertir cada lectura en una experiencia aún más personal.</p>",
+        "image_url": "https://dcdn-us.mitiendanube.com/stores/008/442/578/products/3-bokstickers-cb8f75a346dcad4d2c17960645993531-640-0.webp",
+        "alt": "Un sticker dorado estampado en relieve con el embosador",
+        "only_types": "stickers"
       }
     },
     "faq": {
-      "type": "faq-verde",
+      "type": "faq",
       "blocks": {
         "pregunta_1": {
           "type": "pregunta",
           "settings": {
-            "icon": "escudo",
-            "question": "¿Daña o arruga las páginas de mis libros?",
-            "answer": "<p>No. El embosador marca la hoja en relieve, sin romperla ni mancharla: no usa tinta. Las primeras veces probalo en un papel borrador.</p>"
+            "question": "¿Cómo creo mi sello de libros personalizado?",
+            "answer": "<p>Crear tu sello personalizado es muy fácil. Solo tienes que elegir el diseño de grabado, seleccionar una frase, escribir tu nombre y hacer clic en “Agregar al carrito”. Nosotros nos encargamos del resto y enviaremos tu sello personalizado poco después.</p>"
           }
         },
         "pregunta_2": {
           "type": "pregunta",
           "settings": {
-            "icon": "ojo",
-            "question": "¿Se va a ver bien el dibujo y mi nombre?",
-            "answer": "<p>Sí. Antes de comprar ves la vista previa del sello con tu diseño, tu nombre y la frase que elegiste, y la usamos para fabricarlo.</p>"
+            "question": "¿Cuánto tiempo tarda en llegar mi sello personalizado?",
+            "answer": "<p>Preparamos tu sello en <strong>14 días corridos</strong> como máximo desde la compra; normalmente está antes. Cuando lo despachamos, te enviamos por correo electrónico el número de seguimiento para que puedas rastrear tu envío hasta la puerta de tu casa.</p><p>*Aviso<strong>:</strong> durante los periodos festivos, tanto nosotros como los servicios de mensajería podemos experimentar una mayor demanda, lo que a veces puede afectar los tiempos de entrega.</p>"
           }
         },
         "pregunta_3": {
           "type": "pregunta",
           "settings": {
-            "icon": "lapiz",
-            "question": "¿Cómo personalizo mi sello?",
-            "answer": "<p>¡Crear tu sello personalizado es muy fácil! Simplemente elegí el diseño que más te guste, escribí el nombre que quieras incluir (hasta 20 caracteres, con mayúsculas y minúsculas) y hacé clic en «Agregar al carrito». Empezamos a preparar tu sello el siguiente día hábil.</p>"
+            "question": "¿Qué materiales son compatibles con Susurros en Relieve?",
+            "answer": "<p>Susurros en Relieve está diseñado para funcionar mejor con papel de libro estándar y nuestros stickers. También puede utilizarse en papeles un poco más gruesos (como papel acuarela), aunque no recomendamos usarlo sobre cartón u otros materiales demasiado gruesos.</p>"
           }
         },
         "pregunta_4": {
           "type": "pregunta",
           "settings": {
-            "icon": "mano",
-            "question": "¿Es difícil de usar? ¿Necesita tinta o recambios?",
-            "answer": "<p>Es muy fácil: ponés la hoja entre las dos caras del sello y presionás. No necesita tinta ni recambios. Presioná con fuerza moderada, guardalo en un lugar seco y limpialo con un paño seco.</p>"
+            "question": "¿No puedo simplemente escribir mi nombre en el libro?",
+            "answer": "<p>Escribir tu nombre con lapicera puede desvanecerse con el tiempo y corre el riesgo de correrse o dañar la página. Un embosador proporciona un marcaje permanente, sin tinta, que es discreto y elegante — lo que eleva el valor estético y emocional del libro.</p>"
           }
         },
         "pregunta_5": {
           "type": "pregunta",
           "settings": {
-            "icon": "capas",
-            "question": "¿Sobre qué materiales puedo usarlo?",
-            "answer": "<p>El embosador está pensado para funcionar mejor con papel de libro estándar, stickers y sobres. También se puede usar en papeles de mayor gramaje, pero no lo recomendamos para cartón ni materiales más gruesos.</p>"
+            "question": "¿La estampadora daña el libro?",
+            "answer": "<p>No, nuestras estampadoras están diseñadas para crear un grabado ligero y elegante sin dañar las páginas. Es una forma de rendir homenaje al libro y añadirle un toque personal sin afectar su estado.</p>"
           }
         },
         "pregunta_6": {
           "type": "pregunta",
           "settings": {
-            "icon": "diamante",
-            "question": "¿El embosador es de metal?",
-            "answer": "<p>Sí. Es de acero y está hecho para durar toda la vida.</p>"
+            "question": "¿Una estampación reduce el valor del libro?",
+            "answer": "<p>Si ves tus libros como una inversión para reventa, una estampación podría afectar su valor en el mercado de segunda mano. Pero para muchos amantes de los libros, lo más importante es el valor personal y construir una colección que refleje su propia historia y estilo.</p>"
+          }
+        },
+        "pregunta_7": {
+          "type": "pregunta",
+          "settings": {
+            "question": "¿Cómo puedo contactarlos?",
+            "answer": "<p>Puedes escribirnos a susurrosenrelieve@gmail.com – respondemos en menos de 24 horas, todos los días de la semana.</p>"
           }
         }
       },
@@ -333,188 +299,306 @@
         "pregunta_3",
         "pregunta_4",
         "pregunta_5",
-        "pregunta_6"
+        "pregunta_6",
+        "pregunta_7"
       ],
       "settings": {
-        "title": "Preguntas frecuentes"
+        "style": "ficha",
+        "title": "Preguntas Frecuentes",
+        "video_url": "https://cdn.shopify.com/videos/c/vp/3521394f1d1a47fdb49e669c3552103b/3521394f1d1a47fdb49e669c3552103b.HD-1080p-3.3Mbps-64150448.mp4",
+        "except_types": "stickers, gift-card"
       }
     },
-    "historia": {
-      "type": "texto-con-imagen",
-      "settings": {
-        "title": "Tu historia, en cada libro",
-        "text": "<p>Ese libro que no pudiste soltar. El que algún día te gustaría que leyeran tus hijos.</p><p>Imaginá abrirlo y ver tu nombre en relieve. Y que, años después, tus hijos o nietos descubran esa huella entre tus páginas.</p><p>Elegí el diseño que te representa y hacé tuya cada nueva historia. <strong>Una biblioteca con tu nombre y recuerdos para compartir.</strong></p>",
-        "image_url": "https://dcdn-us.mitiendanube.com/stores/008/442/578/media/8652487e-chat-6bc4d899cbdc/webp/1024.webp",
-        "anim_url": "https://rovemira-susurros.pages.dev/rov-historia-v1.webp",
-        "image_alt": "Mano sellando la primera hoja de un libro con el embosador",
-        "invert": false
-      }
-    },
-    "beneficios": {
-      "type": "beneficios",
+    "faq-gift": {
+      "type": "faq",
       "blocks": {
-        "beneficio_1": {
-          "type": "beneficio",
+        "pregunta_1": {
+          "type": "pregunta",
           "settings": {
-            "icon": "mano",
-            "title": "Hecho a mano",
-            "text": "Lo fabricamos nosotros, uno por uno"
+            "question": "¿Dónde recibo mi tarjeta de regalo digital?",
+            "answer": "<p>Te enviaremos tu Gift Card al correo electrónico que ingreses al finalizar la compra, dentro de las 24 horas. Podrás compartirla con quien quieras.</p>"
           }
         },
-        "beneficio_2": {
-          "type": "beneficio",
+        "pregunta_2": {
+          "type": "pregunta",
           "settings": {
-            "icon": "pluma",
-            "title": "Pieza única",
-            "text": "Tu diseño y tu nombre, solo para vos"
+            "question": "¿Cómo puedo personalizar mi sello en relieve?",
+            "answer": "<p>¡Crear tu sello personalizado es muy fácil! Elegí el diseño que más te guste, escribí el nombre que quieras incluir y hacé clic en «Agregar al carrito». Nos encargaremos de preparar tu sello y dejarlo listo para su envío.</p>"
           }
         },
-        "beneficio_3": {
-          "type": "beneficio",
+        "pregunta_3": {
+          "type": "pregunta",
           "settings": {
-            "icon": "corazon",
-            "title": "Artesanal",
-            "text": "Elaboración cuidada a mano, pieza por pieza"
+            "question": "¿En qué materiales puedo utilizar mi sello?",
+            "answer": "<p>Nuestro sello funciona mejor sobre papel de libros, stickers y sobres. También podés utilizarlo sobre papeles de mayor gramaje, aunque no recomendamos usarlo sobre cartón u otros materiales demasiado gruesos.</p>"
           }
         },
-        "beneficio_4": {
-          "type": "beneficio",
+        "pregunta_4": {
+          "type": "pregunta",
           "settings": {
-            "icon": "medalla",
-            "title": "Para toda la vida",
-            "text": "Acabado premium que se hereda"
+            "question": "¿Cuánto tarda en llegar mi sello personalizado?",
+            "answer": "<p>Preparamos tu sello en 14 días corridos como máximo desde la compra. Normalmente está antes.</p>"
           }
         }
       },
       "block_order": [
-        "beneficio_1",
-        "beneficio_2",
-        "beneficio_3",
-        "beneficio_4"
+        "pregunta_1",
+        "pregunta_2",
+        "pregunta_3",
+        "pregunta_4"
       ],
       "settings": {
-        "title": "El mejor regalo posible"
+        "style": "inicio",
+        "title": "Preguntas frecuentes",
+        "only_types": "gift-card"
       }
-    },
-    "librerias": {
-      "type": "marquesina-librerias",
-      "blocks": {
-        "nombre_1": {
-          "type": "nombre",
-          "settings": {
-            "name": "Yenny"
-          }
-        },
-        "nombre_2": {
-          "type": "nombre",
-          "settings": {
-            "name": "El Ateneo"
-          }
-        },
-        "nombre_3": {
-          "type": "nombre",
-          "settings": {
-            "name": "Cúspide"
-          }
-        },
-        "nombre_4": {
-          "type": "nombre",
-          "settings": {
-            "name": "Librería Santa Fe"
-          }
-        },
-        "nombre_5": {
-          "type": "nombre",
-          "settings": {
-            "name": "Librería Hernández"
-          }
-        },
-        "nombre_6": {
-          "type": "nombre",
-          "settings": {
-            "name": "SBS"
-          }
-        }
-      },
-      "block_order": [
-        "nombre_1",
-        "nombre_2",
-        "nombre_3",
-        "nombre_4",
-        "nombre_5",
-        "nombre_6"
-      ],
-      "settings": {
-        "aria_label": "Librerías",
-        "speed": 22.6
-      }
-    },
-    "conozco": {
-      "type": "texto-con-imagen",
-      "settings": {
-        "title": "El regalo que dice \"te conozco de verdad\"",
-        "text": "<p>Lo tiene todo y nunca acertás. Regalale un sello con su nombre y cada libro que ama se vuelve suyo, para siempre.</p><p>Y cada vez que lo abra, <strong>se va a acordar de vos</strong>. Un gesto que incluso sus hijos y nietos van a encontrar entre las páginas. <strong>Le regalás algo que se hereda.</strong></p>",
-        "image_url": "https://dcdn-us.mitiendanube.com/stores/008/442/578/media/657999da-chat-e35b59320803/webp/1024.webp",
-        "anim_url": "",
-        "image_alt": "Hoja de libro con el sello «Biblioteca de Emilia Serrano» en relieve, junto al embosador",
-        "invert": true
-      }
-    },
-    "noventa": {
-      "type": "noventa-dias",
-      "settings": {}
-    },
-    "tabla": {
-      "type": "tabla-comparativa",
-      "blocks": {
-        "fila_1": {
-          "type": "fila",
-          "settings": {
-            "text": "Para siempre"
-          }
-        },
-        "fila_2": {
-          "type": "fila",
-          "settings": {
-            "text": "Nombre y diseño"
-          }
-        },
-        "fila_3": {
-          "type": "fila",
-          "settings": {
-            "text": "Relieve, no daña"
-          }
-        },
-        "fila_4": {
-          "type": "fila",
-          "settings": {
-            "text": "Vista previa real"
-          }
-        }
-      },
-      "block_order": [
-        "fila_1",
-        "fila_2",
-        "fila_3",
-        "fila_4"
-      ],
-      "settings": {}
     },
     "resenas": {
       "type": "resenas",
-      "settings": {}
+      "blocks": {
+        "resena_1": {
+          "type": "resena",
+          "settings": {
+            "author": "Juliana",
+            "stars": 5,
+            "text": "Es incluso más bonito en persona. Un regalo súper especial que a los amantes de los libros les encantará!",
+            "image_url": "https://tnreviewsavatars.blob.core.windows.net/reviews/8442578_377546842_65a6190b-8e81-4bf5-9feb-f00462f5bc1a.webp"
+          }
+        },
+        "resena_2": {
+          "type": "resena",
+          "settings": {
+            "author": "Coralie",
+            "stars": 5,
+            "text": "Perfecto y muy bonito, un artículo de calidad.",
+            "image_url": "https://tnreviewsavatars.blob.core.windows.net/reviews/8442578_377546842_83e66ba5-4c84-4ab1-81a8-a720918f6d4c.webp"
+          }
+        },
+        "resena_3": {
+          "type": "resena",
+          "settings": {
+            "author": "N***a",
+            "stars": 5,
+            "text": "Me encanto! Se ve increíble! Queda super bien marcado y excelente calidad",
+            "image_url": "https://tnreviewsavatars.blob.core.windows.net/reviews/8442578_377546842_2120d7cc-826e-4b69-8b90-1422e23ceb42.webp"
+          }
+        },
+        "resena_4": {
+          "type": "resena",
+          "settings": {
+            "author": "G***j",
+            "stars": 5,
+            "text": "Un detalle muy agradable para un libro, mejor de lo que esperaba.",
+            "image_url": "https://tnreviewsavatars.blob.core.windows.net/reviews/8442578_377546842_09fb5275-fbd6-4647-9bda-4ffed3faf0b7.webp"
+          }
+        },
+        "resena_5": {
+          "type": "resena",
+          "settings": {
+            "author": "M***a",
+            "stars": 5,
+            "text": "Llegó rápidamente, personalización según lo solicitado. La calidad del producto es buena. Recomendado.",
+            "image_url": "https://tnreviewsavatars.blob.core.windows.net/reviews/8442578_377546842_0ccb8743-3de2-4ced-85d8-b0adf492f799.webp"
+          }
+        },
+        "resena_6": {
+          "type": "resena",
+          "settings": {
+            "author": "Hemmy",
+            "stars": 5,
+            "text": "10/10, excelente calidad y muy bien empaquetado. ¡Sin duda volveré a comprar!",
+            "image_url": "https://tnreviewsavatars.blob.core.windows.net/reviews/8442578_377546842_b6ad2c85-add1-4c3c-a982-59322dcb4062.webp"
+          }
+        },
+        "resena_7": {
+          "type": "resena",
+          "settings": {
+            "author": "Rachel",
+            "stars": 5,
+            "text": "¡Es genial! Llegó sin ningún problema y con la personalización solicitada :)",
+            "image_url": "https://tnreviewsavatars.blob.core.windows.net/reviews/8442578_377546842_beeef9e5-d4a2-42be-8241-af6167c1324e.webp"
+          }
+        },
+        "resena_8": {
+          "type": "resena",
+          "settings": {
+            "author": "P***a",
+            "stars": 5,
+            "text": "Excelente producto. Muy firme y de buena calidad",
+            "image_url": "https://tnreviewsavatars.blob.core.windows.net/reviews/8442578_377546842_08893f98-c6af-4ef8-8458-49896b9d3b37.webp"
+          }
+        },
+        "resena_9": {
+          "type": "resena",
+          "settings": {
+            "author": "L***l",
+            "stars": 5,
+            "text": "Súper, súper, súper buena calidad, es realmente un producto increíble hecho de metal pesado que no es nada frágil, y el diseño es exactamente como lo pedí. ¡MUCHÍSIMAS GRACIAS, no lo duden!",
+            "image_url": "https://tnreviewsavatars.blob.core.windows.net/reviews/8442578_377546842_2b1b2256-3c53-4c82-abcf-0148a68b3f1e.webp"
+          }
+        },
+        "resena_10": {
+          "type": "resena",
+          "settings": {
+            "author": "S***e",
+            "stars": 5,
+            "text": "Absolutamente brillante",
+            "image_url": "https://tnreviewsavatars.blob.core.windows.net/reviews/8442578_377546842_020a1307-3d56-4e06-9202-29f6c371e226.webp"
+          }
+        },
+        "resena_11": {
+          "type": "resena",
+          "settings": {
+            "author": "J***n",
+            "stars": 5,
+            "text": "Buena calidad. Estoy satisfecho con esta compra.",
+            "image_url": "https://tnreviewsavatars.blob.core.windows.net/reviews/8442578_377546842_fb7739de-7d07-4cc5-b3c7-5f084688042f.webp"
+          }
+        },
+        "resena_12": {
+          "type": "resena",
+          "settings": {
+            "author": "D***s",
+            "stars": 5,
+            "text": "¡Perfecto! Resultó tal como lo imaginé. Compra sin miedo. Recuerda enviar una imagen de alta calidad. ¡El resultado es increíble! Me encantó.",
+            "image_url": "https://tnreviewsavatars.blob.core.windows.net/reviews/8442578_377546842_850e4447-ca4d-4083-a5e1-f6764b109b0c.webp"
+          }
+        },
+        "resena_13": {
+          "type": "resena",
+          "settings": {
+            "author": "G***y",
+            "stars": 5,
+            "text": "Muy buena calidad. Encargué un sello personalizado y quedó perfecto.",
+            "image_url": "https://tnreviewsavatars.blob.core.windows.net/reviews/8442578_377546842_7999a6f8-c7e8-47bc-b477-fe1e8bb77529.webp"
+          }
+        },
+        "resena_14": {
+          "type": "resena",
+          "settings": {
+            "author": "M***i",
+            "stars": 5,
+            "text": "Muy gratamente sorprendido, excelente producto, hermosa artesanía, ejecución rápida del pedido.",
+            "image_url": "https://tnreviewsavatars.blob.core.windows.net/reviews/8442578_377546842_cd63a72c-07a8-4749-8ca4-eed3366096f1.webp"
+          }
+        },
+        "resena_15": {
+          "type": "resena",
+          "settings": {
+            "author": "C***r",
+            "stars": 5,
+            "text": "Quedo muy bueno",
+            "image_url": "https://tnreviewsavatars.blob.core.windows.net/reviews/8442578_377546842_b1358ea6-5bd5-498d-8aca-69573b6f1007.webp"
+          }
+        },
+        "resena_16": {
+          "type": "resena",
+          "settings": {
+            "author": "c***z",
+            "stars": 5,
+            "text": "Excelente calidad",
+            "image_url": "https://tnreviewsavatars.blob.core.windows.net/reviews/8442578_377546842_c1ec8da0-d217-4d0f-a58e-b795affdb668.webp"
+          }
+        },
+        "resena_17": {
+          "type": "resena",
+          "settings": {
+            "author": "Aveli T.",
+            "stars": 5,
+            "text": "LO AMÉ!",
+            "image_url": "https://tnreviewsavatars.blob.core.windows.net/reviews/8442578_377546877_9f49f2eb-ad74-44de-987c-1162a47fbe6e.webp"
+          }
+        }
+      },
+      "block_order": [
+        "resena_1",
+        "resena_2",
+        "resena_3",
+        "resena_4",
+        "resena_5",
+        "resena_6",
+        "resena_7",
+        "resena_8",
+        "resena_9",
+        "resena_10",
+        "resena_11",
+        "resena_12",
+        "resena_13",
+        "resena_14",
+        "resena_15",
+        "resena_16",
+        "resena_17"
+      ],
+      "settings": {
+        "visible": 10,
+        "except_types": "gift-card"
+      }
+    },
+    "confianza": {
+      "type": "franja",
+      "blocks": {
+        "item_1": {
+          "type": "item",
+          "settings": {
+            "icon": "camion",
+            "title": "ENVÍO GRATIS",
+            "text": "Ofrecemos envío gratuito a toda Argentina",
+            "except_types": "stickers"
+          }
+        },
+        "item_2": {
+          "type": "item",
+          "settings": {
+            "icon": "carro",
+            "title": "PAGO SEGURO",
+            "text": "Paga con tarjeta, Mercado Pago o transferencia de forma segura.",
+            "except_types": ""
+          }
+        },
+        "item_3": {
+          "type": "item",
+          "settings": {
+            "icon": "corazon2",
+            "title": "90 DÍAS DE DEVOLUCIÓN",
+            "text": "¿No estás satisfecho con tu compra? Devuélvela y recibe un reembolso completo",
+            "except_types": ""
+          }
+        },
+        "item_4": {
+          "type": "item",
+          "settings": {
+            "icon": "sobre",
+            "title": "ATENCIÓN 24/7",
+            "text": "¿Preguntas? Contáctanos y te ayudamos lo antes posible",
+            "except_types": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_1",
+        "item_2",
+        "item_3",
+        "item_4"
+      ],
+      "settings": {
+        "style": "confianza",
+        "aria_label": "Por qué comprar con nosotros",
+        "spacer": true,
+        "except_types": "gift-card"
+      }
     }
   },
   "order": [
     "main",
-    "videos",
-    "faq",
+    "clips-logo",
+    "pasos-gift",
     "historia",
     "beneficios",
-    "librerias",
-    "conozco",
-    "noventa",
-    "tabla",
-    "resenas"
+    "sin-riesgo",
+    "stickers-texto",
+    "faq",
+    "faq-gift",
+    "resenas",
+    "confianza"
   ]
 }

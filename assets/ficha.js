@@ -1,396 +1,227 @@
-/* Susurros - tipo Rovemira. Ficha del embosador (sections/main-product.liquid):
-   color por edición, grilla de diseños, nombre con contador y validación, tarjetas de edición, regalos animados,
-   compra sin salir de la página (abre el carrito lateral), galería, barra fija y botón de volver arriba.
-
-   Al pedido viajan como datos de la línea (line item properties): Color, Diseño (el código), Nombre y Frase superior.
-
-   ENGANCHE PARA LA VISTA PREVIA DEL SELLO (hoy no hay): un módulo aparte se suscribe con
-     SER.onPersonalizacion(function (p) { ... })
-   y recibe, al suscribirse y en cada cambio, p = { diseno, disenoNombre, frase, nombre, color, edicion, varianteId }.
-   Tiene un lugar reservado en la galería: el elemento [data-ser-preview] (oculto). */
+/* Susurros - tipo MiSello. Ficha de producto (sin librerías).
+   - Personalizador con vista previa en vivo: arma la grilla de diseños del catálogo del producto (prefijo de los códigos de
+     assets/sellos.js, o los cinco bordes de assets/mono.js), y dibuja el sello con el motor que corresponda
+     (window.exSello o window.exMono: misma interfaz, svg() y pintar(svg, código, { sup, inf })).
+   - Lo que viaja al carrito como propiedades de la línea: Diseño (código de producción), Color, Frase superior y Nombre
+     (o Iniciales en los monogramas). «_Nombre del diseño» es solo para mostrarlo en el carrito.
+   - Ediciones (variantes): precio de arriba, tarjeta elegida y colores tachados por edición.
+   - Galería: miniaturas, contador y, encima, la vista previa mientras se personaliza (en celular, fija arriba).
+   - Agregar al carrito sin salir de la página (SER.cart de theme.js); sin nombre válido no se agrega.
+   Otro script puede enterarse de cada cambio: document.addEventListener('ser:personalizacion', e => e.detail). */
 (function () {
   'use strict';
-
   var SER = (window.SER = window.SER || {});
-  var quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var oyentes = [];
-  var ultimo = null;
+  function q(s, r) { return (r || document).querySelector(s); }
+  function qa(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function plata(c) { return SER.plata ? SER.plata(c) : '$' + Math.round(c / 100).toLocaleString('es-AR'); }
+  function movil() { return window.innerWidth < 768; }
 
-  SER.onPersonalizacion = function (fn) {
-    if (typeof fn !== 'function') return;
-    oyentes.push(fn);
-    if (ultimo) fn(ultimo);
-  };
-
-  function q(s, r) {
-    return (r || document).querySelector(s);
-  }
-  function qa(s, r) {
-    return Array.prototype.slice.call((r || document).querySelectorAll(s));
-  }
-  function plata(c) {
-    return SER.plata ? SER.plata(c) : '$' + Math.round(c / 100);
-  }
-
-  /* Reinicia la animación de un regalo: mientras espera muestra la caja cerrada (rov-pend) y dos cuadros después arranca.
-     Tope de 2 s: si no arrancó (pestaña en segundo plano, donde el navegador no dibuja cuadros), queda en el estado final. */
-  function abrir(g) {
-    var ok = 0;
-    g.classList.remove('rov-anim');
-    g.classList.add('rov-pend');
-    requestAnimationFrame(function () {
-      requestAnimationFrame(function () {
-        if (ok) return;
-        ok = 1;
-        g.classList.remove('rov-pend');
-        g.classList.add('rov-anim');
-      });
-    });
-    setTimeout(function () {
-      if (!ok) {
-        ok = 1;
-        g.classList.remove('rov-pend');
-      }
-    }, 2000);
-  }
-
-  function iniciar(root) {
-    if (root.rovFicha) return;
-    root.rovFicha = 1;
-    var form = q('[data-ser-form]', root);
-    var caja = q('[data-ser-ficha-data]', root);
-    if (!form || !caja) return;
-    var datos = JSON.parse(caja.textContent);
-    var E = datos.errores || {};
-    var V = {};
-    (datos.variantes || []).forEach(function (v) {
-      v.no = String(v.coloresNo || '')
-        .split(',')
-        .map(function (s) {
-          return s.trim();
-        })
-        .filter(Boolean);
-      V[v.id] = v;
-    });
-
-    var nombre = q('[data-rov-nombre]', root);
-    var cont = q('[data-rov-cont]', root);
-    var slot = q('[data-rov-slot]', root);
-    var err = q('[data-rov-err]', root);
-    var errForm = q('[data-rov-err-form]', root);
-    var comprar = q('[data-rov-comprar]', root);
-    var lnC = q('[data-rov-ln-c]', root);
-    var lnD = q('[data-rov-ln-d]', root);
-    var fijo = q('[data-rov-fijo]', root);
-    var fjB = q('[data-rov-fj-b]', root);
-    var arriba = q('[data-rov-arriba]', root);
-    var reg = q('[data-rov-reg]', root);
-
-    // Con JavaScript, la validación es la de abajo (mensajes propios); sin él, queda la del navegador (required)
-    form.noValidate = true;
-
-    function elegido(name) {
-      return q('input[name="' + name + '"]:checked', form);
+  function galeria(root) {
+    var v = q('[data-ms-gal-v]', root), t = q('[data-ms-gal-t]', root), n = q('[data-ms-gal-i]', root);
+    if (!v) return { ir: function () {} };
+    var bt = t ? qa('button', t) : [];
+    function actual() { return Math.round(v.scrollLeft / (v.clientWidth || 1)); }
+    function marcar() {
+      var i = actual();
+      if (n) n.textContent = i + 1;
+      bt.forEach(function (b, k) { b.classList.toggle('sel', k === i); });
     }
+    function ir(i, suave) { v.scrollTo({ left: i * v.clientWidth, behavior: suave ? 'smooth' : 'auto' }); }
+    bt.forEach(function (b, k) { b.addEventListener('click', function () { ir(k, true); root.dispatchEvent(new CustomEvent('ms:fotos')); }); });
+    var tm;
+    v.addEventListener('scroll', function () { clearTimeout(tm); tm = setTimeout(marcar, 80); }, { passive: true });
+    return { ir: ir };
+  }
+
+  function ficha(root) {
+    if (root.msFicha) return; root.msFicha = 1;
+    var dato = q('[data-ms-ficha-data]', root), CFG = {};
+    try { CFG = JSON.parse(dato.textContent); } catch (e) {}
+    var form = q('[data-ms-form]', root);
+    if (!form) return;
+    var gal = galeria(root);
+    var MODO = CFG.modo, PERSO = MODO === 'sello' || MODO === 'mono';
+    var S = MODO === 'sello' ? window.exSello : MODO === 'mono' ? window.exMono : null;
+    var comprar = q('[data-ms-comprar]', root), errForm = q('[data-ms-err-form]', root);
+    var texto = q('[data-ms-texto]', root), slot = q('[data-ms-slot]', root), err = q('[data-ms-err]', root), cont = q('[data-ms-cont]', root);
+    var stage = q('[data-ms-stage]', root), fija = q('[data-ms-fija]', root), perso = q('#ex-perso', root);
+    var svgs = [], DIS = [], cod = '';
+
+    /* ---------- Variante elegida ---------- */
     function variante() {
-      var r = elegido('id');
-      return r ? V[r.value] : null;
+      var r = q('input[name="id"]:checked', form), s = q('select[name="id"]', form), h = q('input[type="hidden"][name="id"]', form);
+      var id = r ? r.value : s ? s.value : h ? h.value : '';
+      for (var i = 0; i < (CFG.variantes || []).length; i++) if (String(CFG.variantes[i].id) === String(id)) return CFG.variantes[i];
+      return (CFG.variantes || [])[0];
     }
-    // Nombre sin espacios al principio, al final ni dobles
-    function limpio() {
-      return nombre ? nombre.value.trim().replace(/\s+/g, ' ') : '';
-    }
+    function lista(s) { return String(s || '').split(',').map(function (x) { return x.trim(); }).filter(Boolean); }
 
-    /* Colores por edición: los que no existen en la edición elegida quedan tachados y no se pueden elegir;
-       si el elegido deja de existir, pasa al color por defecto */
-    function colores(v) {
-      var radios = qa('input[name="properties[Color]"]', form);
-      if (!radios.length || !v) return;
-      var def = null;
-      var primero = null;
-      radios.forEach(function (i) {
-        var no = v.no.indexOf(i.value) >= 0;
-        var l = i.closest('.rov-c');
-        i.disabled = no;
-        if (l) {
-          l.classList.toggle('rov-c-no', no);
-          l.title = no ? i.value + ': no disponible en ' + v.titulo : i.value;
-        }
-        if (!no) {
-          if (!primero) primero = i;
-          if (i.value === datos.colorDefecto) def = i;
-        }
-      });
-      var c = elegido('properties[Color]');
-      if (!c || c.disabled) {
-        var n = def || primero;
-        if (n) n.checked = true;
-      }
-    }
-
-    /* Regalo exclusivo del Pack: con candado hasta elegir el Pack; cada vez que se abre, sale de su caja */
-    function trabar(g, cerrar) {
-      var era = g.classList.contains('lock');
-      if (era === cerrar) return;
-      g.classList.toggle('lock', cerrar);
-      if (cerrar) g.classList.remove('rov-anim');
-      else if (!quieto && !g.classList.contains('rov-cerrada')) abrir(g);
-    }
-
-    /* Regalos que no vienen con alguna edición (data-no-en): con candado mientras esa edición esté elegida */
-    function candado(pack, titulo) {
-      if (!reg) return;
-      var gx = q('.rov-ex', reg);
-      if (gx) trabar(gx, !pack);
-      var t = (titulo || '').toLowerCase().trim();
-      Array.prototype.forEach.call(reg.querySelectorAll('[data-no-en]'), function (g) {
-        var lista = g.getAttribute('data-no-en').split(',').map(function (x) { return x.trim(); });
-        trabar(g, lista.indexOf(t) > -1);
-      });
-    }
-
-    function estado() {
+    /* ---------- Precio de arriba, tarjetas y colores según la variante ---------- */
+    function pintarVariante() {
       var v = variante();
-      var d = elegido('properties[Diseño]');
-      var c = elegido('properties[Color]');
-      var f = elegido('properties[Frase superior]');
-      return {
-        diseno: d ? d.value : '',
-        disenoNombre: d ? d.getAttribute('data-nombre') || d.value : '',
-        frase: f ? f.value : '',
-        nombre: limpio(),
-        color: c ? c.value : '',
-        edicion: v ? v.titulo : '',
-        varianteId: v ? v.id : null
-      };
-    }
-
-    function pintar() {
-      var v = variante();
-      colores(v);
-      var e = estado();
-      // Marca .sel en la opción elegida de cada grupo (respaldo del :has() del CSS)
-      qa('.rov-d input, .rov-deal input', form).forEach(function (i) {
-        var l = i.closest('label');
-        if (l) l.classList.toggle('sel', i.checked);
+      if (!v) return;
+      var antes = v.antes > v.precio ? v.antes : 0;
+      var a = q('[data-ms-antes]', root), p = q('[data-ms-ahora]', root), o = q('[data-ms-oferta]', root);
+      if (p) p.textContent = plata(v.precio);
+      if (a) { a.textContent = antes ? plata(antes) : ''; a.hidden = !antes; }
+      if (o) o.hidden = !antes;
+      var tr = q('[data-ms-transf]', root), cu = q('[data-ms-cuota]', root);
+      if (tr) tr.textContent = plata(v.precio * (100 - (CFG.transferencia || 0)) / 100);
+      if (cu) cu.textContent = plata(v.precio / (CFG.cuotas || 1));
+      var pp = q('[data-ms-pp]', root), ppa = q('[data-ms-pp-antes]', root);
+      if (pp) pp.textContent = plata(v.precio);
+      if (ppa) ppa.textContent = antes ? plata(antes) : '';
+      var ln = q('[data-ms-ln-v]', root);
+      if (ln) ln.textContent = v.titulo;
+      qa('.ex-deal', form).forEach(function (d) { var i = q('input', d); d.classList.toggle('sel', !!(i && i.checked)); });
+      if (comprar) { comprar.disabled = !v.disponible; comprar.textContent = v.disponible ? CFG.textoComprar : CFG.textoAgotado; }
+      // Colores que no existen en esta edición: tachados y sin poder elegirse; si el elegido queda tachado, vuelve al de por defecto
+      var no = lista(v.coloresNo), cambio = false;
+      qa('[data-ms-colores] .ex-c', root).forEach(function (c) {
+        var i = q('input', c), fuera = no.indexOf(i.value) >= 0;
+        c.classList.toggle('ex-c-no', fuera);
+        i.disabled = fuera;
+        c.title = i.value + (fuera ? ': no disponible' + (v.titulo ? ' en ' + v.titulo : '') : '');
+        if (fuera && i.checked) { i.checked = false; cambio = true; }
       });
-      if (lnC) lnC.textContent = e.color;
-      if (lnD) lnD.textContent = e.disenoNombre;
-      if (cont && nombre) cont.textContent = nombre.value.length + '/' + datos.max;
-      if (v && fijo) {
-        q('[data-rov-fj-p]', fijo).textContent = plata(v.precio);
-        q('[data-rov-fj-c]', fijo).textContent = v.antes > v.precio ? plata(v.antes) : '';
+      if (cambio || !q('[data-ms-colores] input:checked', root)) {
+        var d = qa('[data-ms-colores] input', root).filter(function (i) { return !i.disabled; });
+        var def = d.filter(function (i) { return i.value === CFG.colorDefecto; })[0] || d[0];
+        if (def) def.checked = true;
       }
-      candado(!!(v && v.pack), v ? v.titulo : '');
-      if (comprar) comprar.disabled = !v || !v.disponible;
-      ultimo = e;
-      oyentes.forEach(function (fn) {
-        try {
-          fn(e);
-        } catch (x) {
-          /* un módulo de vista previa con error no frena la compra */
-        }
-      });
+      var c = q('[data-ms-colores] input:checked', root), lc = q('[data-ms-ln-c]', root);
+      if (lc) lc.textContent = c ? c.value : '';
+      // Foto de la variante, si tiene una asignada (stickers por color)
+      if (v.foto > 0 && MODO === 'stickers') gal.ir(v.foto - 1, true);
     }
 
+    /* ---------- Vista previa ---------- */
+    function limpio() { return texto ? texto.value.trim().replace(/\s+/g, ' ') : ''; }
+    function frase() { var f = q('input[name="properties[Frase superior]"]:checked', form); return f ? f.value : ''; }
+    function dibujar() {
+      if (!S || !cod) return;
+      var t = limpio() || CFG.vacio || 'TU NOMBRE';
+      svgs.forEach(function (el) { S.pintar(el, cod, { sup: frase(), inf: t }); });
+    }
+    function fijar(on) { if (fija) fija.classList.toggle('on', !!on && movil()); }
+    function editando() { fijar(true); if (stage && S) stage.classList.add('on'); }
+    function avisar() {
+      var c = q('[data-ms-colores] input:checked', root), v = variante();
+      document.dispatchEvent(new CustomEvent('ser:personalizacion', { detail: { diseno: cod, color: c ? c.value : '', frase: frase(), texto: limpio(), variante: v && v.id } }));
+    }
+    function elegirDiseno(c) {
+      var d = DIS.filter(function (x) { return x.cod === c; })[0] || DIS[0];
+      if (!d) return;
+      cod = d.cod;
+      var ic = q('[data-ms-cod]', root), inm = q('[data-ms-cod-nombre]', root), ln = q('[data-ms-ln-d]', root);
+      if (ic) ic.value = d.cod;
+      if (inm) inm.value = d.nombre;
+      if (ln) ln.textContent = d.nombre;
+      qa('.ex-d', root).forEach(function (b) { var on = b.dataset.cod === d.cod; b.classList.toggle('sel', on); b.setAttribute('aria-pressed', on); });
+    }
+    function armarDisenos() {
+      var caja = q('[data-ms-disenos]', root);
+      if (!caja || !S) return;
+      var tabla = MODO === 'mono' ? S._.B : S._.D, k;
+      for (k in tabla) if (MODO === 'mono' || k.indexOf(CFG.prefijo + '-') === 0) DIS.push({ cod: k, nombre: tabla[k][0] });
+      // En celular la grilla es una tira horizontal: al entrar solo se piden las 6 primeras miniaturas; el resto, con el primer gesto
+      var tarde = movil();
+      caja.innerHTML = DIS.map(function (d, i) {
+        return '<button type="button" class="ex-d" data-cod="' + esc(d.cod) + '" aria-label="' + esc(d.nombre) + '" aria-pressed="false" title="' + esc(d.nombre) + '">' +
+          '<img ' + (tarde && i > 5 ? 'data-ex-src' : 'src') + '="' + esc(S.mini(d.cod)) + '" alt="" width="400" height="400" loading="lazy"></button>';
+      }).join('');
+      function minis() { qa('img[data-ex-src]', caja).forEach(function (i) { i.src = i.getAttribute('data-ex-src'); i.removeAttribute('data-ex-src'); }); }
+      if (tarde) ['scroll', 'touchstart', 'pointerdown', 'keydown'].forEach(function (e) { window.addEventListener(e, minis, { once: true, passive: true, capture: true }); });
+      // Si una miniatura no carga (están alojadas fuera de la tienda), el botón muestra el nombre del diseño
+      caja.addEventListener('error', function (e) {
+        var i = e.target;
+        if (i.tagName === 'IMG' && i.parentNode.classList.contains('ex-d')) i.outerHTML = '<span>' + esc(i.parentNode.getAttribute('aria-label')) + '</span>';
+      }, true);
+      caja.addEventListener('click', function (e) {
+        var b = e.target.closest('.ex-d');
+        if (!b) return;
+        elegirDiseno(b.dataset.cod); editando(); dibujar(); avisar();
+      });
+      var barra = q('[data-ms-prog]', root);
+      if (barra) caja.addEventListener('scroll', function () {
+        var max = caja.scrollWidth - caja.clientWidth, pista = barra.parentNode.clientWidth - barra.offsetWidth;
+        barra.style.transform = 'translateX(' + Math.round(max > 0 ? caja.scrollLeft / max * pista : 0) + 'px)';
+      }, { passive: true });
+      // Lugares de la vista previa: sobre la galería y, en celular, fija arriba
+      qa('[data-ms-sello]', root).forEach(function (h) { h.innerHTML = S.svg(); svgs.push(h.firstChild); });
+      elegirDiseno(DIS[0] && DIS[0].cod);
+    }
+
+    /* ---------- Texto ---------- */
+    function contar() { if (cont && texto) cont.textContent = texto.value.length + '/' + CFG.max; }
     function validar() {
-      if (!nombre) return true;
-      var v = limpio();
-      var msg = '';
+      if (!texto) return true;
+      var v = limpio(), E = CFG.errores || {}, msg = '', mono = MODO === 'mono';
       if (!v) msg = E.vacio;
-      else if (v.length > datos.max) msg = E.largo;
-      else if (!/^[A-ZÁÉÍÓÚÜÑ0-9 .,'&-]+$/i.test(v)) msg = E.caracteres;
-      // El nombre viaja tal cual se escribió (con minúsculas y tildes), ya limpio
-      if (!msg) nombre.value = v;
+      else if (mono && v.length < CFG.letras) msg = E.vacio;
+      else if (v.length > CFG.max) msg = E.largo;
+      else if (mono ? !/^[A-ZÁÉÍÓÚÜÑ]+$/.test(v) : !/^[A-ZÁÉÍÓÚÜÑ0-9 .,'&-]+$/i.test(v)) msg = E.caracteres;
+      if (!msg) texto.value = v;
       if (err) err.textContent = msg || '';
       if (slot) slot.classList.toggle('bad', !!msg);
-      nombre.setAttribute('aria-invalid', msg ? 'true' : 'false');
       return !msg;
     }
 
-    form.addEventListener('change', function (e) {
-      pintar();
-      // La edición elegida queda en la dirección, para poder compartirla
-      if (e.target.name === 'id' && window.history.replaceState) {
-        var u = new URL(window.location.href);
-        u.searchParams.set('variant', e.target.value);
-        window.history.replaceState(null, '', u.toString());
+    if (PERSO) {
+      if (S) armarDisenos();
+      if (texto) {
+        texto.addEventListener('input', function () {
+          var p = texto.selectionStart;
+          if (MODO === 'mono') { texto.value = texto.value.toUpperCase().replace(/[^A-ZÁÉÍÓÚÜÑ]/g, '').slice(0, CFG.max); p = Math.min(p, texto.value.length); texto.setSelectionRange(p, p); }
+          if (err) err.textContent = '';
+          if (slot) slot.classList.remove('bad');
+          contar(); dibujar(); avisar();
+        });
+        texto.addEventListener('focus', editando);
       }
+      var vf = q('[data-ms-ver-fotos]', root);
+      if (vf) vf.addEventListener('click', function () { stage.classList.remove('on'); });
+      root.addEventListener('ms:fotos', function () { if (stage) stage.classList.remove('on'); });
+      if (perso && 'IntersectionObserver' in window) new IntersectionObserver(function (es) { if (!es[0].isIntersecting) fijar(false); }).observe(perso);
+      contar();
+    }
+
+    form.addEventListener('change', function (e) {
+      var n = e.target.name;
+      pintarVariante();
+      if (PERSO && (n === 'properties[Color]' || n === 'properties[Frase superior]')) editando();
+      dibujar(); avisar();
     });
-    if (nombre)
-      nombre.addEventListener('input', function () {
-        if (err) err.textContent = '';
-        if (slot) slot.classList.remove('bad');
-        nombre.removeAttribute('aria-invalid');
-        pintar();
-      });
 
     /* Sin nombre válido no se agrega al carrito. Con el carrito lateral disponible, se agrega sin salir de la página */
     form.addEventListener('submit', function (ev) {
-      if (!validar()) {
+      if (PERSO && !validar()) {
         ev.preventDefault();
-        nombre.scrollIntoView({ block: 'center' });
-        nombre.focus({ preventScroll: true });
+        editando();
+        texto.scrollIntoView({ block: 'center' });
+        texto.focus({ preventScroll: true });
         return;
       }
+      fijar(false);
       if (!SER.cart || !window.fetch || !window.FormData) return; // envío normal: Shopify lleva a la página del carrito
       ev.preventDefault();
-      if (comprar.classList.contains('rov-cargando')) return;
-      comprar.classList.add('rov-cargando');
+      if (comprar.classList.contains('ms-cargando')) return;
+      comprar.classList.add('ms-cargando');
       comprar.setAttribute('aria-busy', 'true');
       if (errForm) errForm.textContent = '';
       SER.cart
         .add(new FormData(form))
-        .catch(function (e) {
-          if (errForm) errForm.textContent = (e && e.datos && e.message) || E.carrito || '';
-        })
-        .then(function () {
-          comprar.classList.remove('rov-cargando');
-          comprar.removeAttribute('aria-busy');
-        });
+        .catch(function (e) { if (errForm) errForm.textContent = (e && e.datos && e.message) || (CFG.errores || {}).carrito || ''; })
+        .then(function () { comprar.classList.remove('ms-cargando'); comprar.removeAttribute('aria-busy'); });
     });
 
-    /* Diseños: si una miniatura no carga (están alojadas fuera de la tienda), el botón muestra el nombre del diseño */
-    var disenos = q('[data-rov-disenos]', root);
-    if (disenos) {
-      disenos.addEventListener(
-        'error',
-        function (e) {
-          var l = e.target.tagName === 'IMG' && e.target.closest('.rov-d');
-          if (l) l.classList.add('rov-d--sin');
-        },
-        true
-      );
-      qa('.rov-d img', disenos).forEach(function (i) {
-        if (i.complete && !i.naturalWidth && i.getAttribute('src')) i.closest('.rov-d').classList.add('rov-d--sin');
-      });
-      // Catálogos en pestañas (solo si hay más de un bloque «Catálogo de diseños»)
-      var tabs = qa('[role="tab"]', disenos);
-      tabs.forEach(function (t, k) {
-        t.addEventListener('click', function () {
-          tabs.forEach(function (o) {
-            var on = o === t;
-            o.setAttribute('aria-selected', on);
-            o.tabIndex = on ? 0 : -1;
-            var p = document.getElementById(o.getAttribute('aria-controls'));
-            if (p) p.hidden = !on;
-          });
-        });
-        t.addEventListener('keydown', function (e) {
-          var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-          if (!d) return;
-          var n = tabs[(k + d + tabs.length) % tabs.length];
-          n.focus();
-          n.click();
-        });
-      });
-    }
-
-    /* Regalos: los que vienen abiertos «salen» de su caja cuando el bloque entra en pantalla (una sola vez) */
-    if (reg) {
-      if (!quieto && 'IntersectionObserver' in window) {
-        var libres = qa('.rov-rg:not(.rov-ex):not(.rov-cerrada)', reg);
-        libres.forEach(function (g) {
-          g.classList.add('rov-pend');
-        });
-        var ioReg = new IntersectionObserver(
-          function (es) {
-            if (
-              !es.some(function (x) {
-                return x.isIntersecting;
-              })
-            )
-              return;
-            ioReg.disconnect();
-            libres.forEach(abrir);
-          },
-          { threshold: 0.5 }
-        );
-        ioReg.observe(q('.rov-reg3', reg));
-      }
-      // Si una foto no carga, queda la caja cerrada en lugar de un recuadro vacío
-      reg.addEventListener(
-        'error',
-        function (e) {
-          if (e.target.tagName === 'IMG' && e.target.closest('.rov-fi')) e.target.closest('.rov-rg').classList.add('rov-cerrada');
-        },
-        true
-      );
-      qa('.rov-fi img', reg).forEach(function (i) {
-        if (i.complete && !i.naturalWidth && i.getAttribute('src')) i.closest('.rov-rg').classList.add('rov-cerrada');
-      });
-      // Al terminar la secuencia se saca rov-anim: queda el estado final sin animaciones ni capas
-      qa('.rov-fi', reg).forEach(function (f) {
-        f.addEventListener('animationend', function (e) {
-          if (e.animationName === 'rov-img1') f.closest('.rov-rg').classList.remove('rov-anim');
-        });
-      });
-    }
-
-    /* Barra fija de abajo (aparece al pasar el botón de compra) y botón para volver arriba */
-    if (fijo && comprar && 'IntersectionObserver' in window) {
-      if (fjB)
-        fjB.addEventListener('click', function () {
-          var t = document.getElementById('rov-ofertas');
-          if (t) t.scrollIntoView({ behavior: quieto ? 'auto' : 'smooth', block: 'start' });
-        });
-      if (arriba)
-        arriba.addEventListener('click', function () {
-          window.scrollTo({ top: 0, behavior: quieto ? 'auto' : 'smooth' });
-        });
-      new IntersectionObserver(function (es) {
-        var x = es[0];
-        var on = !x.isIntersecting && x.boundingClientRect.top < 0;
-        fijo.classList.toggle('on', on);
-        fijo.setAttribute('aria-hidden', !on);
-        if (fjB) fjB.tabIndex = on ? 0 : -1;
-        if (arriba) {
-          arriba.tabIndex = on ? 0 : -1;
-          arriba.classList.toggle('on', on);
-        }
-      }).observe(comprar);
-    }
-
-    /* Galería: las miniaturas llevan a su foto; al deslizar se actualizan el contador y la miniatura marcada */
-    var gal = q('[data-rov-galeria]', root);
-    var vista = gal && q('[data-rov-gal-v]', gal);
-    if (vista) {
-      var minis = qa('.rov-gal-b', gal);
-      var num = q('[data-rov-gal-i]', gal);
-      var pend = 0;
-      minis.forEach(function (b, k) {
-        b.addEventListener('click', function () {
-          vista.scrollTo({ left: k * vista.clientWidth, behavior: quieto ? 'auto' : 'smooth' });
-        });
-      });
-      vista.addEventListener(
-        'scroll',
-        function () {
-          if (pend) return;
-          pend = requestAnimationFrame(function () {
-            pend = 0;
-            var k = Math.round(vista.scrollLeft / Math.max(1, vista.clientWidth));
-            if (num) num.textContent = k + 1;
-            minis.forEach(function (b, i) {
-              b.classList.toggle('sel', i === k);
-            });
-          });
-        },
-        { passive: true }
-      );
-    }
-
-    /* Las estrellas llevan a las reseñas solo si hay reseñas en la página */
-    var estr = q('[data-rov-estr]', root);
-    if (estr && !document.getElementById('rov-resenas')) estr.removeAttribute('href');
-
-    pintar();
-    // Al volver con «atrás» el navegador repone lo que estaba escrito y elegido
-    window.addEventListener('pageshow', pintar);
+    pintarVariante();
+    dibujar();
+    window.addEventListener('load', dibujar);
   }
 
-  qa('[data-ser-ficha]').forEach(iniciar);
-  document.addEventListener('shopify:section:load', function (e) {
-    qa('[data-ser-ficha]', e.target).forEach(iniciar);
-  });
+  function armar(r) { qa('[data-ms-ficha]', r || document).forEach(ficha); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { armar(); }); else armar();
+  document.addEventListener('shopify:section:load', function (e) { armar(e.target); });
 })();

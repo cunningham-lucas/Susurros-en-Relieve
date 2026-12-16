@@ -1,0 +1,28 @@
+{% doc %}
+  Foto de respaldo de un producto (identificador de snippets/fotos-respaldo.liquid), con sus anchos de 240 a 1024 px.
+
+  @param {string} id - Identificador de la foto
+  @param {string} [alt] - Texto alternativo
+  @param {string} [sizes] - Atributo sizes
+  @param {string} [loading] - lazy (por defecto) o eager
+  @param {string} [fetchpriority] - high para la foto principal
+
+  @example
+  {% render 'ms-foto', id: foto_id, alt: product.title, sizes: '50vw' %}
+{% enddoc %}
+{%- liquid
+  assign ms_foto_base = 'https://dcdn-us.mitiendanube.com/stores/008/442/578/products/' | append: id
+  assign loading = loading | default: 'lazy'
+  assign sizes = sizes | default: '100vw'
+-%}
+<img
+  src="{{ ms_foto_base }}-640-0.webp"
+  srcset="{{ ms_foto_base }}-240-0.webp 240w, {{ ms_foto_base }}-480-0.webp 480w, {{ ms_foto_base }}-640-0.webp 640w, {{ ms_foto_base }}-1024-0.webp 1024w"
+  sizes="{{ sizes }}"
+  alt="{{ alt | escape }}"
+  width="1024"
+  height="1024"
+  loading="{{ loading }}"
+  decoding="async"
+  {% if fetchpriority %}fetchpriority="{{ fetchpriority }}"{% endif %}
+>

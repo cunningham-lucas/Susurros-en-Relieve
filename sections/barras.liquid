@@ -1,6 +1,7 @@
 {% comment %}
-  Barras de arriba: cuenta regresiva negra (cada número en una cajita verde) y promo verde en marquesina.
-  La cuenta es contra una fecha fija, igual para todos; al llegar a cero la barra negra se oculta sola.
+  Barras de arriba, como en el tipo MiSello de Tiendanube (bloques code_navidad y barra de anuncio):
+  - cuenta regresiva navideña roja (40 px en celular, 36 en computadora); contra una fecha fija, al llegar a cero se oculta sola;
+  - barra verde de anuncio, texto fijo centrado (en celular sin el ícono).
 {% endcomment %}
 
 {%- liquid
@@ -15,45 +16,32 @@
   endif
 -%}
 
-<div class="rov-barras">
-  {%- if ver_cuenta -%}
-    <script>
-      if (!(Date.parse({{ fin | json }}) > Date.now())) document.documentElement.classList.add('rov-fin');
-    </script>
-    <div class="rov-cuenta" role="timer" aria-label="{{ section.settings.countdown_aria | escape }}" data-rov-cuenta="{{ fin | escape }}">
-      <span class="rov-ct">
-        {%- if section.settings.countdown_emoji != blank -%}
-          <span aria-hidden="true">{{ section.settings.countdown_emoji }}</span>
-        {% endif -%}
-        {{ section.settings.countdown_title }}
-      </span>
-      <span class="rov-dgs">
-        <span class="rov-dg"><b data-u="d">00</b><i>{{ section.settings.label_days }}</i></span>
-        <span class="rov-dg"><b data-u="h">00</b><i>{{ section.settings.label_hours }}</i></span>
-        <span class="rov-dg"><b data-u="m">00</b><i>{{ section.settings.label_minutes }}</i></span>
-        <span class="rov-dg"><b data-u="s">00</b><i>{{ section.settings.label_seconds }}</i></span>
-      </span>
-    </div>
-  {%- endif -%}
+{%- if ver_cuenta -%}
+  <script>
+    if (!(Date.parse({{ fin | json }}) > Date.now())) document.documentElement.classList.add('rov-fin');
+  </script>
+  <div class="ms-nv" role="timer" aria-label="{{ section.settings.countdown_aria | escape }}" data-rov-cuenta="{{ fin | escape }}">
+    <span class="ms-nv-t">{{ section.settings.countdown_title }}</span>
+    <span class="ms-nv-d"><b data-u="d">00</b><i>{{ section.settings.label_days }}</i></span>
+    <span class="ms-nv-d"><b data-u="h">00</b><i>{{ section.settings.label_hours }}</i></span>
+    <span class="ms-nv-d"><b data-u="m">00</b><i>{{ section.settings.label_minutes }}</i></span>
+    <span class="ms-nv-d"><b data-u="s">00</b><i>{{ section.settings.label_seconds }}</i></span>
+  </div>
+{%- endif -%}
 
-  {%- if section.settings.show_promo and section.settings.promo_text != blank -%}
-    <div class="rov-promo">
-      <p class="rov-sr">{{ section.settings.promo_text_sr | default: section.settings.promo_text }}</p>
-      <div class="rov-cinta" aria-hidden="true" data-rov-bucle="{{ section.settings.promo_speed }}">
-        <div>
-          <span>
-            {%- render 'rov-icono', icono: 'regalo', size: 19 -%}
-            {{- section.settings.promo_text -}}
-          </span>
-        </div>
-      </div>
-    </div>
-  {%- endif -%}
-</div>
+{%- if section.settings.show_promo and section.settings.promo_text != blank -%}
+  <div class="ms-promo">
+    <p>
+      {%- render 'rov-icono', icono: 'regalo', size: 20 -%}
+      <span>{{ section.settings.promo_text }}</span>
+    </p>
+  </div>
+{%- endif -%}
 
 {% schema %}
 {
   "name": "Barras de promo",
+  "class": "ms-barras",
   "settings": [
     {
       "type": "header",
@@ -68,79 +56,61 @@
     {
       "type": "text",
       "id": "end_date",
-      "label": "Fin de la oferta",
-      "info": "Fecha y hora con la zona de Argentina (-03:00). Ejemplo: 2026-12-25T00:00:00-03:00. Al llegar a cero la barra negra se oculta.",
+      "label": "Fin de la promo",
+      "info": "Fecha y hora con zona horaria, por ejemplo 2026-12-25T00:00:00-03:00. Pasada esa fecha la barra no se muestra.",
       "default": "2026-12-25T00:00:00-03:00"
-    },
-    {
-      "type": "text",
-      "id": "countdown_emoji",
-      "label": "Emoji del título",
-      "default": "🎄"
     },
     {
       "type": "text",
       "id": "countdown_title",
       "label": "Título",
-      "default": "OFERTA DE NAVIDAD TERMINA EN:"
+      "default": "LA PROMO NAVIDEÑA TERMINA EN:"
     },
     {
       "type": "text",
       "id": "countdown_aria",
       "label": "Descripción para lectores de pantalla",
-      "default": "Tiempo que falta para que termine la oferta de Navidad"
+      "default": "Tiempo que falta para que termine la promo navideña"
     },
     {
       "type": "text",
       "id": "label_days",
-      "label": "Leyenda: días",
+      "label": "Rótulo de días",
       "default": "Días"
     },
     {
       "type": "text",
       "id": "label_hours",
-      "label": "Leyenda: horas",
+      "label": "Rótulo de horas",
       "default": "Horas"
     },
     {
       "type": "text",
       "id": "label_minutes",
-      "label": "Leyenda: minutos",
+      "label": "Rótulo de minutos",
       "default": "Min"
     },
     {
       "type": "text",
       "id": "label_seconds",
-      "label": "Leyenda: segundos",
+      "label": "Rótulo de segundos",
       "default": "Seg"
     },
     {
       "type": "header",
-      "content": "Promo en marquesina"
+      "content": "Barra de anuncio"
     },
     {
       "type": "checkbox",
       "id": "show_promo",
-      "label": "Mostrar la barra verde",
+      "label": "Mostrar la barra de anuncio",
       "default": true
     },
     {
       "type": "text",
       "id": "promo_text",
-      "label": "Texto que corre",
-      "default": "HASTA 40 % OFF + REGALOS GRATIS"
-    },
-    {
-      "type": "text",
-      "id": "promo_text_sr",
-      "label": "El mismo texto, para lectores de pantalla",
-      "default": "Hasta 40 % off y regalos gratis"
-    },
-    {
-      "type": "number",
-      "id": "promo_speed",
-      "label": "Velocidad (píxeles por segundo)",
-      "default": 61.5
+      "label": "Texto",
+      "default": "¡Hasta 40 % de descuento y stickers dorados de regalo en todo el sitio!"
     }
   ]
 }

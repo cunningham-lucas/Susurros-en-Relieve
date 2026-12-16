@@ -1,0 +1,132 @@
+{% comment %}
+  Preguntas frecuentes. Dos aspectos:
+  - «ficha»: formato de la ficha tipo MiSello (disposición de My Book Embosser): video cuadrado a la izquierda y, a la
+    derecha, título centrado y preguntas en cajas grises con «+» que gira; en celular, el video arriba;
+  - «inicio»: caja gris centrada con preguntas separadas por líneas (landing).
+  Se abren de a una (<details name>). En las fichas de clips, «sello» pasa a «clip».
+{% endcomment %}
+
+{%- capture ver -%}{%- render 'ms-ver', solo: section.settings.only_types, menos: section.settings.except_types -%}{%- endcapture -%}
+{%- if ver == 'si' and section.blocks.size > 0 -%}
+  {%- assign tipo = product.type | handleize -%}
+  {%- if section.settings.style == 'inicio' -%}
+    <section class="sdl-faq" aria-labelledby="pf-{{ section.id }}">
+      <div class="sdl-faq__caja">
+        <h2 id="pf-{{ section.id }}">{{ section.settings.title }}</h2>
+        {%- for block in section.blocks -%}
+          <details name="pf-{{ section.id }}" {{ block.shopify_attributes }}>
+            <summary>
+              <span>{{ block.settings.question }}</span>
+              <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 4l4.5 4.5L10.5 4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+            </summary>
+            <div>{{ block.settings.answer }}</div>
+          </details>
+        {%- endfor -%}
+      </div>
+    </section>
+  {%- else -%}
+    <section class="sdl-fi-s sdl-fi-pf" aria-labelledby="pf-{{ section.id }}">
+      <div class="sdl-fi-vi">
+        {%- if section.settings.video_url != blank -%}
+          <video width="1080" height="1080" muted loop playsinline preload="none" {% if section.settings.poster_url != blank %}data-poster="{{ section.settings.poster_url | escape }}"{% endif %} data-src="{{ section.settings.video_url | escape }}" aria-hidden="true"></video>
+          <button type="button" class="ms-pp" aria-label="Pausar el video" data-ms-pausa></button>
+        {%- endif -%}
+      </div>
+      <div class="sdl-fi-tx">
+        <h2 id="pf-{{ section.id }}">{{ section.settings.title }}</h2>
+        <div class="sdl-fi-ac">
+          {%- for block in section.blocks -%}
+            {%- liquid
+              assign pregunta = block.settings.question
+              assign respuesta = block.settings.answer
+              if tipo == 'clip'
+                assign pregunta = pregunta | replace: 'sellos', 'clips' | replace: 'sello', 'clip'
+                assign respuesta = respuesta | replace: 'sellos', 'clips' | replace: 'sello', 'clip'
+              endif
+            -%}
+            <details name="pf-{{ section.id }}" {{ block.shopify_attributes }}>
+              <summary>{{ pregunta }}</summary>
+              <div>{{ respuesta }}</div>
+            </details>
+          {%- endfor -%}
+        </div>
+      </div>
+    </section>
+  {%- endif -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Preguntas frecuentes",
+  "settings": [
+    {
+      "type": "select",
+      "id": "style",
+      "label": "Aspecto",
+      "options": [
+        { "value": "ficha", "label": "Ficha: dos columnas con video y cajas grises" },
+        { "value": "inicio", "label": "Inicio: caja gris con líneas" }
+      ],
+      "default": "ficha"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Título",
+      "default": "Preguntas Frecuentes"
+    },
+    {
+      "type": "text",
+      "id": "video_url",
+      "label": "Video (dirección del .mp4, cuadrado; solo aspecto Ficha)",
+      "default": "https://cdn.shopify.com/videos/c/vp/3521394f1d1a47fdb49e669c3552103b/3521394f1d1a47fdb49e669c3552103b.HD-1080p-3.3Mbps-64150448.mp4"
+    },
+    {
+      "type": "text",
+      "id": "poster_url",
+      "label": "Imagen de espera del video (dirección)"
+    },
+    {
+      "type": "header",
+      "content": "Dónde se muestra (solo en la ficha)"
+    },
+    {
+      "type": "text",
+      "id": "only_types",
+      "label": "Solo en estos tipos de producto",
+      "info": "Separados por coma, en minúsculas y con guiones: embosador, embosador-iniciales, embosador-inicial-unica, embosador-con-tu-diseno, clip, stickers, gift-card. Vacío = todos."
+    },
+    {
+      "type": "text",
+      "id": "except_types",
+      "label": "No mostrar en estos tipos"
+    }
+
+  ],
+  "blocks": [
+    {
+      "type": "pregunta",
+      "name": "Pregunta",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Pregunta",
+          "default": "¿Cómo creo mi sello de libros personalizado?"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Respuesta",
+          "default": "<p>Crear tu sello personalizado es muy fácil.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Preguntas frecuentes"
+    }
+  ]
+}
+{% endschema %}
