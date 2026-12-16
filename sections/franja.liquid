@@ -17,28 +17,46 @@
       endif
     endfor
   -%}
-  <section class="ms-franja{% if section.settings.style == 'confianza' %} ms-franja--co{% endif %}" aria-label="{{ section.settings.aria_label | escape }}">
-    <ul style="--ms-franja-n: {{ n | at_most: 4 }}">
-      {%- for block in section.blocks -%}
-        {%- capture ver_b -%}{%- render 'ms-ver', solo: '', menos: block.settings.except_types -%}{%- endcapture -%}
-        {%- if ver_b != 'si' -%}{%- continue -%}{%- endif -%}
-        {%- liquid
-          assign b_titulo = block.settings.title
-          assign b_texto = block.settings.text
-          if tipo == 'clip'
-            assign b_titulo = b_titulo | replace: 'sellos', 'clips' | replace: 'sello', 'clip'
-            assign b_texto = b_texto | replace: 'sellos', 'clips' | replace: 'sello', 'clip'
-          endif
-        -%}
-        <li {{ block.shopify_attributes }}>
-          {%- render 'ms-icono-franja', icono: block.settings.icon -%}
-          <h3>{{ b_titulo }}</h3>
-          <p>{{ b_texto }}</p>
-        </li>
-      {%- endfor -%}
-    </ul>
-  </section>
-  {%- if section.settings.spacer -%}<div class="ms-esp" aria-hidden="true"></div>{%- endif -%}
+  {%- if section.settings.markup == 'inicio' -%}
+    <div class="sdl">
+      <section class="{% if section.settings.style == 'confianza' %}sdl-conf{% else %}sdl-ben{% endif %}" aria-label="{{ section.settings.aria_label | escape }}">
+        <div class="sdl-in">
+          <ul>
+            {%- for block in section.blocks -%}
+              <li {{ block.shopify_attributes }}>
+                {%- render 'ms-icono-franja', icono: block.settings.icon -%}
+                <h3>{{ block.settings.title }}</h3>
+                <p>{{ block.settings.text }}</p>
+              </li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      </section>
+    </div>
+  {%- else -%}
+    <section class="ms-franja{% if section.settings.style == 'confianza' %} ms-franja--co{% endif %}" aria-label="{{ section.settings.aria_label | escape }}">
+      <ul style="--ms-franja-n: {{ n | at_most: 4 }}">
+        {%- for block in section.blocks -%}
+          {%- capture ver_b -%}{%- render 'ms-ver', solo: '', menos: block.settings.except_types -%}{%- endcapture -%}
+          {%- if ver_b != 'si' -%}{%- continue -%}{%- endif -%}
+          {%- liquid
+            assign b_titulo = block.settings.title
+            assign b_texto = block.settings.text
+            if tipo == 'clip'
+              assign b_titulo = b_titulo | replace: 'sellos', 'clips' | replace: 'sello', 'clip'
+              assign b_texto = b_texto | replace: 'sellos', 'clips' | replace: 'sello', 'clip'
+            endif
+          -%}
+          <li {{ block.shopify_attributes }}>
+            {%- render 'ms-icono-franja', icono: block.settings.icon -%}
+            <h3>{{ b_titulo }}</h3>
+            <p>{{ b_texto }}</p>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </section>
+    {%- if section.settings.spacer -%}<div class="ms-esp" aria-hidden="true"></div>{%- endif -%}
+  {%- endif -%}
 {%- endif -%}
 
 {% schema %}
@@ -54,6 +72,16 @@
         { "value": "confianza", "label": "Confianza (trazo fino)" }
       ],
       "default": "beneficios"
+    },
+    {
+      "type": "select",
+      "id": "markup",
+      "label": "Medidas",
+      "options": [
+        { "value": "ficha", "label": "Las de la ficha" },
+        { "value": "inicio", "label": "Las del inicio (landing)" }
+      ],
+      "default": "ficha"
     },
     {
       "type": "text",

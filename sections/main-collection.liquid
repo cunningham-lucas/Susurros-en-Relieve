@@ -1,38 +1,218 @@
 {% comment %}
-  Versión mínima: la tienda no tiene catálogo diseñado (es landing + ficha + carrito). Queda para que el tema sea válido.
+  Categoría tipo MiSello. Por handle de la colección:
+  - `embosadores` («sello de libros»): franja verde oscura con video y borde rasgado («Elegí entre más de 200 diseños»,
+    tildes, «VER SELLOS») y grilla gris de tarjetas con la vista previa de un sello de cada colección y su nombre corto
+    (Original, Iniciales, Mitología…), en el orden de la tienda de Tiendanube.
+  - `clips`: la misma franja con sus textos («Un solo sello. Infinitos diseños.», «VER CLIPS») y grilla de fotos.
+  - cualquier otra (y /collections/all): título y grilla de fotos.
+  Era la cabecera `sdl-ch` (bloque custom_sdlcol) más las tarjetas de la colección de Tiendanube.
 {% endcomment %}
 
-<div class="rov-pagina">
-  <h1>{{ collection.title }}</h1>
+{%- liquid
+  assign h = collection.handle
+  assign es_emb = false
+  assign es_clip = false
+  if h == section.settings.embossers_handle
+    assign es_emb = true
+  elsif h == section.settings.clips_handle
+    assign es_clip = true
+  endif
+  assign orden = section.settings.embossers_order | remove: ' ' | split: ','
+-%}
 
-  {% paginate collection.products by 24 %}
-    <ul class="rov-lista-min">
-      {% for product in collection.products %}
-        <li>
-          <a href="{{ product.url }}">
-            {% if product.featured_image %}
-              {{ product.featured_image | image_url: width: 480 | image_tag: loading: 'lazy', sizes: '(min-width:768px) 240px, 50vw', widths: '240, 480' }}
-            {% endif %}
-            <span>{{ product.title }}</span>
-            <b>{% render 'plata', cents: product.price %}</b>
-          </a>
-        </li>
-      {% else %}
-        <li>{{ 'collections.empty' | t }}</li>
-      {% endfor %}
+{%- if es_emb or es_clip -%}
+  <section class="sdl-ch" aria-labelledby="sdl-ch-t">
+    <div class="sdl-ch-in sdl-in">
+      <div class="sdl-ch-tx">
+        <p class="sdl-ch-rev"><span class="sdl-ch-est" aria-hidden="true">★★★★★</span> {% if es_clip %}{{ section.settings.clips_eyebrow }}{% else %}{{ section.settings.emb_eyebrow }}{% endif %}</p>
+        <h1 id="sdl-ch-t" class="sdl-ch-t">{% if es_clip %}{{ section.settings.clips_title }}{% else %}{{ section.settings.emb_title }}{% endif %}</h1>
+        <hr>
+        {%- if es_clip -%}
+          <p class="sdl-ch-p">{{ section.settings.clips_text }}</p>
+        {%- else -%}
+          {%- assign tildes = section.settings.emb_checks | newline_to_br | split: '<br />' -%}
+          <ul class="sdl-ch-ok">
+            {%- for t in tildes -%}
+              {%- if t != blank -%}
+                <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#fff"/><path d="M5.6 10.3l3 3 5.8-6.2" fill="none" stroke="#15423C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>{{ t | strip }}</li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+        <a href="#ms-lista" class="sdl-btn sdl-ch-btn">{% if es_clip %}{{ section.settings.clips_button }}{% else %}{{ section.settings.emb_button }}{% endif %}</a>
+        {%- unless es_clip -%}
+          <ul class="sdl-ch-ic">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17.5L15.5 6l2.5 2.5L6.5 20H4z"/><path d="M13.5 8l2.5 2.5M3 22h18"/></svg><span>{{ tildes[0] | strip }}</span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L4 10l5 5"/><path d="M4 10h11a5 5 0 0 1 0 10h-3"/></svg><span>{{ tildes[1] | strip }}</span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h9v9H7zM16 10h3l3 3v3h-6M1 10h4M2 13h3"/><circle cx="10" cy="17.5" r="1.6"/><circle cx="18.5" cy="17.5" r="1.6"/></svg><span>{{ tildes[2] | strip }}</span></li>
+          </ul>
+        {%- endunless -%}
+      </div>
+      <div class="sdl-ch-an">
+        <div class="sdl-ch-cu">
+          {%- if es_clip -%}
+            {%- if collection.products.first.featured_image -%}
+              {{ collection.products.first.featured_image | image_url: width: 1024 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '(max-width: 768px) 350px, 500px', widths: '480, 640, 1024', alt: section.settings.clips_alt }}
+            {%- else -%}
+              {%- render 'ms-foto', id: section.settings.clips_photo_id, alt: section.settings.clips_alt, sizes: '(max-width: 768px) 350px, 500px', loading: 'eager', fetchpriority: 'high' -%}
+            {%- endif -%}
+          {%- else -%}
+            <video width="404" height="404" {% if section.settings.emb_poster_url != blank %}poster="{{ section.settings.emb_poster_url | escape }}"{% endif %} muted loop playsinline preload="none" data-src="{{ section.settings.emb_video_url | escape }}" aria-label="{{ section.settings.emb_alt | escape }}"></video>
+            <button type="button" class="sdl-ch-pp" aria-label="Pausar el video" data-ms-pausa></button>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </section>
+  <svg class="sdl-roto" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true"><path fill="#15423C" d="M0 0H1440V29.7L1440 29.7L1438 47.5L1436 47.3L1434 46.3L1432 44.8L1430 44.6L1428 43.8L1426 43L1424 41.9L1422 39.9L1420 38.5L1418 38L1416 38.5L1414 38.2L1412 37.8L1410 39.2L1408 38.7L1406 36.8L1404 35.3L1402 34.4L1400 28L1398 23.7L1396 20.9L1394 22.3L1392 21L1390 20.7L1388 21.2L1386 20.8L1384 21.2L1382 20.5L1380 21.9L1378 21L1376 21.1L1374 21.1L1372 21.1L1370 20.1L1368 21.4L1366 21L1364 21.9L1362 20.8L1360 20.2L1358 23.2L1356 25.3L1354 25.7L1352 23.5L1350 25.1L1348 25.4L1346 23.7L1344 22.8L1342 23.4L1340 21.2L1338 21.6L1336 19.1L1334 17.3L1332 17.1L1330 16.7L1328 17.2L1326 17.4L1324 16.8L1322 17L1320 17.4L1318 17.8L1316 16.7L1314 16.8L1312 16.2L1310 16.7L1308 16.4L1306 16.5L1304 17.1L1302 16.9L1300 16.4L1298 17.2L1296 17.4L1294 18.5L1292 18.5L1290 19.2L1288 20.1L1286 21.5L1284 24.2L1282 23.3L1280 23L1278 22L1276 18.5L1274 17.7L1272 16.5L1270 14.4L1268 15.3L1266 13.7L1264 10.6L1262 9.4L1260 8.3L1258 6.5L1256 6.3L1254 5.4L1252 5.7L1250 6.6L1248 6L1246 5.2L1244 6L1242 6.2L1240 4.4L1238 5.4L1236 6.4L1234 8.2L1232 8.5L1230 9.2L1228 10.2L1226 10.5L1224 13.7L1222 13.1L1220 14.1L1218 16.2L1216 18.6L1214 22L1212 21.8L1210 21.1L1208 26L1206 25.9L1204 27.7L1202 30.9L1200 29.5L1198 31.9L1196 30.6L1194 31.1L1192 32.3L1190 32.9L1188 32.9L1186 34.9L1184 33.8L1182 32.7L1180 35L1178 35.1L1176 34.9L1174 36.4L1172 37.4L1170 37.5L1168 36L1166 37.9L1164 37.7L1162 36.3L1160 36.1L1158 36.2L1156 36L1154 37L1152 35.9L1150 35.9L1148 36.7L1146 34.3L1144 34.9L1142 34.8L1140 34.5L1138 33.5L1136 33.7L1134 33L1132 32.9L1130 32.7L1128 31.4L1126 30.6L1124 31.3L1122 31.5L1120 31.2L1118 31L1116 31.3L1114 31.7L1112 31.4L1110 31.8L1108 32L1106 30.9L1104 31.2L1102 30.9L1100 30.5L1098 30.4L1096 32.5L1094 30.7L1092 30.8L1090 32L1088 31.4L1086 29.5L1084 30.6L1082 29.3L1080 27L1078 26.7L1076 26.4L1074 23.3L1072 19.6L1070 19.6L1068 19.9L1066 19.2L1064 18.1L1062 17.7L1060 17.6L1058 18.2L1056 18.3L1054 19.4L1052 19L1050 19.5L1048 18.5L1046 19.8L1044 18.2L1042 16.5L1040 14.6L1038 12.7L1036 11.7L1034 10.3L1032 11.4L1030 12.1L1028 12.3L1026 12.7L1024 12.8L1022 12.2L1020 14.6L1018 15.2L1016 14.3L1014 13.5L1012 15L1010 15.6L1008 16.7L1006 18.3L1004 18.4L1002 22.9L1000 25.1L998 25.3L996 27.8L994 28L992 27.9L990 28.6L988 29.6L986 27.8L984 30.6L982 29.1L980 30.9L978 30.8L976 30.9L974 32.2L972 33.2L970 33.5L968 32.8L966 33L964 33.4L962 33.5L960 33.3L958 32.6L956 33.2L954 34.8L952 34.6L950 33.9L948 33.5L946 34.9L944 34.2L942 33.1L940 31.2L938 28.5L936 28.5L934 26.6L932 25.6L930 25.7L928 27L926 26.3L924 24.6L922 25.9L920 25.8L918 26.8L916 25.5L914 25L912 25.2L910 25.9L908 27L906 26.3L904 26.2L902 26.8L900 27.7L898 29L896 29L894 30L892 30.3L890 30.9L888 30.7L886 32.5L884 34.2L882 36.1L880 36.6L878 37.6L876 36.1L874 38L872 36.7L870 37.2L868 37.2L866 36.8L864 37L862 38L860 35.9L858 35L856 36.1L854 34.1L852 35.6L850 35.4L848 34.4L846 35.2L844 35.6L842 34.1L840 35.7L838 34.5L836 35.9L834 36.6L832 36.7L830 36.5L828 35.5L826 34.6L824 34.2L822 31.8L820 30.2L818 29L816 28.6L814 25.5L812 26L810 26.2L808 24.9L806 24.3L804 25.6L802 25.6L800 25L798 25.8L796 26.4L794 25.8L792 26.5L790 27.6L788 28.8L786 28.4L784 30.1L782 32.1L780 33.4L778 32.9L776 34.9L774 34.9L772 36L770 37.3L768 35.8L766 37.1L764 35.8L762 34.9L760 33.7L758 34.3L756 34.7L754 35.1L752 35.2L750 36.8L748 35.7L746 36.1L744 38.3L742 37.8L740 37L738 37L736 37.3L734 38.3L732 38.3L730 37.5L728 37L726 37.6L724 38.4L722 37.3L720 37.2L718 38L716 38.1L714 37.4L712 37.6L710 37.7L708 38.6L706 37.4L704 37.7L702 36.6L700 37.4L698 38L696 37L694 35.2L692 36.9L690 36.2L688 35L686 34.1L684 34.9L682 33.4L680 34.6L678 35L676 36.1L674 36.7L672 35.9L670 37L668 35.6L666 35.2L664 34.3L662 32.8L660 33.2L658 31.4L656 29.2L654 28.5L652 28.7L650 27.4L648 26L646 26.1L644 26.3L642 26.2L640 24.3L638 26.1L636 24.8L634 24.6L632 25L630 26.2L628 26L626 25.9L624 29.7L622 29.2L620 30.3L618 31.9L616 34.8L614 34.9L612 35.9L610 36.5L608 36.8L606 36.5L604 35.4L602 34.8L600 35.3L598 34L596 36.2L594 34.7L592 34.6L590 35.9L588 34.8L586 34.8L584 35.7L582 35.2L580 36.7L578 37.8L576 36.9L574 36.8L572 37.6L570 36.7L568 36.8L566 37.9L564 36.4L562 37.7L560 36.8L558 35.5L556 33.4L554 32L552 30.5L550 31L548 30.4L546 29.8L544 28.8L542 29L540 27.3L538 26.7L536 25.9L534 26.9L532 26.4L530 26.1L528 25.2L526 25.2L524 25.9L522 26.3L520 26.1L518 25.6L516 24.9L514 26.5L512 26.9L510 25.5L508 25.7L506 26.9L504 28.6L502 29L500 31.4L498 33.7L496 34.3L494 34.7L492 33.5L490 33.8L488 34.8L486 34.5L484 33.1L482 32.6L480 32.9L478 33.7L476 33L474 33L472 33L470 33.4L468 33.2L466 32.1L464 30.9L462 30.6L460 30.8L458 29.9L456 30L454 27.7L452 30L450 28.5L448 27.7L446 28.4L444 27.5L442 25.2L440 24.3L438 21.9L436 18.4L434 18.2L432 16.4L430 15.9L428 14.7L426 13.3L424 14.7L422 15.2L420 14.3L418 12.2L416 13L414 12.6L412 12.3L410 12L408 11.3L406 10.3L404 12.1L402 12.8L400 15L398 16.9L396 18.4L394 20L392 18.3L390 19.4L388 19.2L386 19.3L384 18L382 18.4L380 17.5L378 17.7L376 18.2L374 19.3L372 19.9L370 19.6L368 19.4L366 24.2L364 26.5L362 26.7L360 27.2L358 29.3L356 30.7L354 29.7L352 31.8L350 32L348 30.6L346 30.9L344 32.3L342 30.1L340 30.6L338 30.9L336 31.3L334 30.8L332 32.1L330 31.7L328 31.3L326 31.7L324 31.3L322 31.1L320 31.2L318 31.6L316 31.1L314 30.7L312 31.5L310 32.8L308 33L306 32.9L304 33.8L302 33.4L300 34.8L298 34.7L296 34.9L294 34.4L292 36.8L290 35.8L288 36L286 37.1L284 35.9L282 36.2L280 36.1L278 36.3L276 37.8L274 37.9L272 35.9L270 37.6L268 37.4L266 36.2L264 35L262 35L260 35.1L258 32.7L256 33.8L254 34.9L252 32.8L250 32.8L248 32.2L246 31.2L244 30.6L242 31.9L240 29.5L238 30.9L236 27.7L234 25.9L232 25.9L230 21L228 21.8L226 22.1L224 18.6L222 16.1L220 14L218 13.1L216 13.7L214 10.4L212 10.2L210 9.2L208 8.5L206 8.2L204 6.3L202 5.4L200 4.4L198 6.2L196 6L194 5.2L192 6L190 6.6L188 5.7L186 5.4L184 6.3L182 6.5L180 8.3L178 9.4L176 10.6L174 13.7L172 15.3L170 14.4L168 16.4L166 17.7L164 18.5L162 21.9L160 23L158 23.3L156 24.2L154 21.5L152 20.1L150 19.2L148 18.5L146 18.5L144 17.4L142 17.3L140 16.5L138 16.9L136 17.1L134 16.6L132 16.3L130 16.8L128 16.2L126 16.8L124 16.6L122 17.9L120 17.4L118 17L116 16.8L114 17.3L112 17.3L110 16.6L108 17.1L106 17.2L104 19.1L102 21.5L100 21.2L98 23.4L96 22.8L94 23.7L92 25.3L90 25.2L88 23.6L86 25.5L84 25.4L82 23.3L80 20.3L78 20.6L76 21.9L74 20.9L72 21.5L70 20.2L68 20.7L66 21.3L64 21.1L62 21.1L60 21.9L58 20.7L56 20.9L54 20.9L52 21.2L50 20.5L48 21L46 22.4L44 20.9L42 23.6L40 27L38 34.2L36 34.9L34 36.8L32 38.4L30 39.3L28 37.9L26 38.1L24 38.4L22 38.1L20 38.4L18 39.8L16 41.5L14 43L12 43.8L10 44.5L8 44.8L6 46.1L4 47.1L2 47.7L0 37.9Z"/></svg>
+{%- else -%}
+  <div class="ms-pagina ms-pagina--ancha ms-col-cab">
+    <h1>{{ collection.title }}</h1>
+    {%- if collection.description != blank -%}<div class="ms-rte">{{ collection.description }}</div>{%- endif -%}
+  </div>
+{%- endif -%}
+
+<div class="ms-col{% if es_emb %} ms-col--emb{% endif %}" id="ms-lista">
+  {%- paginate collection.products by 48 -%}
+    <ul class="ms-col__g">
+      {%- if es_emb -%}
+        {%- comment -%} Primero, en el orden fijo de la tienda; después, los que no figuran en esa lista {%- endcomment -%}
+        {%- for oh in orden -%}
+          {%- for product in collection.products -%}
+            {%- if product.handle == oh -%}
+              <li>{%- render 'ms-tarjeta-col', product: product, vista: true -%}</li>
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endfor -%}
+        {%- for product in collection.products -%}
+          {%- unless orden contains product.handle -%}
+            <li>{%- render 'ms-tarjeta-col', product: product, vista: true -%}</li>
+          {%- endunless -%}
+        {%- endfor -%}
+      {%- else -%}
+        {%- for product in collection.products -%}
+          <li>{%- render 'ms-tarjeta-col', product: product, vista: false -%}</li>
+        {%- else -%}
+          <li class="ms-col__vacio">{{ 'collections.empty' | t }}</li>
+        {%- endfor -%}
+      {%- endif -%}
     </ul>
-
-    {% if paginate.pages > 1 %}
-      {% assign pag_ant = 'general.pagination_previous' | t %}
-      {% assign pag_sig = 'general.pagination_next' | t %}
-      <nav class="rov-pag">{{ paginate | default_pagination: previous: pag_ant, next: pag_sig }}</nav>
-    {% endif %}
-  {% endpaginate %}
+    {%- if paginate.pages > 1 -%}
+      {%- assign pag_ant = 'general.pagination_previous' | t -%}
+      {%- assign pag_sig = 'general.pagination_next' | t -%}
+      <nav class="ms-pag" aria-label="Páginas">{{ paginate | default_pagination: previous: pag_ant, next: pag_sig }}</nav>
+    {%- endif -%}
+  {%- endpaginate -%}
 </div>
 
 {% schema %}
 {
-  "name": "Colección",
-  "settings": []
+  "name": "Categoría",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Embosadores"
+    },
+    {
+      "type": "text",
+      "id": "embossers_handle",
+      "label": "Handle de la colección de embosadores",
+      "default": "embosadores"
+    },
+    {
+      "type": "text",
+      "id": "emb_eyebrow",
+      "label": "Línea con estrellas",
+      "default": "Miles de lectores, miles de historias"
+    },
+    {
+      "type": "text",
+      "id": "emb_title",
+      "label": "Título",
+      "default": "Elegí entre más de 200 diseños"
+    },
+    {
+      "type": "textarea",
+      "id": "emb_checks",
+      "label": "Tildes (tres, una por línea)",
+      "default": "Hecho a pedido para vos\nDevolución gratis en 90 días\nEnvío rápido a todo el país"
+    },
+    {
+      "type": "text",
+      "id": "emb_button",
+      "label": "Botón",
+      "default": "VER SELLOS"
+    },
+    {
+      "type": "text",
+      "id": "emb_video_url",
+      "label": "Video (dirección del .mp4)",
+      "default": "https://videos-susurros.pages.dev/embosador-con-logo-v1.mp4"
+    },
+    {
+      "type": "text",
+      "id": "emb_poster_url",
+      "label": "Imagen de espera del video",
+      "default": "https://dcdn-us.mitiendanube.com/stores/008/442/578/media/f916d46e-video-logo-espera/avif/404.avif"
+    },
+    {
+      "type": "text",
+      "id": "emb_alt",
+      "label": "Descripción del video",
+      "default": "Embosador marcando la hoja de un libro"
+    },
+    {
+      "type": "textarea",
+      "id": "embossers_order",
+      "label": "Orden de las tarjetas (handles separados por coma)",
+      "default": "sello-personalizado, embosador-de-iniciales, embosador-mitologia, embosador-zodiaco, embosador-fe, embosador-gatos, embosador-perros, embosador-otono, embosador-san-valentin"
+    },
+    {
+      "type": "header",
+      "content": "Clips"
+    },
+    {
+      "type": "text",
+      "id": "clips_handle",
+      "label": "Handle de la colección de clips",
+      "default": "clips"
+    },
+    {
+      "type": "text",
+      "id": "clips_eyebrow",
+      "label": "Línea con estrellas",
+      "default": "Diseños únicos para amantes de los libros"
+    },
+    {
+      "type": "text",
+      "id": "clips_title",
+      "label": "Título",
+      "default": "Un solo sello. Infinitos diseños."
+    },
+    {
+      "type": "textarea",
+      "id": "clips_text",
+      "label": "Texto",
+      "default": "Explorá nuestra colección de diseños personalizados: desde estilos clásicos hasta opciones para distintos géneros literarios. Encontrá el sello perfecto para vos o para sorprender a alguien especial."
+    },
+    {
+      "type": "text",
+      "id": "clips_button",
+      "label": "Botón",
+      "default": "VER CLIPS"
+    },
+    {
+      "type": "text",
+      "id": "clips_photo_id",
+      "label": "Foto de respaldo de la franja (identificador)",
+      "default": "source-7f47eb16068dd9141f17950299182812"
+    },
+    {
+      "type": "text",
+      "id": "clips_alt",
+      "label": "Descripción de la foto",
+      "default": "Clip con el diseño dorado colocado en el embosador"
+    }
+  ]
 }
 {% endschema %}

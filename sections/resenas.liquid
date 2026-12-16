@@ -11,6 +11,7 @@
     assign n = section.blocks.size
     assign visibles = section.settings.visible
   -%}
+  {%- if template.name == 'index' -%}<div class="sdl-avala">{%- endif -%}
   <section class="ms-res" id="resenas" aria-labelledby="res-{{ section.id }}" data-rov-resenas>
     {%- if section.settings.title != blank -%}
       <h2 class="ms-res__t" id="res-{{ section.id }}">{{ section.settings.title }}</h2>
@@ -44,6 +45,7 @@
       <p class="ms-res__mas"><button type="button" data-rov-rs-ver>{{ section.settings.more_label }}</button></p>
     {%- endif -%}
   </section>
+  {%- if template.name == 'index' -%}</div>{%- endif -%}
 {%- endif -%}
 
 {% schema %}

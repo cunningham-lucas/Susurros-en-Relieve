@@ -1,13 +1,568 @@
 {
   "sections": {
-    "landing": {
-      "type": "hero-landing",
+    "hero": {
+      "type": "sdl-hero",
+      "blocks": {
+        "resena_1": {
+          "type": "resena",
+          "settings": {
+            "author": "Cindy A.",
+            "text": "¡¡¡NO PUEDO ESTAR MÁS FELIZ!!! Vino perfectamente empaquetado, se nota que es un producto de excelente calidad y es un regalo súper original.",
+            "image_url": "https://dcdn-us.mitiendanube.com/stores/008/442/578/media/10c00b5d-resena-1/avif/480.avif"
+          }
+        },
+        "resena_2": {
+          "type": "resena",
+          "settings": {
+            "author": "Tianna W.",
+            "text": "¡Este sello en relieve es perfecto para cualquier amante de los libros! Le da un toque personal y único a cada libro de mi colección.",
+            "image_url": "https://dcdn-us.mitiendanube.com/stores/008/442/578/media/06a32671-resena-2/avif/480.avif"
+          }
+        },
+        "resena_3": {
+          "type": "resena",
+          "settings": {
+            "author": "Annicka A.",
+            "text": "¡Me encanta! El envío fue excelente y la calidad también. Es fácil de usar y queda hermoso.",
+            "image_url": "https://dcdn-us.mitiendanube.com/stores/008/442/578/media/e1f0b8e9-resena-3/avif/480.avif"
+          }
+        },
+        "resena_4": {
+          "type": "resena",
+          "settings": {
+            "author": "Rach D.",
+            "text": "¡Estoy muy feliz! El sello llegó preparado con mucho cuidado, con cada pieza envuelta individualmente en papel de seda y dentro de su estuche. Los stickers dorados tienen el tamaño perfecto para estamparlos en relieve, aunque también puedo marcar directamente las páginas de mis libros.",
+            "image_url": "https://dcdn-us.mitiendanube.com/stores/008/442/578/media/45333f28-resena-4/avif/480.avif"
+          }
+        },
+        "resena_5": {
+          "type": "resena",
+          "settings": {
+            "author": "Iris C.",
+            "text": "¡Estaba esperando con muchísimas ganas que llegara mi sello personalizado y finalmente llegó! Es una belleza y hace que mi amor por la lectura sea todavía más especial y divertido.",
+            "image_url": "https://dcdn-us.mitiendanube.com/stores/008/442/578/media/9a7010ad-resena-5/avif/480.avif"
+          }
+        },
+        "resena_6": {
+          "type": "resena",
+          "settings": {
+            "author": "Karen M.",
+            "text": "Hay algo increíblemente emotivo en dejar mi sello personal en mis libros favoritos. Es como dejar un legado, una pequeña parte de mí entre sus páginas.",
+            "image_url": "https://dcdn-us.mitiendanube.com/stores/008/442/578/media/94a895a4-resena-6/avif/480.avif"
+          }
+        }
+      },
+      "block_order": [
+        "resena_1",
+        "resena_2",
+        "resena_3",
+        "resena_4",
+        "resena_5",
+        "resena_6"
+      ],
+      "settings": {}
+    },
+    "productos": {
+      "type": "sdl-productos",
+      "blocks": {
+        "producto_1": {
+          "type": "producto",
+          "settings": {
+            "handle": "sello-personalizado",
+            "text": "¡Diseña un sello único y exclusivo solo para ti!"
+          }
+        },
+        "producto_2": {
+          "type": "producto",
+          "settings": {
+            "handle": "clip-personalizado",
+            "text": "Cambia fácilmente entre diferentes diseños"
+          }
+        },
+        "producto_3": {
+          "type": "producto",
+          "settings": {
+            "handle": "stickers-pack-de-100",
+            "text": "Estampa nuestros stickers y haz tu colección aún más personal"
+          }
+        }
+      },
+      "block_order": [
+        "producto_1",
+        "producto_2",
+        "producto_3"
+      ],
+      "settings": {}
+    },
+    "recuerdos": {
+      "type": "imagen-con-texto",
       "settings": {
-        "product": "embosador-personalizado"
+        "style": "inicio",
+        "image_right": false,
+        "title": "Crea recuerdos que perduren",
+        "text": "<p>Imagina que cada libro de tu colección cuenta una historia, no solo con palabras, sino también con tu huella personal. Con <strong>Susurros en Relieve</strong>, puedes transformar cada ejemplar en un recuerdo inolvidable.</p>",
+        "image_url": "https://dcdn-us.mitiendanube.com/stores/008/442/578/media/2fff6927-chat-4090c3208d52/webp/1024.webp",
+        "alt": "Susurros en Relieve - Sellos Personalizados",
+        "button_label": "COMPRA AHORA"
+      }
+    },
+    "beneficios": {
+      "type": "franja",
+      "blocks": {
+        "item_1": {
+          "type": "item",
+          "settings": {
+            "icon": "corazon",
+            "title": "hecho para ti",
+            "text": "un sello personal para tu colección única"
+          }
+        },
+        "item_2": {
+          "type": "item",
+          "settings": {
+            "icon": "mancha",
+            "title": "sin tinta",
+            "text": "olvídate de los sellos manchados: los nuestros graban de forma limpia y rápida"
+          }
+        },
+        "item_3": {
+          "type": "item",
+          "settings": {
+            "icon": "libros",
+            "title": "cuida tus páginas",
+            "text": "graba tus tesoros con suavidad en solo unos segundos"
+          }
+        },
+        "item_4": {
+          "type": "item",
+          "settings": {
+            "icon": "brillos",
+            "title": "grabado duradero",
+            "text": "una impresión que perdura con el tiempo, siempre nítida y clara"
+          }
+        }
+      },
+      "block_order": [
+        "item_1",
+        "item_2",
+        "item_3",
+        "item_4"
+      ],
+      "settings": {
+        "markup": "inicio",
+        "style": "beneficios",
+        "aria_label": "Beneficios"
+      }
+    },
+    "como": {
+      "type": "sdl-como",
+      "blocks": {
+        "paso_1": {
+          "type": "paso",
+          "settings": {
+            "title": "Paso 1: Elige un diseño",
+            "text": "Selecciona tu diseño de grabado entre nuestras opciones únicas",
+            "highlight": "diseno"
+          }
+        },
+        "paso_2": {
+          "type": "paso",
+          "settings": {
+            "title": "Paso 2: Elige una frase",
+            "text": "Elige una cita entre nuestras 2 opciones",
+            "highlight": "frase"
+          }
+        },
+        "paso_3": {
+          "type": "paso",
+          "settings": {
+            "title": "Paso 3: Escribe tu nombre",
+            "text": "Introduce tu nombre (hasta 20 caracteres)",
+            "highlight": "nombre"
+          }
+        },
+        "paso_4": {
+          "type": "paso",
+          "settings": {
+            "title": "Paso 4: Haz tu pedido",
+            "text": "Haz clic en “Agregar al carrito” para encargar tu sello para libros",
+            "highlight": "nada",
+            "image_url": "https://dcdn-us.mitiendanube.com/stores/008/442/578/media/3026bfe2-1/avif/480.avif",
+            "alt": "El embosador marcando el relieve en una hoja"
+          }
+        }
+      },
+      "block_order": [
+        "paso_1",
+        "paso_2",
+        "paso_3",
+        "paso_4"
+      ],
+      "settings": {}
+    },
+    "regalo": {
+      "type": "imagen-con-texto",
+      "settings": {
+        "style": "inicio",
+        "image_right": true,
+        "title": "El regalo perfecto",
+        "text": "<p>Sorprende a alguien que te importa con un regalo que realmente signifique algo. <strong>Susurros en Relieve</strong> es un detalle único y considerado para amantes de los libros y almas creativas. Dales la oportunidad de dejar su propia huella en sus libros favoritos y crear recuerdos que duren para siempre.</p>",
+        "image_url": "https://dcdn-us.mitiendanube.com/stores/008/442/578/media/dfd8ac98-09/webp/1024.webp",
+        "alt": "El embosador sobre un libro, junto a un sticker dorado con el sello en relieve",
+        "button_label": "Compra ahora"
+      }
+    },
+    "comparativa": {
+      "type": "sdl-comparativa",
+      "blocks": {
+        "fila_1": {
+          "type": "fila",
+          "settings": {
+            "text": "Cuida las páginas"
+          }
+        },
+        "fila_2": {
+          "type": "fila",
+          "settings": {
+            "text": "No necesita tinta"
+          }
+        },
+        "fila_3": {
+          "type": "fila",
+          "settings": {
+            "text": "Diseños creados por diseñadores de libros"
+          }
+        },
+        "fila_4": {
+          "type": "fila",
+          "settings": {
+            "text": "Fácil de usar"
+          }
+        },
+        "fila_5": {
+          "type": "fila",
+          "settings": {
+            "text": "Garantía de reembolso de 90 días"
+          }
+        }
+      },
+      "block_order": [
+        "fila_1",
+        "fila_2",
+        "fila_3",
+        "fila_4",
+        "fila_5"
+      ],
+      "settings": {}
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "pregunta_1": {
+          "type": "pregunta",
+          "settings": {
+            "question": "¿Cómo creo mi sello de libros personalizado?",
+            "answer": "<p>Crear tu sello personalizado es muy fácil. Solo tienes que elegir el diseño de grabado, seleccionar una frase, escribir tu nombre y hacer clic en “Agregar al carrito”. Nosotros nos encargamos del resto y enviaremos tu sello personalizado poco después.</p>"
+          }
+        },
+        "pregunta_2": {
+          "type": "pregunta",
+          "settings": {
+            "question": "¿Cuánto tiempo tarda en llegar mi sello personalizado?",
+            "answer": "<p>Preparamos tu sello en <strong>14 días corridos</strong> como máximo desde la compra; normalmente está antes. Cuando lo despachamos, te enviamos por correo electrónico el número de seguimiento para que puedas rastrear tu envío hasta la puerta de tu casa.</p><p>*Aviso<strong>:</strong> durante los periodos festivos, tanto nosotros como los servicios de mensajería podemos experimentar una mayor demanda, lo que a veces puede afectar los tiempos de entrega.</p>"
+          }
+        },
+        "pregunta_3": {
+          "type": "pregunta",
+          "settings": {
+            "question": "¿Qué materiales son compatibles con Susurros en Relieve?",
+            "answer": "<p>Susurros en Relieve está diseñado para funcionar mejor con papel de libro estándar y nuestros stickers. También puede utilizarse en papeles un poco más gruesos (como papel acuarela), aunque no recomendamos usarlo sobre cartón u otros materiales demasiado gruesos.</p>"
+          }
+        },
+        "pregunta_4": {
+          "type": "pregunta",
+          "settings": {
+            "question": "¿No puedo simplemente escribir mi nombre en el libro?",
+            "answer": "<p>Escribir tu nombre con lapicera puede desvanecerse con el tiempo y corre el riesgo de correrse o dañar la página. Un embosador proporciona un marcaje permanente, sin tinta, que es discreto y elegante — lo que eleva el valor estético y emocional del libro.</p>"
+          }
+        },
+        "pregunta_5": {
+          "type": "pregunta",
+          "settings": {
+            "question": "¿La estampadora daña el libro?",
+            "answer": "<p>No, nuestras estampadoras están diseñadas para crear un grabado ligero y elegante sin dañar las páginas. Es una forma de rendir homenaje al libro y añadirle un toque personal sin afectar su estado.</p>"
+          }
+        },
+        "pregunta_6": {
+          "type": "pregunta",
+          "settings": {
+            "question": "¿Una estampación reduce el valor del libro?",
+            "answer": "<p>Si ves tus libros como una inversión para reventa, una estampación podría afectar su valor en el mercado de segunda mano. Pero para muchos amantes de los libros, lo más importante es el valor personal y construir una colección que refleje su propia historia y estilo.</p>"
+          }
+        },
+        "pregunta_7": {
+          "type": "pregunta",
+          "settings": {
+            "question": "¿Cómo puedo contactarlos?",
+            "answer": "<p>Puedes escribirnos a susurrosenrelieve@gmail.com – respondemos en menos de 24 horas, todos los días de la semana.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "pregunta_1",
+        "pregunta_2",
+        "pregunta_3",
+        "pregunta_4",
+        "pregunta_5",
+        "pregunta_6",
+        "pregunta_7"
+      ],
+      "settings": {
+        "style": "inicio",
+        "title": "Preguntas Frecuentes",
+        "video_url": ""
+      }
+    },
+    "resenas": {
+      "type": "resenas",
+      "blocks": {
+        "resena_1": {
+          "type": "resena",
+          "settings": {
+            "author": "Juliana",
+            "stars": 5,
+            "text": "Es incluso más bonito en persona. Un regalo súper especial que a los amantes de los libros les encantará!",
+            "image_url": "https://tnreviewsavatars.blob.core.windows.net/reviews/8442578_377546842_65a6190b-8e81-4bf5-9feb-f00462f5bc1a.webp"
+          }
+        },
+        "resena_2": {
+          "type": "resena",
+          "settings": {
+            "author": "Coralie",
+            "stars": 5,
+            "text": "Perfecto y muy bonito, un artículo de calidad.",
+            "image_url": "https://tnreviewsavatars.blob.core.windows.net/reviews/8442578_377546842_83e66ba5-4c84-4ab1-81a8-a720918f6d4c.webp"
+          }
+        },
+        "resena_3": {
+          "type": "resena",
+          "settings": {
+            "author": "N***a",
+            "stars": 5,
+            "text": "Me encanto! Se ve increíble! Queda super bien marcado y excelente calidad",
+            "image_url": "https://tnreviewsavatars.blob.core.windows.net/reviews/8442578_377546842_2120d7cc-826e-4b69-8b90-1422e23ceb42.webp"
+          }
+        },
+        "resena_4": {
+          "type": "resena",
+          "settings": {
+            "author": "G***j",
+            "stars": 5,
+            "text": "Un detalle muy agradable para un libro, mejor de lo que esperaba.",
+            "image_url": "https://tnreviewsavatars.blob.core.windows.net/reviews/8442578_377546842_09fb5275-fbd6-4647-9bda-4ffed3faf0b7.webp"
+          }
+        },
+        "resena_5": {
+          "type": "resena",
+          "settings": {
+            "author": "M***a",
+            "stars": 5,
+            "text": "Llegó rápidamente, personalización según lo solicitado. La calidad del producto es buena. Recomendado.",
+            "image_url": "https://tnreviewsavatars.blob.core.windows.net/reviews/8442578_377546842_0ccb8743-3de2-4ced-85d8-b0adf492f799.webp"
+          }
+        },
+        "resena_6": {
+          "type": "resena",
+          "settings": {
+            "author": "Hemmy",
+            "stars": 5,
+            "text": "10/10, excelente calidad y muy bien empaquetado. ¡Sin duda volveré a comprar!",
+            "image_url": "https://tnreviewsavatars.blob.core.windows.net/reviews/8442578_377546842_b6ad2c85-add1-4c3c-a982-59322dcb4062.webp"
+          }
+        },
+        "resena_7": {
+          "type": "resena",
+          "settings": {
+            "author": "Rachel",
+            "stars": 5,
+            "text": "¡Es genial! Llegó sin ningún problema y con la personalización solicitada :)",
+            "image_url": "https://tnreviewsavatars.blob.core.windows.net/reviews/8442578_377546842_beeef9e5-d4a2-42be-8241-af6167c1324e.webp"
+          }
+        },
+        "resena_8": {
+          "type": "resena",
+          "settings": {
+            "author": "P***a",
+            "stars": 5,
+            "text": "Excelente producto. Muy firme y de buena calidad",
+            "image_url": "https://tnreviewsavatars.blob.core.windows.net/reviews/8442578_377546842_08893f98-c6af-4ef8-8458-49896b9d3b37.webp"
+          }
+        },
+        "resena_9": {
+          "type": "resena",
+          "settings": {
+            "author": "L***l",
+            "stars": 5,
+            "text": "Súper, súper, súper buena calidad, es realmente un producto increíble hecho de metal pesado que no es nada frágil, y el diseño es exactamente como lo pedí. ¡MUCHÍSIMAS GRACIAS, no lo duden!",
+            "image_url": "https://tnreviewsavatars.blob.core.windows.net/reviews/8442578_377546842_2b1b2256-3c53-4c82-abcf-0148a68b3f1e.webp"
+          }
+        },
+        "resena_10": {
+          "type": "resena",
+          "settings": {
+            "author": "S***e",
+            "stars": 5,
+            "text": "Absolutamente brillante",
+            "image_url": "https://tnreviewsavatars.blob.core.windows.net/reviews/8442578_377546842_020a1307-3d56-4e06-9202-29f6c371e226.webp"
+          }
+        },
+        "resena_11": {
+          "type": "resena",
+          "settings": {
+            "author": "J***n",
+            "stars": 5,
+            "text": "Buena calidad. Estoy satisfecho con esta compra.",
+            "image_url": "https://tnreviewsavatars.blob.core.windows.net/reviews/8442578_377546842_fb7739de-7d07-4cc5-b3c7-5f084688042f.webp"
+          }
+        },
+        "resena_12": {
+          "type": "resena",
+          "settings": {
+            "author": "D***s",
+            "stars": 5,
+            "text": "¡Perfecto! Resultó tal como lo imaginé. Compra sin miedo. Recuerda enviar una imagen de alta calidad. ¡El resultado es increíble! Me encantó.",
+            "image_url": "https://tnreviewsavatars.blob.core.windows.net/reviews/8442578_377546842_850e4447-ca4d-4083-a5e1-f6764b109b0c.webp"
+          }
+        },
+        "resena_13": {
+          "type": "resena",
+          "settings": {
+            "author": "G***y",
+            "stars": 5,
+            "text": "Muy buena calidad. Encargué un sello personalizado y quedó perfecto.",
+            "image_url": "https://tnreviewsavatars.blob.core.windows.net/reviews/8442578_377546842_7999a6f8-c7e8-47bc-b477-fe1e8bb77529.webp"
+          }
+        },
+        "resena_14": {
+          "type": "resena",
+          "settings": {
+            "author": "M***i",
+            "stars": 5,
+            "text": "Muy gratamente sorprendido, excelente producto, hermosa artesanía, ejecución rápida del pedido.",
+            "image_url": "https://tnreviewsavatars.blob.core.windows.net/reviews/8442578_377546842_cd63a72c-07a8-4749-8ca4-eed3366096f1.webp"
+          }
+        },
+        "resena_15": {
+          "type": "resena",
+          "settings": {
+            "author": "C***r",
+            "stars": 5,
+            "text": "Quedo muy bueno",
+            "image_url": "https://tnreviewsavatars.blob.core.windows.net/reviews/8442578_377546842_b1358ea6-5bd5-498d-8aca-69573b6f1007.webp"
+          }
+        },
+        "resena_16": {
+          "type": "resena",
+          "settings": {
+            "author": "c***z",
+            "stars": 5,
+            "text": "Excelente calidad",
+            "image_url": "https://tnreviewsavatars.blob.core.windows.net/reviews/8442578_377546842_c1ec8da0-d217-4d0f-a58e-b795affdb668.webp"
+          }
+        },
+        "resena_17": {
+          "type": "resena",
+          "settings": {
+            "author": "Aveli T.",
+            "stars": 5,
+            "text": "LO AMÉ!",
+            "image_url": "https://tnreviewsavatars.blob.core.windows.net/reviews/8442578_377546877_9f49f2eb-ad74-44de-987c-1162a47fbe6e.webp"
+          }
+        }
+      },
+      "block_order": [
+        "resena_1",
+        "resena_2",
+        "resena_3",
+        "resena_4",
+        "resena_5",
+        "resena_6",
+        "resena_7",
+        "resena_8",
+        "resena_9",
+        "resena_10",
+        "resena_11",
+        "resena_12",
+        "resena_13",
+        "resena_14",
+        "resena_15",
+        "resena_16",
+        "resena_17"
+      ],
+      "settings": {
+        "title": "Reseñas de clientes",
+        "visible": 10
+      }
+    },
+    "confianza": {
+      "type": "franja",
+      "blocks": {
+        "item_1": {
+          "type": "item",
+          "settings": {
+            "icon": "camion",
+            "title": "ENVÍO GRATIS",
+            "text": "Ofrecemos envío gratuito a toda Argentina"
+          }
+        },
+        "item_2": {
+          "type": "item",
+          "settings": {
+            "icon": "carro",
+            "title": "PAGO SEGURO",
+            "text": "Paga con tarjeta, Mercado Pago o transferencia de forma segura."
+          }
+        },
+        "item_3": {
+          "type": "item",
+          "settings": {
+            "icon": "corazon2",
+            "title": "90 DÍAS DE DEVOLUCIÓN",
+            "text": "¿No estás satisfecho con tu compra? Devuélvela y recibe un reembolso completo"
+          }
+        },
+        "item_4": {
+          "type": "item",
+          "settings": {
+            "icon": "sobre",
+            "title": "ATENCIÓN 24/7",
+            "text": "¿Preguntas? Contáctanos y te ayudamos lo antes posible"
+          }
+        }
+      },
+      "block_order": [
+        "item_1",
+        "item_2",
+        "item_3",
+        "item_4"
+      ],
+      "settings": {
+        "markup": "inicio",
+        "style": "confianza",
+        "aria_label": "Por qué comprar con nosotros"
       }
     }
   },
   "order": [
-    "landing"
+    "hero",
+    "productos",
+    "recuerdos",
+    "beneficios",
+    "como",
+    "regalo",
+    "comparativa",
+    "faq",
+    "resenas",
+    "confianza"
   ]
 }

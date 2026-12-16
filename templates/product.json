@@ -348,8 +348,9 @@
         "pregunta_4"
       ],
       "settings": {
-        "style": "inicio",
+        "style": "ficha",
         "title": "Preguntas frecuentes",
+        "video_url": "",
         "only_types": "gift-card"
       }
     },

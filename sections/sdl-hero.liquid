@@ -1,0 +1,164 @@
+{% comment %}
+  Inicio tipo MiSello, primera sección: hero (foto a todo el ancho con el recuadro blanco: título, línea y botón) y,
+  debajo, el carrusel de reseñas («línea de prueba social»). Marcado y medidas del bloque code_sdl de Tiendanube
+  (rondas 5-12 n y n2: foto del embosador delante de los libros, sin velo, fondo beige mientras carga).
+  Las reseñas son bloques: nombre, texto y foto.
+{% endcomment %}
+
+{%- liquid
+  assign destino = section.settings.button_url
+  if section.settings.button_product != blank
+    assign destino = section.settings.button_product.url
+  endif
+  assign base = section.settings.image_base_url
+-%}
+<div class="sdl" id="sdl-a">
+  <section class="sdl-hero" aria-labelledby="sdl-hero-t">
+    <picture>
+      {%- if section.settings.image != blank -%}
+        <source media="(max-width:749px)" srcset="{{ section.settings.image | image_url: width: 640 }}" width="640" height="640">
+        <img
+          src="{{ section.settings.image | image_url: width: 1024 }}"
+          srcset="{{ section.settings.image | image_url: width: 480 }} 480w, {{ section.settings.image | image_url: width: 640 }} 640w, {{ section.settings.image | image_url: width: 1024 }} 1024w, {{ section.settings.image | image_url: width: 1500 }} 1500w, {{ section.settings.image | image_url: width: 2000 }} 2000w"
+          sizes="100vw"
+          alt="{{ section.settings.alt | escape }}"
+          width="{{ section.settings.image.width }}"
+          height="{{ section.settings.image.height }}"
+          fetchpriority="high"
+        >
+      {%- elsif base != blank -%}
+        <source media="(max-width:749px)" srcset="{{ base }}/avif/640.avif" width="640" height="640">
+        <img
+          src="{{ base }}/avif/1024.avif"
+          srcset="{{ base }}/avif/480.avif 480w, {{ base }}/avif/640.avif 640w, {{ base }}/avif/1024.avif 1024w, {{ base }}/avif/1254.avif 1254w"
+          sizes="100vw"
+          alt="{{ section.settings.alt | escape }}"
+          width="1254"
+          height="1254"
+          fetchpriority="high"
+        >
+      {%- endif -%}
+    </picture>
+    <div class="sdl-hero-box">
+      <h1 id="sdl-hero-t">{{ section.settings.title }}</h1>
+      <p>{{ section.settings.text }}</p>
+      {%- if section.settings.button_label != blank -%}
+        <a class="sdl-btn" href="{{ destino }}">{{ section.settings.button_label }}</a>
+      {%- endif -%}
+    </div>
+  </section>
+
+  {%- if section.blocks.size > 0 -%}
+    <section class="sdl-res" aria-label="Reseñas de clientes" aria-roledescription="carousel" data-ms-car>
+      <div class="sdl-in">
+        <button type="button" class="sdl-res-sig" data-d="-1" aria-label="Reseñas anteriores" hidden><svg aria-hidden="true" height="14" viewBox="0 0 14 14" width="14"><path d="M5 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"></path></svg></button>
+        <button type="button" class="sdl-res-sig" data-d="1" aria-label="Más reseñas"><svg aria-hidden="true" height="14" viewBox="0 0 14 14" width="14"><path d="M5 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"></path></svg></button>
+        <ul class="sdl-res-pista" tabindex="0" aria-label="Reseñas" data-ms-pista>
+          {%- for block in section.blocks -%}
+            <li class="sdl-res-t" aria-roledescription="slide" aria-label="{{ forloop.index }} de {{ section.blocks.size }}" {{ block.shopify_attributes }}>
+              {%- if block.settings.image != blank -%}
+                {{ block.settings.image | image_url: width: 480 | image_tag: loading: 'lazy', sizes: '245px', widths: '320, 480', alt: '' }}
+              {%- elsif block.settings.image_url != blank -%}
+                <img src="{{ block.settings.image_url | escape }}" alt="Foto de la reseña de {{ block.settings.author | escape }}" width="245" height="175" loading="lazy" decoding="async">
+              {%- endif -%}
+              <span class="sdl-res-est" role="img" aria-label="5 de 5 estrellas">★★★★★</span>
+              <b>{{ block.settings.author }}<svg aria-label="Compra verificada" height="13" role="img" viewBox="0 0 13 13" width="13"><circle cx="6.5" cy="6.5" fill="#121212" r="6.5"></circle><path d="M3.6 6.7l2 2 3.8-4" fill="none" stroke="#fff" stroke-width="1.5"></path></svg></b>
+              <p>{{ block.settings.text }}</p>
+            </li>
+          {%- endfor -%}
+        </ul>
+        <p class="sdl-oc" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Inicio: hero y reseñas",
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Foto del hero"
+    },
+    {
+      "type": "text",
+      "id": "image_base_url",
+      "label": "Foto: dirección base externa (si no hay imagen subida)",
+      "info": "Carpeta de la biblioteca de medios de Tiendanube; se le agrega /avif/<ancho>.avif.",
+      "default": "https://dcdn-us.mitiendanube.com/stores/008/442/578/media/4117a132-chat-65d19e560ea7"
+    },
+    {
+      "type": "text",
+      "id": "alt",
+      "label": "Texto alternativo",
+      "default": "Embosador apoyado en la madera, delante de una hilera de libros, junto a una hoja con el sello «Biblioteca de» en relieve"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Título",
+      "default": "Un sello de libros personalizado – creado solo para ti"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Línea",
+      "default": "Personaliza tus libros con un sello único que deja una impresión mágica y duradera."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Botón",
+      "default": "Comprar sello personalizado"
+    },
+    {
+      "type": "product",
+      "id": "button_product",
+      "label": "El botón lleva a este producto"
+    },
+    {
+      "type": "text",
+      "id": "button_url",
+      "label": "…o a esta dirección",
+      "default": "/products/sello-personalizado"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "resena",
+      "name": "Reseña",
+      "settings": [
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Nombre",
+          "default": "Nombre"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Texto"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Foto"
+        },
+        {
+          "type": "text",
+          "id": "image_url",
+          "label": "Foto: dirección externa"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Inicio: hero y reseñas"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,149 @@
+{% comment %}
+  Inicio tipo MiSello: «Productos». A la izquierda, la tarjeta con video («+25 000 amantes de los libros satisfechos»);
+  al lado, una tarjeta por producto (foto, nombre, bajada, precio con tachado y botón). En celular, una tira que se desliza.
+  Cada producto es un bloque: se elige con el selector o, si queda vacío, por su handle (así funciona sin configurar nada).
+  Precios: siempre los de la tienda.
+{% endcomment %}
+
+<div id="ns-section-product-list_sdl1">
+  <div data-store="productos" class="sdl-prods-in">
+    <div data-block-type="heading"><h2>{{ section.settings.title }}</h2></div>
+    <div class="grid sdl-grilla">
+      {%- if section.settings.video_url != blank -%}
+        <div class="sdl-vid">
+          <video width="323" height="437" muted loop playsinline preload="none" {% if section.settings.poster_url != blank %}poster="{{ section.settings.poster_url | escape }}"{% endif %} data-src="{{ section.settings.video_url | escape }}" aria-label="{{ section.settings.video_alt | escape }}"></video>
+          <button type="button" class="sdl-vid-pp" aria-label="Pausar el video" data-ms-pausa></button>
+          {%- if section.settings.video_tag != blank -%}<span class="sdl-vid-at">{{ section.settings.video_tag }}</span>{%- endif -%}
+          <div class="sdl-vid-arr"><strong>{{ section.settings.video_title }}</strong><span>{{ section.settings.video_text }}</span></div>
+        </div>
+      {%- endif -%}
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign p = block.settings.product
+          if p == blank and block.settings.handle != blank
+            assign p = all_products[block.settings.handle]
+          endif
+          if p == blank or p.handle == blank
+            continue
+          endif
+          assign antes = 0
+          if p.compare_at_price > p.price
+            assign antes = p.compare_at_price
+          endif
+        -%}
+        <div class="js-item-product" {{ block.shopify_attributes }}>
+          <a class="product-item-image-container" href="{{ p.url }}" tabindex="-1" aria-hidden="true">
+            {%- if p.featured_image -%}
+              {{ p.featured_image | image_url: width: 640 | image_tag: loading: 'lazy', sizes: '(min-width: 1000px) 270px, (min-width: 750px) 45vw, 253px', widths: '240, 360, 480, 640', alt: '' }}
+            {%- else -%}
+              {%- capture fotos -%}{%- render 'fotos-respaldo', handle: p.handle -%}{%- endcapture -%}
+              {%- assign foto = fotos | strip | split: ',' | first -%}
+              {%- if foto != blank -%}
+                {%- render 'ms-foto', id: foto, alt: '', sizes: '(min-width: 1000px) 270px, (min-width: 750px) 45vw, 253px' -%}
+              {%- endif -%}
+            {%- endif -%}
+          </a>
+          <div class="product-item-information">
+            <a class="product-item-name" href="{{ p.url }}">{{ p.title }}</a>
+            {%- if block.settings.text != blank -%}<p class="sdl-desc">{{ block.settings.text }}</p>{%- endif -%}
+            <div class="product-item-price-container">
+              <span class="product-item-price">{% render 'plata', cents: p.price %}</span>
+              {%- if antes > 0 -%}<span class="product-item-price-compare">{% render 'plata', cents: antes %}</span>{%- endif -%}
+            </div>
+            <a class="sdl-pill sdl-ir" href="{{ p.url }}">{{ section.settings.button_label }}</a>
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Inicio: productos",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Título",
+      "default": "Productos"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Botón de cada producto",
+      "default": "Compra ahora"
+    },
+    {
+      "type": "header",
+      "content": "Tarjeta con video"
+    },
+    {
+      "type": "text",
+      "id": "video_url",
+      "label": "Video (dirección del .mp4; vacío = sin tarjeta)",
+      "default": "https://videos-susurros.pages.dev/embosador-con-logo-v1.mp4"
+    },
+    {
+      "type": "text",
+      "id": "poster_url",
+      "label": "Imagen de espera",
+      "default": "https://dcdn-us.mitiendanube.com/stores/008/442/578/media/f916d46e-video-logo-espera/avif/320.avif"
+    },
+    {
+      "type": "text",
+      "id": "video_alt",
+      "label": "Descripción del video",
+      "default": "Video del embosador marcando un logo"
+    },
+    {
+      "type": "text",
+      "id": "video_tag",
+      "label": "Etiqueta",
+      "default": "@susurrosenrelieve"
+    },
+    {
+      "type": "text",
+      "id": "video_title",
+      "label": "Título sobre el video",
+      "default": "+25 000 amantes de los libros satisfechos"
+    },
+    {
+      "type": "text",
+      "id": "video_text",
+      "label": "Línea sobre el video",
+      "default": "¡Consigue hoy tu sello personalizado para libros!"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "producto",
+      "name": "Producto",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Producto"
+        },
+        {
+          "type": "text",
+          "id": "handle",
+          "label": "…o su handle",
+          "info": "Se usa si no hay producto elegido arriba."
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Bajada"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Inicio: productos"
+    }
+  ]
+}
+{% endschema %}

@@ -13,30 +13,47 @@
     endif
   -%}
   {%- if section.settings.style == 'inicio' -%}
-    <section class="sdl-it{% if section.settings.image_right %} sdl-it--inv{% endif %}" aria-labelledby="it-{{ section.id }}">
-      <div class="sdl-it__in">
-        <div class="sdl-it__foto">
-          {%- render 'rov-img', image: section.settings.image, url: section.settings.image_url, alt: section.settings.alt, width: 1200, height: 1200, sizes: '(min-width: 750px) 548px, 100vw', grande: true -%}
-        </div>
-        <div class="sdl-it__tx">
-          <h2 id="it-{{ section.id }}">{{ section.settings.title }}</h2>
-          <div class="sdl-it__p">{{ section.settings.text }}</div>
-          {%- if section.settings.button_label != blank and destino != blank -%}
-            <a class="ms-btn" href="{{ destino }}">{{ section.settings.button_label }}</a>
-          {%- endif -%}
+    <div id="ns-section-image-with-text_sdl{% if section.settings.image_right %}2{% else %}1{% endif %}">
+      <div class="sdl-it-in">
+        <div class="media-grid media-grid-md-horizontal">
+          <div class="media-visual">
+            {%- render 'rov-img', image: section.settings.image, url: section.settings.image_url, alt: section.settings.alt, width: 1200, height: 1200, sizes: '(min-width: 750px) 548px, 100vw' -%}
+          </div>
+          <div class="media-content-group">
+            <div data-block-type="text-group">
+              <div class="group-content">
+                <div data-block-type="heading"><h2>{{ section.settings.title }}</h2></div>
+                <div data-block-type="text" class="text-block">{{ section.settings.text }}</div>
+                {%- if section.settings.button_label != blank and destino != blank -%}
+                  <a class="btn" href="{{ destino }}">{{ section.settings.button_label }}</a>
+                {%- endif -%}
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-    </section>
+    </div>
   {%- else -%}
-    <section class="sdl-fi-s {% if section.settings.style == 'stickers' %}sdl-st-it{% else %}sdl-fi-cs{% endif %}" aria-labelledby="it-{{ section.id }}">
-      <div class="sdl-fi-tx">
-        <h2 id="it-{{ section.id }}">{{ section.settings.title }}</h2>
-        {{ section.settings.text }}
-      </div>
-      <div class="sdl-fi-ft">
-        {%- render 'rov-img', image: section.settings.image, url: section.settings.image_url, alt: section.settings.alt, width: 548, height: 458, sizes: '(max-width: 767px) calc(100vw - 32px), 548px' -%}
-      </div>
-    </section>
+    {%- capture foto -%}
+      {%- render 'rov-img', image: section.settings.image, url: section.settings.image_url, alt: section.settings.alt, width: 548, height: 458, sizes: '(max-width: 767px) calc(100vw - 32px), 548px' -%}
+    {%- endcapture -%}
+    {%- if section.settings.style == 'stickers' -%}
+      <section class="sdl-fi-s sdl-st-it" aria-labelledby="it-{{ section.id }}">
+        <div class="sdl-st-ft">{{ foto }}</div>
+        <div class="sdl-fi-tx">
+          <h2 id="it-{{ section.id }}">{{ section.settings.title }}</h2>
+          {{ section.settings.text }}
+        </div>
+      </section>
+    {%- else -%}
+      <section class="sdl-fi-s sdl-fi-cs" aria-labelledby="it-{{ section.id }}">
+        <div class="sdl-fi-tx">
+          <h2 id="it-{{ section.id }}">{{ section.settings.title }}</h2>
+          {{ section.settings.text }}
+        </div>
+        <div class="sdl-fi-ft">{{ foto }}</div>
+      </section>
+    {%- endif -%}
   {%- endif -%}
 {%- endif -%}
 

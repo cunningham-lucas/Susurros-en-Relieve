@@ -1,11 +1,95 @@
-<div class="rov-pagina">
+{% comment %}
+  Páginas institucionales (Nosotros, Envíos, Cambios y devoluciones, Preguntas frecuentes, Términos, Privacidad…):
+  título centrado y el contenido cargado en el admin. Por handle se agrega:
+  - `contacto`: formulario de contacto nativo de Shopify (nombre, email, teléfono y comentario);
+  - `seguimiento`: formulario para pedir el estado del pedido (número de pedido y email). En Tiendanube consultaba un
+    servicio propio conectado a los pedidos de esa tienda; en Shopify el seguimiento llega por email y esta consulta
+    entra como un mensaje de contacto.
+{% endcomment %}
+
+<div class="ms-pagina">
   <h1>{{ page.title }}</h1>
-  <div class="rov-rte">{{ page.content }}</div>
+  {%- if page.content != blank -%}
+    <div class="ms-rte">{{ page.content }}</div>
+  {%- endif -%}
+
+  {%- if page.handle == section.settings.contact_handle -%}
+    {%- form 'contact', class: 'ms-form' -%}
+      {%- if form.posted_successfully? -%}
+        <p class="ms-aviso" role="status">{{ section.settings.contact_ok }}</p>
+      {%- endif -%}
+      {%- if form.errors -%}
+        <div class="ms-aviso ms-aviso--mal" role="alert">{{ form.errors | default_errors }}</div>
+      {%- endif -%}
+      <label>Nombre<input type="text" name="contact[Nombre]" autocomplete="name"></label>
+      <label>Email *<input type="email" name="contact[email]" autocomplete="email" required></label>
+      <label>Teléfono<input type="tel" name="contact[Teléfono]" autocomplete="tel"></label>
+      <label>Comentario<textarea name="contact[body]"></textarea></label>
+      <button type="submit" class="ms-btn ms-btn--verde">{{ section.settings.contact_button }}</button>
+    {%- endform -%}
+    {%- if settings.contact_email != blank or settings.whatsapp_url != blank -%}
+      <p class="ms-contacto-datos">
+        {%- if settings.contact_email != blank -%}<a href="mailto:{{ settings.contact_email | escape }}">{{ settings.contact_email }}</a>{%- endif -%}
+        {%- if settings.contact_email != blank and settings.whatsapp_url != blank %} · {% endif -%}
+        {%- if settings.whatsapp_url != blank -%}<a href="{{ settings.whatsapp_url | escape }}" target="_blank" rel="noopener">WhatsApp {{ settings.whatsapp_label }}</a>{%- endif -%}
+      </p>
+    {%- endif -%}
+  {%- elsif page.handle == section.settings.tracking_handle -%}
+    {%- form 'contact', class: 'ms-form' -%}
+      {%- if form.posted_successfully? -%}
+        <p class="ms-aviso" role="status">{{ section.settings.tracking_ok }}</p>
+      {%- endif -%}
+      {%- if form.errors -%}
+        <div class="ms-aviso ms-aviso--mal" role="alert">{{ form.errors | default_errors }}</div>
+      {%- endif -%}
+      <input type="hidden" name="contact[Asunto]" value="Seguimiento de pedido">
+      <label>Número de pedido<input type="text" name="contact[Número de pedido]" inputmode="numeric" autocomplete="off" required></label>
+      <label>Email de la compra<input type="email" name="contact[email]" autocomplete="email" required></label>
+      <button type="submit" class="ms-btn ms-btn--verde">{{ section.settings.tracking_button }}</button>
+    {%- endform -%}
+  {%- endif -%}
 </div>
 
 {% schema %}
 {
   "name": "Página",
-  "settings": []
+  "settings": [
+    {
+      "type": "text",
+      "id": "contact_handle",
+      "label": "Handle de la página de contacto",
+      "default": "contacto"
+    },
+    {
+      "type": "text",
+      "id": "contact_button",
+      "label": "Botón del formulario de contacto",
+      "default": "Enviar"
+    },
+    {
+      "type": "text",
+      "id": "contact_ok",
+      "label": "Mensaje al enviar",
+      "default": "¡Gracias! Recibimos tu mensaje y te respondemos en menos de 24 horas."
+    },
+    {
+      "type": "text",
+      "id": "tracking_handle",
+      "label": "Handle de la página de seguimiento",
+      "default": "seguimiento"
+    },
+    {
+      "type": "text",
+      "id": "tracking_button",
+      "label": "Botón del formulario de seguimiento",
+      "default": "Consultar"
+    },
+    {
+      "type": "text",
+      "id": "tracking_ok",
+      "label": "Mensaje al enviar",
+      "default": "¡Listo! Te respondemos por email con el estado de tu pedido."
+    }
+  ]
 }
 {% endschema %}

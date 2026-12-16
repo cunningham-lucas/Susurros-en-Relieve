@@ -1,12 +1,27 @@
-<div class="rov-pagina rov-pagina--centro">
-  <h1>{{ 'general.404_title' | t }}</h1>
-  <p>{{ 'general.404_text' | t }}</p>
-  <p><a class="rov-btn" href="{{ routes.root_url }}">{{ 'general.back_home' | t }}</a></p>
+{% comment %} 404 del tipo MiSello: «404», título y botón para seguir comprando. {% endcomment %}
+
+<div class="ms-pagina ms-404">
+  <p class="ms-404__n" aria-hidden="true">404</p>
+  <h1>{{ section.settings.title }}</h1>
+  <a class="ms-btn" href="{{ routes.root_url }}">{{ section.settings.button }}</a>
 </div>
 
 {% schema %}
 {
-  "name": "Página no encontrada",
-  "settings": []
+  "name": "404",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Título",
+      "default": "No encontramos esta página"
+    },
+    {
+      "type": "text",
+      "id": "button",
+      "label": "Botón",
+      "default": "Seguir comprando"
+    }
+  ]
 }
 {% endschema %}

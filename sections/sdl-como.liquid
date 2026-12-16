@@ -1,0 +1,146 @@
+{% comment %}
+  Inicio tipo MiSello: «¿Cómo funciona?». Carrusel de pasos (3 a la vista desde 1024 px; por debajo, uno y un poco del
+  siguiente). Los pasos «sello» dibujan el sello de muestra con una parte resaltada en verde (diseño, frase o nombre);
+  el paso «imagen» muestra una foto. Se desliza con el dedo o con las flechas (misello.js).
+{% endcomment %}
+
+{%- if section.blocks.size > 0 -%}
+  <div class="sdl">
+    <section class="sdl-como" aria-labelledby="sdl-como-t" data-ms-car>
+      <div class="sdl-in"><h2 class="sdl-t1" id="sdl-como-t">{{ section.settings.title }}</h2></div>
+      <svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
+        <filter id="sdl-verde" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.788 0 0 0 0.212 0 0.616 0 0 0.384 0 0 0.682 0 0.318 0 0 0 1 0"/></filter>
+        <path id="sdl-arr" d="M10 50a40 40 0 0 1 80 0"/><path id="sdl-aba" d="M3.5 50a46.5 46.5 0 0 0 93 0"/>
+      </defs></svg>
+      <div class="sdl-como-car">
+        <button type="button" class="sdl-como-fl" data-d="-1" aria-label="Paso anterior" hidden><svg aria-hidden="true" height="14" viewBox="0 0 14 14" width="14"><path d="M5 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"></path></svg></button>
+        <button type="button" class="sdl-como-fl" data-d="1" aria-label="Paso siguiente"><svg aria-hidden="true" height="14" viewBox="0 0 14 14" width="14"><path d="M5 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"></path></svg></button>
+        <div class="sdl-como-pista" role="group" aria-label="Pasos" tabindex="0" data-ms-pista>
+          <ol class="sdl-como-ol">
+            {%- for block in section.blocks -%}
+              {%- liquid
+                assign r = block.settings.highlight
+                assign c_sup = '#121212'
+                assign c_inf = '#121212'
+                if r == 'frase'
+                  assign c_sup = '#366251'
+                elsif r == 'nombre'
+                  assign c_inf = '#366251'
+                endif
+              -%}
+              <li class="sdl-como-li" {{ block.shopify_attributes }}>
+                <figure>
+                  {%- if block.settings.image != blank -%}
+                    {{ block.settings.image | image_url: width: 870 | image_tag: loading: 'lazy', sizes: '(min-width: 1024px) 33vw, 80vw', widths: '435, 870', alt: block.settings.alt }}
+                  {%- elsif block.settings.image_url != blank -%}
+                    <img src="{{ block.settings.image_url | escape }}" alt="{{ block.settings.alt | escape }}" width="435" height="435" loading="lazy" draggable="false">
+                  {%- else -%}
+                    <svg viewBox="0 0 100 100" role="img" aria-label="{{ section.settings.seal_alt | escape }}">
+                      <image href="{{ section.settings.logo_url | escape }}" x="15" y="15" width="70" height="70" {% if r == 'diseno' %}filter="url(#sdl-verde)"{% endif %}/>
+                      <text class="sdl-arco" fill="{{ c_sup }}"><textPath href="#sdl-arr" startOffset="50%" text-anchor="middle">{{ section.settings.seal_top }}</textPath></text>
+                      <text class="sdl-arco" fill="{{ c_inf }}"><textPath href="#sdl-aba" startOffset="50%" text-anchor="middle">{{ section.settings.seal_bottom }}</textPath></text>
+                    </svg>
+                  {%- endif -%}
+                </figure>
+                <h3>{{ block.settings.title }}</h3>
+                <p>{{ block.settings.text }}</p>
+              </li>
+            {%- endfor -%}
+          </ol>
+        </div>
+        <p class="sdl-oc" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Inicio: cómo funciona",
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Título",
+      "default": "¿Cómo funciona?"
+    },
+    {
+      "type": "text",
+      "id": "logo_url",
+      "label": "Dibujo del sello de muestra (dirección del logo)",
+      "default": "https://sellos-susurros.pages.dev/logos/MIT-05-v2.svg"
+    },
+    {
+      "type": "text",
+      "id": "seal_top",
+      "label": "Frase del sello de muestra",
+      "default": "DE LA BIBLIOTECA DE"
+    },
+    {
+      "type": "text",
+      "id": "seal_bottom",
+      "label": "Nombre del sello de muestra",
+      "default": "TU NOMBRE"
+    },
+    {
+      "type": "text",
+      "id": "seal_alt",
+      "label": "Descripción del sello de muestra",
+      "default": "Sello Dragón en círculo con la frase De la biblioteca de y Tu nombre"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "paso",
+      "name": "Paso",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Título",
+          "default": "Paso 1: Elige un diseño"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Texto",
+          "default": "Selecciona tu diseño de grabado entre nuestras opciones únicas"
+        },
+        {
+          "type": "select",
+          "id": "highlight",
+          "label": "Parte del sello resaltada en verde",
+          "options": [
+            { "value": "diseno", "label": "El diseño" },
+            { "value": "frase", "label": "La frase" },
+            { "value": "nombre", "label": "El nombre" },
+            { "value": "nada", "label": "Nada" }
+          ],
+          "default": "diseno"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Foto (reemplaza al sello de muestra)"
+        },
+        {
+          "type": "text",
+          "id": "image_url",
+          "label": "Foto: dirección externa"
+        },
+        {
+          "type": "text",
+          "id": "alt",
+          "label": "Texto alternativo de la foto"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Inicio: cómo funciona"
+    }
+  ]
+}
+{% endschema %}

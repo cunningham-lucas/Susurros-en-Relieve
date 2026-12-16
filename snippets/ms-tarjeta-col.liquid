@@ -1,0 +1,75 @@
+{% doc %}
+  Tarjeta de las categorías. Con `vista`, los embosadores con catálogo muestran en un cuadro blanco la vista previa de
+  un sello de su colección y su nombre corto (Original, Iniciales, Mitología…), como en /embosadores de Tiendanube.
+  Sin `vista` (clips y demás), la foto del producto y su nombre completo.
+  ÚNICO lugar del sello de muestra de cada colección: el `case` de abajo (código de la miniatura).
+
+  @param {product} product - Producto
+  @param {boolean} [vista] - Mostrar la vista previa del sello en lugar de la foto
+
+  @example
+  {% render 'ms-tarjeta-col', product: product, vista: true %}
+{% enddoc %}
+{%- liquid
+  assign c_mini = ''
+  assign c_nombre = product.title
+  if vista
+    case product.handle
+      when 'sello-personalizado'
+        assign c_mini = 'ORI-02'
+        assign c_nombre = 'Original'
+      when 'embosador-de-iniciales'
+        assign c_mini = 'BIN-01'
+        assign c_nombre = 'Iniciales'
+      when 'embosador-de-inicial-unica'
+        assign c_mini = 'BIN-03'
+        assign c_nombre = 'Inicial única'
+      when 'embosador-mitologia'
+        assign c_mini = 'MIT-02'
+      when 'embosador-zodiaco'
+        assign c_mini = 'ZOD-23'
+      when 'embosador-fe'
+        assign c_mini = 'FE-01'
+      when 'embosador-gatos'
+        assign c_mini = 'GAT-01'
+      when 'embosador-perros'
+        assign c_mini = 'PER-08'
+      when 'embosador-otono'
+        assign c_mini = 'OTO-04'
+      when 'embosador-san-valentin'
+        assign c_mini = 'SVA-09'
+    endcase
+    if c_mini != '' and c_nombre == product.title
+      assign c_nombre = product.title | remove_first: 'Embosador '
+    endif
+    if product.handle == 'embosador-con-tu-diseno'
+      assign c_nombre = 'Con tu diseño'
+    endif
+  endif
+  assign c_antes = 0
+  if product.compare_at_price > product.price
+    assign c_antes = product.compare_at_price
+  endif
+  assign c_sizes = '(min-width: 990px) 270px, (min-width: 750px) 25vw, 50vw'
+-%}
+<a class="ms-cc" href="{{ product.url }}">
+  <span class="ms-cc__foto{% if c_mini != '' %} ms-cc__foto--vista{% endif %}">
+    {%- if c_mini != '' -%}
+      <img src="{{ settings.design_thumb_url_pattern | replace: '[codigo]', c_mini | escape }}" alt="Vista previa de un sello de la colección {{ c_nombre | escape }}" width="400" height="400" loading="lazy" decoding="async">
+    {%- elsif product.featured_image -%}
+      {{ product.featured_image | image_url: width: 640 | image_tag: loading: 'lazy', sizes: c_sizes, widths: '240, 360, 480, 640', alt: product.featured_image.alt }}
+    {%- else -%}
+      {%- capture c_fotos -%}{%- render 'fotos-respaldo', handle: product.handle -%}{%- endcapture -%}
+      {%- assign c_foto = c_fotos | strip | split: ',' | first -%}
+      {%- if c_foto != blank -%}
+        {%- render 'ms-foto', id: c_foto, alt: product.title, sizes: c_sizes -%}
+      {%- endif -%}
+    {%- endif -%}
+    {%- if c_antes > 0 and vista != true -%}<span class="sdl-oferta">Oferta</span>{%- endif -%}
+  </span>
+  <span class="ms-cc__n">{{ c_nombre }}</span>
+  <span class="ms-cc__p">
+    <b>{% render 'plata', cents: product.price %}</b>
+    {%- if c_antes > 0 %} <s>{% render 'plata', cents: c_antes %}</s>{% endif -%}
+  </span>
+</a>

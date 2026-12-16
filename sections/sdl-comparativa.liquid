@@ -1,0 +1,101 @@
+{% comment %}
+  Inicio tipo MiSello: «¿Por qué elegirnos?». Texto con botón a la izquierda y tabla comparativa (nosotros / otros) a la derecha.
+  Cada fila es un bloque.
+{% endcomment %}
+
+{%- liquid
+  assign destino = section.settings.button_url
+  if section.settings.button_product != blank
+    assign destino = section.settings.button_product.url
+  endif
+-%}
+<div class="sdl">
+  <section class="sdl-comp" aria-labelledby="sdl-comp-t">
+    <div class="sdl-in">
+      <div class="sdl-comp-txt">
+        <h2 class="sdl-t1" id="sdl-comp-t">{{ section.settings.title }}</h2>
+        <p>{{ section.settings.text }}</p>
+        {%- if section.settings.button_label != blank -%}<a class="sdl-btn" href="{{ destino }}">{{ section.settings.button_label }}</a>{%- endif -%}
+      </div>
+      <table class="sdl-tab">
+        <caption class="sdl-oc">{{ section.settings.us }} comparado con otros sellos</caption>
+        <thead><tr><td></td><th class="sdl-nos" scope="col">{{ section.settings.us }}</th><th scope="col">{{ section.settings.others }}</th></tr></thead>
+        <tbody>
+          {%- for block in section.blocks -%}
+            <tr {{ block.shopify_attributes }}><th scope="row">{{ block.settings.text }}</th><td class="sdl-nos"><svg class="sdl-si" viewBox="0 0 24 24" role="img" aria-label="Sí"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></td><td><svg class="sdl-no" viewBox="0 0 24 24" role="img" aria-label="No" style="stroke:#366251"><path d="M7 7l10 10M17 7L7 17"></path></svg></td></tr>
+          {%- endfor -%}
+        </tbody>
+      </table>
+      {%- if section.settings.button_label != blank -%}<a class="sdl-btn sdl-comp-movil" href="{{ destino }}">{{ section.settings.button_label }}</a>{%- endif -%}
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Inicio: comparativa",
+  "max_blocks": 10,
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Título",
+      "default": "¿Por qué elegirnos?"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Texto",
+      "default": "Nos enorgullece la calidad — tanto de nuestros productos como de nuestros diseños de grabado. Lamentablemente, no todos pueden decir lo mismo."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Botón",
+      "default": "Compra ahora"
+    },
+    {
+      "type": "product",
+      "id": "button_product",
+      "label": "El botón lleva a este producto"
+    },
+    {
+      "type": "text",
+      "id": "button_url",
+      "label": "…o a esta dirección",
+      "default": "/products/sello-personalizado"
+    },
+    {
+      "type": "text",
+      "id": "us",
+      "label": "Columna propia",
+      "default": "Susurros en Relieve"
+    },
+    {
+      "type": "text",
+      "id": "others",
+      "label": "Otra columna",
+      "default": "Otros"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "fila",
+      "name": "Fila",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Característica",
+          "default": "Cuida las páginas"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Inicio: comparativa"
+    }
+  ]
+}
+{% endschema %}

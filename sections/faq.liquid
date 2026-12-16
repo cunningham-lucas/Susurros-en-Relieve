@@ -10,28 +10,30 @@
 {%- if ver == 'si' and section.blocks.size > 0 -%}
   {%- assign tipo = product.type | handleize -%}
   {%- if section.settings.style == 'inicio' -%}
-    <section class="sdl-faq" aria-labelledby="pf-{{ section.id }}">
-      <div class="sdl-faq__caja">
-        <h2 id="pf-{{ section.id }}">{{ section.settings.title }}</h2>
-        {%- for block in section.blocks -%}
-          <details name="pf-{{ section.id }}" {{ block.shopify_attributes }}>
-            <summary>
-              <span>{{ block.settings.question }}</span>
-              <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 4l4.5 4.5L10.5 4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
-            </summary>
-            <div>{{ block.settings.answer }}</div>
-          </details>
-        {%- endfor -%}
+    <div id="ns-section-faq_sdl1">
+      <div class="sdl-faq-in">
+        <div data-block-type="heading"><h2>{{ section.settings.title }}</h2></div>
+        <div data-block-type="faq-list">
+          {%- for block in section.blocks -%}
+            <details data-block-type="faq-item" name="pf-{{ section.id }}" {{ block.shopify_attributes }}>
+              <summary class="accordion-item-header">
+                <span>{{ block.settings.question }}</span>
+                <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 4l4.5 4.5L10.5 4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+              </summary>
+              <div class="accordion-item-body">{{ block.settings.answer }}</div>
+            </details>
+          {%- endfor -%}
+        </div>
       </div>
-    </section>
+    </div>
   {%- else -%}
-    <section class="sdl-fi-s sdl-fi-pf" aria-labelledby="pf-{{ section.id }}">
-      <div class="sdl-fi-vi">
-        {%- if section.settings.video_url != blank -%}
+    <section class="sdl-fi-s sdl-fi-pf{% if section.settings.video_url == blank %} sdl-fi-pf--solo{% endif %}" aria-labelledby="pf-{{ section.id }}">
+      {%- if section.settings.video_url != blank -%}
+        <div class="sdl-fi-vi">
           <video width="1080" height="1080" muted loop playsinline preload="none" {% if section.settings.poster_url != blank %}data-poster="{{ section.settings.poster_url | escape }}"{% endif %} data-src="{{ section.settings.video_url | escape }}" aria-hidden="true"></video>
           <button type="button" class="ms-pp" aria-label="Pausar el video" data-ms-pausa></button>
-        {%- endif -%}
-      </div>
+        </div>
+      {%- endif -%}
       <div class="sdl-fi-tx">
         <h2 id="pf-{{ section.id }}">{{ section.settings.title }}</h2>
         <div class="sdl-fi-ac">

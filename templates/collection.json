@@ -3,9 +3,240 @@
     "main": {
       "type": "main-collection",
       "settings": {}
+    },
+    "resenas": {
+      "type": "resenas",
+      "settings": {
+        "title": "Reseñas de clientes",
+        "visible": 10
+      },
+      "blocks": {
+        "resena_1": {
+          "type": "resena",
+          "settings": {
+            "author": "Juliana",
+            "stars": 5,
+            "text": "Es incluso más bonito en persona. Un regalo súper especial que a los amantes de los libros les encantará!",
+            "image_url": "https://tnreviewsavatars.blob.core.windows.net/reviews/8442578_377546842_65a6190b-8e81-4bf5-9feb-f00462f5bc1a.webp"
+          }
+        },
+        "resena_2": {
+          "type": "resena",
+          "settings": {
+            "author": "Coralie",
+            "stars": 5,
+            "text": "Perfecto y muy bonito, un artículo de calidad.",
+            "image_url": "https://tnreviewsavatars.blob.core.windows.net/reviews/8442578_377546842_83e66ba5-4c84-4ab1-81a8-a720918f6d4c.webp"
+          }
+        },
+        "resena_3": {
+          "type": "resena",
+          "settings": {
+            "author": "N***a",
+            "stars": 5,
+            "text": "Me encanto! Se ve increíble! Queda super bien marcado y excelente calidad",
+            "image_url": "https://tnreviewsavatars.blob.core.windows.net/reviews/8442578_377546842_2120d7cc-826e-4b69-8b90-1422e23ceb42.webp"
+          }
+        },
+        "resena_4": {
+          "type": "resena",
+          "settings": {
+            "author": "G***j",
+            "stars": 5,
+            "text": "Un detalle muy agradable para un libro, mejor de lo que esperaba.",
+            "image_url": "https://tnreviewsavatars.blob.core.windows.net/reviews/8442578_377546842_09fb5275-fbd6-4647-9bda-4ffed3faf0b7.webp"
+          }
+        },
+        "resena_5": {
+          "type": "resena",
+          "settings": {
+            "author": "M***a",
+            "stars": 5,
+            "text": "Llegó rápidamente, personalización según lo solicitado. La calidad del producto es buena. Recomendado.",
+            "image_url": "https://tnreviewsavatars.blob.core.windows.net/reviews/8442578_377546842_0ccb8743-3de2-4ced-85d8-b0adf492f799.webp"
+          }
+        },
+        "resena_6": {
+          "type": "resena",
+          "settings": {
+            "author": "Hemmy",
+            "stars": 5,
+            "text": "10/10, excelente calidad y muy bien empaquetado. ¡Sin duda volveré a comprar!",
+            "image_url": "https://tnreviewsavatars.blob.core.windows.net/reviews/8442578_377546842_b6ad2c85-add1-4c3c-a982-59322dcb4062.webp"
+          }
+        },
+        "resena_7": {
+          "type": "resena",
+          "settings": {
+            "author": "Rachel",
+            "stars": 5,
+            "text": "¡Es genial! Llegó sin ningún problema y con la personalización solicitada :)",
+            "image_url": "https://tnreviewsavatars.blob.core.windows.net/reviews/8442578_377546842_beeef9e5-d4a2-42be-8241-af6167c1324e.webp"
+          }
+        },
+        "resena_8": {
+          "type": "resena",
+          "settings": {
+            "author": "P***a",
+            "stars": 5,
+            "text": "Excelente producto. Muy firme y de buena calidad",
+            "image_url": "https://tnreviewsavatars.blob.core.windows.net/reviews/8442578_377546842_08893f98-c6af-4ef8-8458-49896b9d3b37.webp"
+          }
+        },
+        "resena_9": {
+          "type": "resena",
+          "settings": {
+            "author": "L***l",
+            "stars": 5,
+            "text": "Súper, súper, súper buena calidad, es realmente un producto increíble hecho de metal pesado que no es nada frágil, y el diseño es exactamente como lo pedí. ¡MUCHÍSIMAS GRACIAS, no lo duden!",
+            "image_url": "https://tnreviewsavatars.blob.core.windows.net/reviews/8442578_377546842_2b1b2256-3c53-4c82-abcf-0148a68b3f1e.webp"
+          }
+        },
+        "resena_10": {
+          "type": "resena",
+          "settings": {
+            "author": "S***e",
+            "stars": 5,
+            "text": "Absolutamente brillante",
+            "image_url": "https://tnreviewsavatars.blob.core.windows.net/reviews/8442578_377546842_020a1307-3d56-4e06-9202-29f6c371e226.webp"
+          }
+        },
+        "resena_11": {
+          "type": "resena",
+          "settings": {
+            "author": "J***n",
+            "stars": 5,
+            "text": "Buena calidad. Estoy satisfecho con esta compra.",
+            "image_url": "https://tnreviewsavatars.blob.core.windows.net/reviews/8442578_377546842_fb7739de-7d07-4cc5-b3c7-5f084688042f.webp"
+          }
+        },
+        "resena_12": {
+          "type": "resena",
+          "settings": {
+            "author": "D***s",
+            "stars": 5,
+            "text": "¡Perfecto! Resultó tal como lo imaginé. Compra sin miedo. Recuerda enviar una imagen de alta calidad. ¡El resultado es increíble! Me encantó.",
+            "image_url": "https://tnreviewsavatars.blob.core.windows.net/reviews/8442578_377546842_850e4447-ca4d-4083-a5e1-f6764b109b0c.webp"
+          }
+        },
+        "resena_13": {
+          "type": "resena",
+          "settings": {
+            "author": "G***y",
+            "stars": 5,
+            "text": "Muy buena calidad. Encargué un sello personalizado y quedó perfecto.",
+            "image_url": "https://tnreviewsavatars.blob.core.windows.net/reviews/8442578_377546842_7999a6f8-c7e8-47bc-b477-fe1e8bb77529.webp"
+          }
+        },
+        "resena_14": {
+          "type": "resena",
+          "settings": {
+            "author": "M***i",
+            "stars": 5,
+            "text": "Muy gratamente sorprendido, excelente producto, hermosa artesanía, ejecución rápida del pedido.",
+            "image_url": "https://tnreviewsavatars.blob.core.windows.net/reviews/8442578_377546842_cd63a72c-07a8-4749-8ca4-eed3366096f1.webp"
+          }
+        },
+        "resena_15": {
+          "type": "resena",
+          "settings": {
+            "author": "C***r",
+            "stars": 5,
+            "text": "Quedo muy bueno",
+            "image_url": "https://tnreviewsavatars.blob.core.windows.net/reviews/8442578_377546842_b1358ea6-5bd5-498d-8aca-69573b6f1007.webp"
+          }
+        },
+        "resena_16": {
+          "type": "resena",
+          "settings": {
+            "author": "c***z",
+            "stars": 5,
+            "text": "Excelente calidad",
+            "image_url": "https://tnreviewsavatars.blob.core.windows.net/reviews/8442578_377546842_c1ec8da0-d217-4d0f-a58e-b795affdb668.webp"
+          }
+        },
+        "resena_17": {
+          "type": "resena",
+          "settings": {
+            "author": "Aveli T.",
+            "stars": 5,
+            "text": "LO AMÉ!",
+            "image_url": "https://tnreviewsavatars.blob.core.windows.net/reviews/8442578_377546877_9f49f2eb-ad74-44de-987c-1162a47fbe6e.webp"
+          }
+        }
+      },
+      "block_order": [
+        "resena_1",
+        "resena_2",
+        "resena_3",
+        "resena_4",
+        "resena_5",
+        "resena_6",
+        "resena_7",
+        "resena_8",
+        "resena_9",
+        "resena_10",
+        "resena_11",
+        "resena_12",
+        "resena_13",
+        "resena_14",
+        "resena_15",
+        "resena_16",
+        "resena_17"
+      ]
+    },
+    "confianza": {
+      "type": "franja",
+      "settings": {
+        "style": "confianza",
+        "aria_label": "Por qué comprar con nosotros",
+        "spacer": true
+      },
+      "blocks": {
+        "item_1": {
+          "type": "item",
+          "settings": {
+            "icon": "camion",
+            "title": "ENVÍO GRATIS",
+            "text": "Ofrecemos envío gratuito a toda Argentina"
+          }
+        },
+        "item_2": {
+          "type": "item",
+          "settings": {
+            "icon": "carro",
+            "title": "PAGO SEGURO",
+            "text": "Paga con tarjeta, Mercado Pago o transferencia de forma segura."
+          }
+        },
+        "item_3": {
+          "type": "item",
+          "settings": {
+            "icon": "corazon2",
+            "title": "90 DÍAS DE DEVOLUCIÓN",
+            "text": "¿No estás satisfecho con tu compra? Devuélvela y recibe un reembolso completo"
+          }
+        },
+        "item_4": {
+          "type": "item",
+          "settings": {
+            "icon": "sobre",
+            "title": "ATENCIÓN 24/7",
+            "text": "¿Preguntas? Contáctanos y te ayudamos lo antes posible"
+          }
+        }
+      },
+      "block_order": [
+        "item_1",
+        "item_2",
+        "item_3",
+        "item_4"
+      ]
     }
   },
   "order": [
-    "main"
+    "main",
+    "resenas",
+    "confianza"
   ]
 }

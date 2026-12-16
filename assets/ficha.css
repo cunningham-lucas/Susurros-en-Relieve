@@ -703,3 +703,13 @@ label.ex-legend {
 }
 .sdl-fi-esp{height:69px}
 @media (min-width:768px){.sdl-fi-esp{height:92px}}
+.sdl-fi-pf--solo {
+  grid-template-columns: minmax(0, 820px) !important;
+  justify-content: center;
+}
+.ex-stk-col {
+  margin-top: 18px;
+}
+.ms-ficha--gift .ex-rating {
+  display: none;
+}

@@ -1,55 +1,83 @@
-<div class="rov-pagina">
-  <h1>{{ 'search.title' | t }}</h1>
+{% comment %}
+  Búsqueda: campo, cantidad de resultados y grilla de tarjetas (productos con foto, precio y cuotas; páginas como enlace).
+  Sin término, las búsquedas sugeridas del sitio de Tiendanube.
+{% endcomment %}
 
-  <form class="rov-form-min" action="{{ routes.search_url }}" method="get" role="search">
-    <label class="rov-sr" for="rov-buscar">{{ 'search.title' | t }}</label>
-    <input
-      id="rov-buscar"
-      type="search"
-      name="q"
-      value="{{ search.terms | escape }}"
-      placeholder="{{ 'search.placeholder' | t }}"
-    >
-    <button type="submit" class="rov-btn">{{ 'search.submit' | t }}</button>
+<div class="ms-pagina ms-pagina--ancha">
+  <h1>{% if search.performed %}{{ section.settings.title_results }}{% else %}{{ 'search.title' | t }}{% endif %}</h1>
+
+  <form class="ms-buscar" action="{{ routes.search_url }}" method="get" role="search">
+    <label class="rov-sr" for="ms-buscar-q">{{ 'search.title' | t }}</label>
+    <input id="ms-buscar-q" type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'search.placeholder' | t }}">
+    <button type="submit" aria-label="{{ 'search.submit' | t }}">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+    </button>
   </form>
 
-  {% if search.performed %}
-    {% if search.results_count == 0 %}
-      <p>{{ 'search.no_results_html' | t: terms: search.terms }}</p>
-    {% else %}
-      <p>{{ 'search.results_for_html' | t: terms: search.terms, count: search.results_count }}</p>
-
-      {% paginate search.results by 24 %}
-        <ul class="rov-lista-min">
-          {% for result in search.results %}
-            {% assign featured_image = result.featured_image | default: result.image %}
+  {%- if search.performed -%}
+    {%- if search.results_count == 0 -%}
+      <p class="ms-cuenta">{{ 'search.no_results_html' | t: terms: search.terms }}</p>
+    {%- else -%}
+      <p class="ms-cuenta">{{ 'search.results_for_html' | t: terms: search.terms, count: search.results_count }}</p>
+      {%- paginate search.results by 24 -%}
+        <ul class="ms-grilla">
+          {%- for result in search.results -%}
             <li>
-              <a href="{{ result.url }}">
-                {% if featured_image %}
-                  {{ featured_image | image_url: width: 480 | image_tag: loading: 'lazy', sizes: '(min-width:768px) 240px, 50vw', widths: '240, 480' }}
-                {% endif %}
-                <span>{{ result.title }}</span>
-                {% if result.object_type == 'product' %}
-                  <b>{% render 'plata', cents: result.price %}</b>
-                {% endif %}
-              </a>
+              {%- if result.object_type == 'product' -%}
+                {%- render 'ms-tarjeta', product: result, desde: true -%}
+              {%- else -%}
+                <article class="ms-tj"><a class="ms-tj__n" href="{{ result.url }}">{{ result.title }}</a></article>
+              {%- endif -%}
             </li>
-          {% endfor %}
+          {%- endfor -%}
         </ul>
+        {%- if paginate.pages > 1 -%}
+          {%- assign pag_ant = 'general.pagination_previous' | t -%}
+          {%- assign pag_sig = 'general.pagination_next' | t -%}
+          <nav class="ms-pag" aria-label="Páginas">{{ paginate | default_pagination: previous: pag_ant, next: pag_sig }}</nav>
+        {%- endif -%}
+      {%- endpaginate -%}
+    {%- endif -%}
+  {%- endif -%}
 
-        {% if paginate.pages > 1 %}
-      {% assign pag_ant = 'general.pagination_previous' | t %}
-      {% assign pag_sig = 'general.pagination_next' | t %}
-          <nav class="rov-pag">{{ paginate | default_pagination: previous: pag_ant, next: pag_sig }}</nav>
-        {% endif %}
-      {% endpaginate %}
-    {% endif %}
-  {% endif %}
+  {%- if search.performed == false or search.results_count == 0 -%}
+    {%- assign sugerencias = section.settings.suggestions | newline_to_br | split: '<br />' -%}
+    <div class="ms-sug">
+      <h2>{{ section.settings.suggestions_title }}</h2>
+      <ul>
+        {%- for s in sugerencias -%}
+          {%- assign t = s | strip -%}
+          {%- if t != blank -%}
+            <li><a href="{{ routes.search_url }}?q={{ t | url_encode }}">{{ t }}</a></li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </div>
+  {%- endif -%}
 </div>
 
 {% schema %}
 {
   "name": "Búsqueda",
-  "settings": []
+  "settings": [
+    {
+      "type": "text",
+      "id": "title_results",
+      "label": "Título con resultados",
+      "default": "Resultados de búsqueda"
+    },
+    {
+      "type": "text",
+      "id": "suggestions_title",
+      "label": "Título de las sugerencias",
+      "default": "Sugerencias"
+    },
+    {
+      "type": "textarea",
+      "id": "suggestions",
+      "label": "Búsquedas sugeridas (una por línea)",
+      "default": "embosador\nembosador de iniciales\nembosador con tu diseño\nclip personalizado\nstickers dorados\ngift card"
+    }
+  ]
 }
 {% endschema %}
