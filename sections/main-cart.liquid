@@ -2,15 +2,23 @@
   Página del carrito (/cart): el mismo contenido que el carrito lateral, como respaldo.
 {% endcomment %}
 
+{%- capture app_transfer -%}
+  {%- for block in section.blocks -%}
+    {%- if block.type == '@app' -%}{% render block %}{%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
 <div class="rc-pagina">
   <div data-ser-cart-section="{{ section.id }}">
-    {%- render 'cart-contenido', drawer: false -%}
+    {%- render 'cart-contenido', drawer: false, app_transfer: app_transfer -%}
   </div>
 </div>
 
 {% schema %}
 {
   "name": "Carrito",
+  "blocks": [
+    { "type": "@app" }
+  ],
   "settings": [
     {
       "type": "paragraph",

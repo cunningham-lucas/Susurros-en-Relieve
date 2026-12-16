@@ -1269,3 +1269,7 @@ html.rov-fin .rov-cuenta {
 .rc-pagina .rc-body {
   overflow: visible;
 }
+
+/* Botón de la app de descuento por transferencia dentro del pie del carrito */
+.rc-app-tr { margin: 0 0 10px; }
+.rc-app-tr > * { width: 100%; }

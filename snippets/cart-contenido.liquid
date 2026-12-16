@@ -12,6 +12,7 @@
   - Pie: «Ahorrás», botón de transferencia (informativo) y botón de pago.
 
   @param {boolean} [drawer] - true en el carrito lateral (título h2 y botón de cerrar)
+  @param {string} [app_transfer] - HTML de los bloques de app de la sección (botón de la app de descuento por transferencia); si viene, reemplaza al botón propio
 
   @example
   {% render 'cart-contenido', drawer: true %}
@@ -376,7 +377,10 @@
         Dos botones, como en Tiendanube. El de transferencia muestra el total con el descuento a modo informativo:
         Shopify no descuenta por medio de pago sin una app, así que su destino es configurable (transfer_checkout_url).
       {%- endcomment -%}
-      {%- if settings.show_transfer_button and pct > 0 -%}
+      {%- if app_transfer != blank -%}
+        {%- comment -%} Botón de la app de descuento por transferencia (bloque de app agregado desde el editor de temas). {%- endcomment -%}
+        <div class="rc-app-tr">{{ app_transfer }}</div>
+      {%- elsif settings.show_transfer_button and pct > 0 -%}
         <a class="rc-pg rc-pg-tr" href="{{ settings.transfer_checkout_url | default: '/checkout' | escape }}">
           {%- render 'rov-icono', icono: 'flechas', size: 22 -%}
           <span class="rc-pg-tx"><b>{{ settings.transfer_button_label }} {{ pct }}% OFF</b></span>

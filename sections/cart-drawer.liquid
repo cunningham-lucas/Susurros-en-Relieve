@@ -3,15 +3,23 @@
   Se abre al agregar al carrito y con el ícono del encabezado (theme.js). El contenido es snippets/cart-contenido.liquid.
 {% endcomment %}
 
+{%- capture app_transfer -%}
+  {%- for block in section.blocks -%}
+    {%- if block.type == '@app' -%}{% render block %}{%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
 <dialog class="rc-drawer" id="ser-cart-drawer" aria-labelledby="rc-titulo" closedby="any">
   <div class="rc-drawer__in" data-ser-cart-section="{{ section.id }}">
-    {%- render 'cart-contenido', drawer: true -%}
+    {%- render 'cart-contenido', drawer: true, app_transfer: app_transfer -%}
   </div>
 </dialog>
 
 {% schema %}
 {
   "name": "Carrito lateral",
+  "blocks": [
+    { "type": "@app" }
+  ],
   "settings": [
     {
       "type": "paragraph",
