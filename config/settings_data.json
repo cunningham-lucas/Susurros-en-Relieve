@@ -20,7 +20,7 @@
     "blocks": {
       "9650329421321441341": {
         "type": "shopify://apps/bank-transfer-discount-pro/blocks/bank_transfer/01a0b00b-900b-7139-b78f-7e4565f52250",
-        "disabled": false,
+        "disabled": true,
         "settings": {
           "title": "10% off con transferencia",
           "bg_color": "#16423C",
