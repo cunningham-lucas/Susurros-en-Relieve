@@ -41,7 +41,7 @@
 
 ### Configuración del tema al conectarlo
 - «Producto principal»: `sello-personalizado`. «Te van a encantar» del carrito: quedó `stickers-pack-de-100` (si no se quiere, vaciarlo). «Garantía de por vida»: vacío (no era parte de este tema).
-- Botón de arrepentimiento: hoy apunta al mail (valor heredado del tema Rovemira); el brief pide que lleve a `/pages/contacto`: cambiar «Contacto y legales > arrepentimiento_url» cuando exista la página.
+- Botón de arrepentimiento: lleva a `/pages/contacto` (necesita que exista esa página).
 - Se quitó de `settings_data.json` el bloque de app de Judge.me que traía el tema Rovemira; si se quiere, se activa desde el editor.
 
 ## 2. No hecho o no verificado

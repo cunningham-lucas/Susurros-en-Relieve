@@ -133,8 +133,7 @@
         "type": "text",
         "id": "gift_1_no_en",
         "label": "Regalo 1: no viene con estas ediciones",
-        "info": "Nombres de variante separados por coma. Vacío: viene con todas.",
-        "default": ""
+        "info": "Nombres de variante separados por coma. Vacío: viene con todas."
       },
       {
         "type": "image_picker",
@@ -402,7 +401,7 @@
         "id": "arrepentimiento_url",
         "label": "Botón de arrepentimiento: destino",
         "info": "Requisito legal en Argentina: tiene que estar visible en el pie.",
-        "default": "mailto:susurrosenrelieve@gmail.com?subject=Arrepentimiento%20de%20compra"
+        "default": "/pages/contacto"
       }
     ]
   }
