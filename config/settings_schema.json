@@ -133,8 +133,7 @@
         "type": "text",
         "id": "gift_1_no_en",
         "label": "Regalo 1: no viene con estas ediciones",
-        "info": "Nombres de variante separados por coma. Vacío: viene con todas. En este tema va vacío: la oferta original trae los stickers con todas las ediciones.",
-        "default": ""
+        "info": "Nombres de variante separados por coma. Vacío: viene con todas. En este tema va vacío: la oferta original trae los stickers con todas las ediciones."
       },
       {
         "type": "image_picker",
