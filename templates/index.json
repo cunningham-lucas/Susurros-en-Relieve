@@ -262,7 +262,7 @@
           "type": "pregunta",
           "settings": {
             "question": "¿Cómo creo mi sello de libros personalizado?",
-            "answer": "<p>Crear tu sello personalizado es muy fácil. Solo tienes que elegir el diseño de grabado, seleccionar una frase, escribir tu nombre y hacer clic en “Agregar al carrito”. Nosotros nos encargamos del resto y enviaremos tu sello personalizado poco después.</p>"
+            "answer": "<p>Elegí uno de nuestros diseños, seleccioná una frase, ingresá el nombre que querés que aparezca en el sello y agregalo al carrito. El siguiente día hábil comenzamos a preparar tu pedido.</p>"
           }
         },
         "pregunta_2": {
@@ -275,8 +275,8 @@
         "pregunta_3": {
           "type": "pregunta",
           "settings": {
-            "question": "¿Qué materiales son compatibles con Susurros en Relieve?",
-            "answer": "<p>Susurros en Relieve está diseñado para funcionar mejor con papel de libro estándar y nuestros stickers. También puede utilizarse en papeles un poco más gruesos (como papel acuarela), aunque no recomendamos usarlo sobre cartón u otros materiales demasiado gruesos.</p>"
+            "question": "¿En qué tipos de papel puedo usar mi embosador?",
+            "answer": "<p>Podés utilizarlo en las hojas de tus libros, sobres y stickers. Si bien admite papeles de mayor gramaje, está diseñado principalmente para papel del grosor habitual de los libros. No recomendamos utilizarlo sobre cartón u otros materiales más gruesos.</p>"
           }
         },
         "pregunta_4": {
@@ -290,7 +290,7 @@
           "type": "pregunta",
           "settings": {
             "question": "¿La estampadora daña el libro?",
-            "answer": "<p>No, nuestras estampadoras están diseñadas para crear un grabado ligero y elegante sin dañar las páginas. Es una forma de rendir homenaje al libro y añadirle un toque personal sin afectar su estado.</p>"
+            "answer": "<p>El sello genera una marca en relieve sin romper el papel ni dejar manchas, ya que funciona sin tinta. Te recomendamos practicar sobre una hoja borrador durante los primeros usos.</p>"
           }
         },
         "pregunta_6": {
