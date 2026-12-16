@@ -1,14 +1,14 @@
 {% comment %}
   Encabezado tipo MiSello: logo de marca a la izquierda, menú (Tienda, Nosotros, Ayuda, Seguí tu pedido) y, a la derecha,
   búsqueda y carrito. En celular: menú (cajón lateral), logo al centro y carrito. Sin «Mi cuenta».
-  El menú sale de `linklists['main-menu']`; si no existe o está vacío, del respaldo fijo (snippets/ms-menu-datos.liquid).
+  El menú sale de `linklists['menu-tienda']` (no el `main-menu` por defecto de Shopify, que trae Inicio/Catálogo/Contacto); si no existe o está vacío, del respaldo fijo (snippets/ms-menu-datos.liquid).
   El ícono del carrito abre el carrito lateral (theme.js); sin JavaScript lleva a la página del carrito.
 {% endcomment %}
 
 {%- liquid
   assign menu = section.settings.menu
   if menu == blank or menu.links.size == 0
-    assign menu = linklists['main-menu']
+    assign menu = linklists['menu-tienda']
   endif
   capture respaldo
     render 'ms-menu-datos', menu: 'principal'
@@ -139,8 +139,7 @@
       "type": "link_list",
       "id": "menu",
       "label": "Menú",
-      "default": "main-menu",
-      "info": "Si el menú no existe o está vacío se muestra el menú fijo del tipo MiSello (Tienda, Nosotros, Ayuda, Seguí tu pedido)."
+            "info": "Si el menú no existe o está vacío se muestra el menú fijo del tipo MiSello (Tienda, Nosotros, Ayuda, Seguí tu pedido)."
     },
     {
       "type": "paragraph",
