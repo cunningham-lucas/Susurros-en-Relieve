@@ -1,11 +1,79 @@
-<div class="rov-pagina">
+{% comment %}
+  Página institucional (lienzo «Nosotros / Envíos / Cambios / Legales»): columna de 758 px, H1 en Assistant 700 y texto en Poppins.
+  Según el handle suma, debajo del contenido cargado en el admin:
+  - «contacto»: formulario de contacto (Nombre y Email en dos columnas, Teléfono, Comentario y botón negro).
+  - «seguimiento»: cómo seguir el pedido. Tiendanube tenía un buscador de pedidos propio; Shopify muestra el estado del pedido desde
+    el enlace del mail de confirmación y desde la cuenta del cliente, así que acá van esas dos vías.
+{% endcomment %}
+
+<div class="twp-pagina twp-pagina--{{ page.handle }}">
   <h1>{{ page.title }}</h1>
-  <div class="rov-rte">{{ page.content }}</div>
+  <div class="twp-rte">{{ page.content }}</div>
+
+  {%- if page.handle == section.settings.contact_handle -%}
+    {%- form 'contact', class: 'twp-contacto' -%}
+      {%- if form.posted_successfully? -%}
+        <p class="twp-contacto__ok" role="status">{{ section.settings.contact_ok }}</p>
+      {%- endif -%}
+      {%- if form.errors -%}
+        <p class="twp-contacto__err" role="alert">{{ section.settings.contact_error }}</p>
+      {%- endif -%}
+      <div class="twp-contacto__dos">
+        <div class="twp-campo">
+          <label for="twp-c-nombre">Nombre</label>
+          <input id="twp-c-nombre" type="text" name="contact[Nombre]" autocomplete="name" value="{{ form.Nombre | escape }}">
+        </div>
+        <div class="twp-campo">
+          <label for="twp-c-email">Email</label>
+          <input id="twp-c-email" type="email" name="contact[email]" autocomplete="email" required value="{{ form.email | escape }}">
+        </div>
+      </div>
+      <div class="twp-campo">
+        <label for="twp-c-tel">Teléfono</label>
+        <input id="twp-c-tel" type="tel" name="contact[Teléfono]" autocomplete="tel" value="{{ form['Teléfono'] | escape }}">
+      </div>
+      <div class="twp-campo">
+        <label for="twp-c-msg">Comentario</label>
+        <textarea id="twp-c-msg" name="contact[body]" rows="5" required>{{ form.body }}</textarea>
+      </div>
+      <button type="submit" class="twp-btn-negro">Enviar</button>
+    {%- endform -%}
+    {%- if settings.contact_email != blank or settings.whatsapp_url != blank -%}
+      <p class="twp-contacto__mas">
+        {%- if settings.contact_email != blank -%}También podés escribirnos a <a href="mailto:{{ settings.contact_email | escape }}">{{ settings.contact_email }}</a>{%- endif -%}
+        {%- if settings.whatsapp_url != blank %} o por <a href="{{ settings.whatsapp_url | escape }}" target="_blank" rel="noopener">WhatsApp</a>{% endif -%}.
+      </p>
+    {%- endif -%}
+  {%- elsif page.handle == section.settings.tracking_handle -%}
+    <div class="twp-seg">
+      {%- if section.settings.tracking_text != blank -%}<div class="twp-rte">{{ section.settings.tracking_text }}</div>{%- endif -%}
+      {%- if shop.customer_accounts_enabled -%}
+        <a class="twp-btn-negro" href="{{ routes.account_url }}">{{ section.settings.tracking_button }}</a>
+      {%- endif -%}
+      <p class="twp-seg__o">O</p>
+      <a class="twp-btn-negro twp-btn-negro--borde" href="{{ routes.root_url }}pages/{{ section.settings.contact_handle }}">{{ section.settings.tracking_contact }}</a>
+    </div>
+  {%- endif -%}
 </div>
 
 {% schema %}
 {
   "name": "Página",
-  "settings": []
+  "settings": [
+    { "type": "header", "content": "Contacto" },
+    { "type": "text", "id": "contact_handle", "label": "Handle de la página de contacto", "default": "contacto" },
+    { "type": "text", "id": "contact_ok", "label": "Mensaje al enviar", "default": "¡Gracias! Recibimos tu mensaje y te respondemos a la brevedad." },
+    { "type": "text", "id": "contact_error", "label": "Mensaje de error", "default": "No pudimos enviar tu mensaje. Revisá los datos e intentá de nuevo." },
+    { "type": "header", "content": "Seguí tu pedido" },
+    { "type": "text", "id": "tracking_handle", "label": "Handle de la página de seguimiento", "default": "seguimiento" },
+    {
+      "type": "richtext",
+      "id": "tracking_text",
+      "label": "Texto",
+      "default": "<p>Cuando arranca la producción te mandamos un mail con el número de seguimiento y el enlace para ver el estado de tu pedido. Buscalo en tu casilla (y en el correo no deseado) con el asunto de tu número de pedido.</p>"
+    },
+    { "type": "text", "id": "tracking_button", "label": "Botón a la cuenta", "default": "Ver mis pedidos" },
+    { "type": "text", "id": "tracking_contact", "label": "Botón a contacto", "default": "Escribinos" }
+  ]
 }
 {% endschema %}

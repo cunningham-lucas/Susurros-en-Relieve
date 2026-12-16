@@ -150,7 +150,6 @@
     </form>
 
     {%- assign n_sub = 0 -%}
-    {%- assign en_sub = false -%}
     {%- for l in lineas -%}
       {%- liquid
         assign linea = l | strip
@@ -163,7 +162,7 @@
       -%}
       {%- if primero != '>' and sig == '>' -%}
         {%- assign n_sub = n_sub | plus: 1 -%}
-        <div class="twp-panel__sub" id="twp-sub-{{ n_sub }}" hidden>
+        <div class="twp-panel__sub" id="twp-sub-{{ n_sub }}" inert>
           <button type="button" class="twp-panel__volver" data-twp-sub-close>
             <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
             {{- partes[0] -}}

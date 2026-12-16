@@ -5,12 +5,13 @@
   <head>
     {% render 'meta-tags' %}
     {% render 'fuentes' %}
-    {{ 'base.css' | asset_url | stylesheet_tag: preload: true }}
+    {{ 'twp-base.css' | asset_url | stylesheet_tag: preload: true }}
+    {{ 'twp-paginas.css' | asset_url | stylesheet_tag }}
 
     {{ content_for_header }}
   </head>
 
-  <body class="ser-body template-gift-card">
+  <body class="twp-body template-gift-card">
     <main class="rov-pagina rov-pagina--centro">
       <p class="rov-gc-marca">{{ shop.name }}</p>
       <p class="rov-gc-rotulo">{{ 'gift_card.balance' | t }}</p>

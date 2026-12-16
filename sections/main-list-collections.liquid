@@ -1,23 +1,31 @@
-<div class="rov-pagina">
-  <h1>{{ 'collections.title' | t }}</h1>
+{% comment %} Lista de categorías: una tarjeta por colección, con su imagen o la de su primer producto. {% endcomment %}
 
-  <ul class="rov-lista-min">
-    {% for collection in collections %}
-      <li>
-        <a href="{{ collection.url }}">
-          {% if collection.featured_image %}
-            {{ collection.featured_image | image_url: width: 480 | image_tag: loading: 'lazy', sizes: '(min-width:768px) 240px, 50vw', widths: '240, 480' }}
-          {% endif %}
-          <span>{{ collection.title }}</span>
+<div class="twp-lista-cab"><h1>{{ section.settings.title }}</h1></div>
+<div class="twp-lista twp-lista--gen">
+  <ul class="twp-grilla">
+    {%- for collection in collections -%}
+      {%- if collection.products_count == 0 -%}{%- continue -%}{%- endif -%}
+      {%- liquid
+        assign img = collection.image | default: collection.products.first.featured_image
+        capture foto
+          render 'twp-foto-producto', handle: collection.products.first.handle
+        endcapture
+        assign foto = foto | strip
+      -%}
+      <li class="twp-card twp-card--gen">
+        <a class="twp-card__img" href="{{ collection.url }}" tabindex="-1" aria-hidden="true">
+          {%- if img -%}
+            {{ img | image_url: width: 720 | image_tag: widths: '240, 360, 480, 720', sizes: '(min-width: 768px) 280px, 46vw', loading: 'lazy', alt: '' }}
+          {%- elsif foto != blank -%}
+            <img src="{{ foto }}" alt="" width="1024" height="1024" loading="lazy" decoding="async">
+          {%- endif -%}
         </a>
+        <div class="twp-card__info"><a class="twp-card__nombre" href="{{ collection.url }}">{{ collection.title }}</a></div>
       </li>
-    {% endfor %}
+    {%- endfor -%}
   </ul>
 </div>
 
 {% schema %}
-{
-  "name": "Lista de colecciones",
-  "settings": []
-}
+{ "name": "Categorías", "settings": [{ "type": "text", "id": "title", "label": "Título", "default": "Tienda" }] }
 {% endschema %}

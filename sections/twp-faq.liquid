@@ -3,6 +3,8 @@
   También se usa en la página «Preguntas frecuentes» (templates/page.preguntas-frecuentes.json).
 {% endcomment %}
 
+{{ 'twp-faq.css' | asset_url | stylesheet_tag }}
+
 <section class="twp-faq">
   <div class="twp-faq__in">
     {%- if section.settings.title != blank -%}<h2>{{ section.settings.title }}</h2>{%- endif -%}

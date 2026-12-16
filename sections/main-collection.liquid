@@ -1,38 +1,125 @@
 {% comment %}
-  Versión mínima: la tienda no tiene catálogo diseñado (es landing + ficha + carrito). Queda para que el tema sea válido.
+  Categoría. «embosadores» y «clips» llevan la cabecera verde con borde rasgado (bloque code_cab de Tiendanube) y sus tarjetas propias;
+  cualquier otra colección (y «Todos los productos») sale con título y la grilla general.
+  El orden de las tarjetas es el de la colección (ordenarla a mano en el admin como estaba en Tiendanube).
 {% endcomment %}
 
-<div class="rov-pagina">
-  <h1>{{ collection.title }}</h1>
+{%- liquid
+  assign estilo = ''
+  if collection.handle == 'embosadores'
+    assign estilo = 'emb'
+  elsif collection.handle == 'clips'
+    assign estilo = 'clip'
+  endif
+-%}
 
-  {% paginate collection.products by 24 %}
-    <ul class="rov-lista-min">
-      {% for product in collection.products %}
-        <li>
-          <a href="{{ product.url }}">
-            {% if product.featured_image %}
-              {{ product.featured_image | image_url: width: 480 | image_tag: loading: 'lazy', sizes: '(min-width:768px) 240px, 50vw', widths: '240, 480' }}
-            {% endif %}
-            <span>{{ product.title }}</span>
-            <b>{% render 'plata', cents: product.price %}</b>
-          </a>
-        </li>
-      {% else %}
-        <li>{{ 'collections.empty' | t }}</li>
-      {% endfor %}
-    </ul>
+{%- if estilo != '' -%}
+  <section class="sdl-ch" aria-labelledby="sdl-ch-t">
+    <div class="sdl-ch-in sdl-in">
+      <div class="sdl-ch-tx">
+        <p class="sdl-ch-rev">
+          <span class="sdl-ch-est" aria-hidden="true">★★★★★</span>
+          {% if estilo == 'clip' %}{{ section.settings.clips_eyebrow }}{% else %}{{ section.settings.emb_eyebrow }}{% endif %}
+        </p>
+        <h1 id="sdl-ch-t" class="sdl-ch-t">{% if estilo == 'clip' %}{{ section.settings.clips_title }}{% else %}{{ section.settings.emb_title }}{% endif %}</h1>
+        <hr>
+        {%- if estilo == 'clip' -%}
+          <p class="sdl-ch-p">{{ section.settings.clips_text }}</p>
+        {%- else -%}
+          <ul class="sdl-ch-ok">
+            {%- assign tildes = 'Hecho a pedido para vos|Devolución gratis en 90 días|Envío rápido a todo el país' | split: '|' -%}
+            {%- for t in tildes -%}
+              <li>
+                <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#fff"/><path d="M5.6 10.3l3 3 5.8-6.2" fill="none" stroke="#15423C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                {{- t -}}
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+        <a href="#twp-lista" class="sdl-btn sdl-ch-btn">{% if estilo == 'clip' %}VER CLIPS{% else %}VER SELLOS{% endif %}</a>
+        {%- if estilo == 'emb' -%}
+          <ul class="sdl-ch-ic">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17.5L15.5 6l2.5 2.5L6.5 20H4z"/><path d="M13.5 8l2.5 2.5M3 22h18"/></svg><span>Hecho a pedido<br>para vos</span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L4 10l5 5"/><path d="M4 10h11a5 5 0 0 1 0 10h-3"/></svg><span>Devolución gratis<br>en 90 días</span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h9v9H7zM16 10h3l3 3v3h-6M1 10h4M2 13h3"/><circle cx="10" cy="17.5" r="1.6"/><circle cx="18.5" cy="17.5" r="1.6"/></svg><span>Envío rápido<br>a todo el país</span></li>
+          </ul>
+        {%- endif -%}
+      </div>
+      <div class="sdl-ch-an">
+        <div class="sdl-ch-cu">
+          {%- if estilo == 'clip' -%}
+            <img src="{{ 'cab-clips.webp' | asset_url }}" width="404" height="404" alt="Clip con el diseño dorado colocado en el embosador" fetchpriority="high">
+            {%- liquid
+              capture hd
+                render 'twp-foto-producto', handle: 'clip-personalizado'
+              endcapture
+              assign hd = hd | strip
+            -%}
+            {%- if collection.image -%}
+              {{ collection.image | image_url: width: 1024 | image_tag: class: 'sdl-ch-hd sdl-on', widths: '480, 640, 1024', sizes: '(max-width: 768px) 350px, 500px', alt: '', loading: 'eager' }}
+            {%- elsif hd != blank -%}
+              <img class="sdl-ch-hd sdl-on" src="{{ hd }}" width="1024" height="1024" alt="" aria-hidden="true" decoding="async">
+            {%- endif -%}
+          {%- else -%}
+            <img src="{{ 'cab-embosadores.webp' | asset_url }}" width="404" height="404" alt="Embosador marcando la hoja de un libro" fetchpriority="high">
+            {%- if section.settings.emb_video != blank -%}
+              <video width="404" height="404" muted loop playsinline preload="none" aria-hidden="true" data-poster="{{ 'cab-embosadores.webp' | asset_url }}" data-src="{{ section.settings.emb_video | escape }}"></video>
+              <button type="button" class="sdl-ch-pp" aria-label="Pausar la animación">
+                <svg class="pa" width="10" height="12" viewBox="0 0 10 12" aria-hidden="true"><path d="M1 0h3v12H1zM6 0h3v12H6z" fill="currentColor"/></svg>
+                <svg class="pl" width="10" height="12" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z" fill="currentColor"/></svg>
+              </button>
+            {%- endif -%}
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </section>
+  {%- render 'twp-borde-roto' -%}
+{%- else -%}
+  <div class="twp-lista-cab">
+    <h1>{{ collection.title }}</h1>
+    {%- if collection.description != blank -%}<div class="twp-lista-desc">{{ collection.description }}</div>{%- endif -%}
+  </div>
+{%- endif -%}
 
-    {% if paginate.pages > 1 %}
-      {% assign pag_ant = 'general.pagination_previous' | t %}
-      {% assign pag_sig = 'general.pagination_next' | t %}
-      <nav class="rov-pag">{{ paginate | default_pagination: previous: pag_ant, next: pag_sig }}</nav>
-    {% endif %}
-  {% endpaginate %}
-</div>
+{%- paginate collection.products by 24 -%}
+  <div class="twp-lista twp-lista--{{ estilo | default: 'gen' }}" id="twp-lista">
+    {%- if collection.products.size > 0 -%}
+      <ul class="twp-grilla">
+        {%- for product in collection.products -%}
+          {%- assign eager = false -%}
+          {%- if forloop.index <= 4 -%}{%- assign eager = true -%}{%- endif -%}
+          {%- render 'twp-card', product: product, estilo: estilo, eager: eager -%}
+        {%- endfor -%}
+      </ul>
+      {%- if paginate.pages > 1 -%}
+        <nav class="twp-pag" aria-label="Páginas">{{ paginate | default_pagination }}</nav>
+      {%- endif -%}
+    {%- else -%}
+      <p class="twp-lista-vacia">{{ section.settings.empty }}</p>
+    {%- endif -%}
+  </div>
+{%- endpaginate -%}
 
 {% schema %}
 {
-  "name": "Colección",
-  "settings": []
+  "name": "Categoría",
+  "settings": [
+    { "type": "header", "content": "Cabecera de Embosadores" },
+    { "type": "text", "id": "emb_eyebrow", "label": "Antetítulo", "default": "Miles de lectores, miles de historias" },
+    { "type": "text", "id": "emb_title", "label": "Título", "default": "Elegí entre más de 200 diseños" },
+    { "type": "text", "id": "emb_video", "label": "Video", "default": "https://videos-susurros.pages.dev/embosador-con-logo-v1.mp4" },
+    { "type": "header", "content": "Cabecera de Clips" },
+    { "type": "text", "id": "clips_eyebrow", "label": "Antetítulo", "default": "Diseños únicos para amantes de los libros" },
+    { "type": "text", "id": "clips_title", "label": "Título", "default": "Un solo sello. Infinitos diseños." },
+    {
+      "type": "textarea",
+      "id": "clips_text",
+      "label": "Texto",
+      "default": "Explorá nuestra colección de diseños personalizados: desde estilos clásicos hasta opciones para distintos géneros literarios. Encontrá el sello perfecto para vos o para sorprender a alguien especial."
+    },
+    { "type": "header", "content": "General" },
+    { "type": "text", "id": "empty", "label": "Texto sin productos", "default": "Todavía no hay productos en esta categoría." }
+  ]
 }
 {% endschema %}

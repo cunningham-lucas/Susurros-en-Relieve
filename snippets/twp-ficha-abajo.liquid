@@ -80,13 +80,13 @@
       </div>
       <p>Sentí el toque cálido y nostálgico de la elegancia vintage: con cada presión, tu firma personal queda grabada en el corazón de tu colección más querida. Convertí tu biblioteca en un tesoro hecho a medida, donde cada página susurra tu nombre y te une para siempre a tus historias favoritas.</p>
       {%- if foto_desc != blank -%}
-        <div class="ex-sd-foto ex-sd-m"><img data-ex-src="{{ foto_desc | escape }}" alt="" loading="lazy" decoding="async"></div>
+        <div class="ex-sd-foto ex-sd-m"><img data-ex-src="{{ foto_desc | escape }}" alt="" width="800" height="800" loading="lazy" decoding="async"></div>
       {%- endif -%}
       <hr>
       {%- render 'twp-acordeon', items: sd_items, id: 'd' -%}
     </div>
     {%- if foto_desc != blank -%}
-      <div class="ex-sd-foto ex-sd-e"><img data-ex-src="{{ foto_desc | escape }}" alt="" loading="lazy" decoding="async"></div>
+      <div class="ex-sd-foto ex-sd-e"><img data-ex-src="{{ foto_desc | escape }}" alt="" width="800" height="800" loading="lazy" decoding="async"></div>
     {%- endif -%}
   </section>
 {%- endcapture -%}
@@ -170,7 +170,7 @@
 
   <section class="ex-sd ex-sd-faq{% if foto_faq == blank %} ex-sd-1{% endif %}" aria-labelledby="ex-faq-t">
     {%- if foto_faq != blank -%}
-      <div class="ex-sd-foto"><img src="{{ foto_faq | escape }}" alt="" loading="lazy" decoding="async"></div>
+      <div class="ex-sd-foto"><img src="{{ foto_faq | escape }}" alt="" width="800" height="800" loading="lazy" decoding="async"></div>
     {%- endif -%}
     <div>
       <div class="ex-sd-tit">

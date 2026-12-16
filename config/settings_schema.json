@@ -195,6 +195,12 @@
         "default": "Embosador de Autor + 75 stickers dorados + gift card de regalo de [gift_card]"
       },
       {
+        "type": "text",
+        "id": "clip_pack_description",
+        "label": "Pack regalo del clip: descripción en el carrito",
+        "default": "1 clip + 50 stickers dorados + 25 de regalo"
+      },
+      {
         "type": "checkbox",
         "id": "cart_pack_rows",
         "label": "Carrito: mostrar el Pack en tres filas",

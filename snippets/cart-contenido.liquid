@@ -21,7 +21,7 @@
 {%- liquid
   assign pct = settings.transfer_discount_percent | default: 0
   assign pct_resto = 100 | minus: pct
-  assign main_handle = settings.main_product.handle | default: 'embosador-personalizado'
+  assign main_handle = settings.main_product.handle | default: 'sello-personalizado'
   assign tag_emb = settings.embosser_tag | strip
   assign warr = settings.warranty_product
   assign ups = settings.upsell_product
@@ -35,6 +35,8 @@
   # Regalo 1 (stickers): no viene con las ediciones de gift_1_no_en (p. ej. el clásico)
   assign g1_no = settings.gift_1_no_en | downcase | strip | replace: ', ', ',' | replace: ' ,', ',' | prepend: ',' | append: ','
   assign e1 = 0
+  # Clips (etiqueta «clip»): traen los stickers de regalo, sin estuche
+  assign k = 0
   assign n = 0
   assign e = 0
   assign ahorro = 0
@@ -56,6 +58,9 @@
       assign item_emb = true
     elsif tag_emb != blank and item.product.tags contains tag_emb
       assign item_emb = true
+    endif
+    if item.product.tags contains 'clip'
+      assign k = k | plus: item.quantity
     endif
     if item_emb
       assign e = e | plus: item.quantity
@@ -192,6 +197,8 @@
                           {{ autor.title }}
                         {%- elsif es_emb and vt == pack_t and settings.pack_description != blank -%}
                           {{ item.variant.title }}: {{ settings.pack_description | replace: '[gift_card]', gc_plata }}
+                        {%- elsif vt == pack_t and item.product.tags contains 'clip' and settings.clip_pack_description != blank -%}
+                          {{ item.variant.title }}: {{ settings.clip_pack_description }}
                         {%- else -%}
                           {{ item.variant.title }}
                         {%- endif -%}
@@ -296,22 +303,26 @@
       </ul>
 
       {%- comment -%} Regalos: una fila resumida. Son informativos: van con cada embosador, no son líneas del pedido {%- endcomment -%}
-      {%- if e > 0 -%}
+      {%- assign con_stk = e1 | plus: k -%}
+      {%- assign con_regalo = e | plus: k -%}
+      {%- if con_regalo > 0 -%}
         <div class="rc-reg">
           <div class="rc-reg-f" aria-hidden="true">
-            {%- if e1 > 0 -%}
+            {%- if con_stk > 0 -%}
               {%- render 'rov-img', image: settings.gift_1_image, url: settings.gift_1_image_url, alt: '', width: 46, height: 46, sizes: '46px' -%}
             {%- endif -%}
-            {%- render 'rov-img', image: settings.gift_2_image, url: settings.gift_2_image_url, alt: '', width: 46, height: 46, sizes: '46px' -%}
+            {%- if e > 0 -%}
+              {%- render 'rov-img', image: settings.gift_2_image, url: settings.gift_2_image_url, alt: '', width: 46, height: 46, sizes: '46px' -%}
+            {%- endif -%}
           </div>
           <div>
             <span class="rc-reg-t">{{ settings.cart_gifts_title }}</span>
             <span class="rc-reg-n">
-              {%- if e1 > 0 -%}
+              {%- if con_stk > 0 -%}
                 {{- settings.gift_1_name -}}
-                {%- if settings.gift_1_name != blank and settings.gift_2_name != blank %} · {% endif -%}
+                {%- if e > 0 and settings.gift_1_name != blank and settings.gift_2_name != blank %} · {% endif -%}
               {%- endif -%}
-              {{- settings.gift_2_name -}}
+              {%- if e > 0 -%}{{- settings.gift_2_name -}}{%- endif -%}
             </span>
           </div>
         </div>

@@ -1,0 +1,88 @@
+{% doc %}
+  Tarjeta de producto de los listados (categorías, todos los productos, búsqueda). Tres estilos, como en Tiendanube:
+  - 'emb': categoría Embosadores. Vista previa de un sello de la colección sobre blanco, nombre corto en Poppins 700 y precio.
+  - 'clip': categoría Clips. Foto, nombre, precio y botón «Ver diseños».
+  - '' : el resto. Foto, nombre en Assistant 700, precio y pastilla «Oferta».
+  El precio va en #C00200 y el tachado en gris (bloque code_listados). Precio y tachado: los de la primera variante.
+
+  @param {product} product - Producto
+  @param {string} [estilo] - 'emb', 'clip' o vacío
+  @param {boolean} [eager] - Primera fila: la imagen se pide enseguida
+
+  @example
+  {% render 'twp-card', product: product, estilo: 'emb' %}
+{% enddoc %}
+
+{%- liquid
+  assign v = product.variants.first
+  assign antes = 0
+  if v.compare_at_price > v.price
+    assign antes = v.compare_at_price
+  endif
+  capture foto
+    render 'twp-foto-producto', handle: product.handle
+  endcapture
+  assign foto = foto | strip
+  assign nombre = product.title
+  assign prev = ''
+  if estilo == 'emb'
+    case product.handle
+      when 'sello-personalizado'
+        assign nombre = 'Original'
+        assign prev = 'ORI-02'
+      when 'embosador-de-iniciales'
+        assign nombre = 'Iniciales'
+        assign prev = 'BIN-01'
+      when 'embosador-mitologia'
+        assign prev = 'MIT-02'
+      when 'embosador-zodiaco'
+        assign prev = 'ZOD-23'
+      when 'embosador-fe'
+        assign prev = 'FE-01'
+      when 'embosador-gatos'
+        assign prev = 'GAT-01'
+      when 'embosador-perros'
+        assign prev = 'PER-08'
+      when 'embosador-otono'
+        assign prev = 'OTO-04'
+      when 'embosador-san-valentin'
+        assign prev = 'SVA-09'
+    endcase
+    if prev != '' and nombre == product.title
+      assign nombre = product.title | remove_first: 'Embosador '
+    endif
+  elsif estilo == 'clip' and product.handle == 'clip-personalizado'
+    assign nombre = 'Clips originales'
+  endif
+  assign carga = 'lazy'
+  if eager
+    assign carga = 'eager'
+  endif
+-%}
+<li class="twp-card twp-card--{{ estilo | default: 'gen' }}">
+  <a class="twp-card__img" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
+    {%- if prev != '' -%}
+      <span class="ex-col-prev">
+        <img src="{{ settings.design_thumb_url_pattern | replace: '[codigo]', prev | escape }}" alt="" width="400" height="400" loading="{{ carga }}" decoding="async">
+      </span>
+    {%- elsif product.featured_image -%}
+      {{ product.featured_image | image_url: width: 720 | image_tag: widths: '240, 360, 480, 720', sizes: '(min-width: 768px) 280px, 46vw', loading: carga, alt: '' }}
+    {%- elsif foto != blank -%}
+      <img src="{{ foto }}" alt="" width="1024" height="1024" loading="{{ carga }}" decoding="async">
+    {%- else -%}
+      {{ 'product-1' | placeholder_svg_tag }}
+    {%- endif -%}
+  </a>
+  <div class="twp-card__info">
+    <a class="twp-card__nombre" href="{{ product.url }}">{{ nombre }}</a>
+    <p class="twp-card__precio">
+      <b>{% render 'plata', cents: v.price %}</b>
+      {%- if antes > 0 -%}<s><span class="rov-sr">Antes: </span>{% render 'plata', cents: antes %}</s>{%- endif -%}
+    </p>
+    {%- if estilo == 'clip' -%}
+      <a class="ex-btn-vd" href="{{ product.url }}">Ver diseños<span class="rov-sr">: {{ product.title }}</span></a>
+    {%- elsif estilo != 'emb' and antes > 0 -%}
+      <span class="twp-card__oferta">Oferta</span>
+    {%- endif -%}
+  </div>
+</li>

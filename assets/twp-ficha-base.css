@@ -70,3 +70,5 @@
 }
 .twp-ficha--stk, .twp-ficha--simple { padding-bottom: 48px; }
 @media (min-width: 768px) { .twp-ficha--stk, .twp-ficha--simple { padding-bottom: 88px; } }
+.ex-kc { position: relative; }
+.ex-thumbs-f > button { max-width: 100px; }

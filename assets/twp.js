@@ -56,7 +56,7 @@
         if (panel.close) panel.close(); else panel.removeAttribute('open');
       } else if (t.hasAttribute('data-twp-sub-open')) {
         var s = document.getElementById(t.getAttribute('data-twp-sub-open'));
-        if (s) { s.removeAttribute('inert'); s.classList.add('on'); var v = q('.twp-panel__volver', s); if (v) v.focus(); }
+        if (s) { s.removeAttribute('inert'); s.classList.add('on'); var v = q('.twp-panel__volver', s); if (v) v.focus({ preventScroll: true }); s.parentNode.scrollLeft = 0; }
       } else {
         var sub = t.closest('.twp-panel__sub');
         sub.classList.remove('on'); sub.setAttribute('inert', '');

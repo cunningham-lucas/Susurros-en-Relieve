@@ -1,55 +1,42 @@
-<div class="rov-pagina">
-  <h1>{{ 'search.title' | t }}</h1>
+{% comment %}
+  Resultados de búsqueda (lienzo «Búsqueda: resultados»): título, campo de 740 px y grilla de 4 columnas (2 en celular).
+  Solo productos. Sin filtros: la tienda tiene pocos productos y todo se hace a pedido.
+{% endcomment %}
 
-  <form class="rov-form-min" action="{{ routes.search_url }}" method="get" role="search">
-    <label class="rov-sr" for="rov-buscar">{{ 'search.title' | t }}</label>
-    <input
-      id="rov-buscar"
-      type="search"
-      name="q"
-      value="{{ search.terms | escape }}"
-      placeholder="{{ 'search.placeholder' | t }}"
-    >
-    <button type="submit" class="rov-btn">{{ 'search.submit' | t }}</button>
+<div class="twp-buscar">
+  <h1>{% if search.performed %}Resultados de búsqueda{% else %}Buscar{% endif %}</h1>
+  <form class="twp-buscar__form" action="{{ routes.search_url }}" method="get" role="search">
+    <input type="hidden" name="type" value="product">
+    <label class="rov-sr" for="twp-buscar-q">Buscar</label>
+    <input id="twp-buscar-q" type="search" name="q" value="{{ search.terms | escape }}" placeholder="Buscar" autocomplete="off">
+    <button type="submit" aria-label="Buscar">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+    </button>
   </form>
 
-  {% if search.performed %}
-    {% if search.results_count == 0 %}
-      <p>{{ 'search.no_results_html' | t: terms: search.terms }}</p>
-    {% else %}
-      <p>{{ 'search.results_for_html' | t: terms: search.terms, count: search.results_count }}</p>
-
-      {% paginate search.results by 24 %}
-        <ul class="rov-lista-min">
-          {% for result in search.results %}
-            {% assign featured_image = result.featured_image | default: result.image %}
-            <li>
-              <a href="{{ result.url }}">
-                {% if featured_image %}
-                  {{ featured_image | image_url: width: 480 | image_tag: loading: 'lazy', sizes: '(min-width:768px) 240px, 50vw', widths: '240, 480' }}
-                {% endif %}
-                <span>{{ result.title }}</span>
-                {% if result.object_type == 'product' %}
-                  <b>{% render 'plata', cents: result.price %}</b>
-                {% endif %}
-              </a>
-            </li>
-          {% endfor %}
+  {%- if search.performed -%}
+    {%- paginate search.results by 24 -%}
+      {%- if search.results_count == 0 -%}
+        <p class="twp-buscar__n">No encontramos resultados para «{{ search.terms }}». Probá con otra palabra o mirá <a href="{{ routes.all_products_collection_url }}">todos los productos</a>.</p>
+      {%- else -%}
+        <p class="twp-buscar__n">{{ search.results_count }} {% if search.results_count == 1 %}resultado{% else %}resultados{% endif %} para «{{ search.terms }}»</p>
+        <ul class="twp-grilla">
+          {%- for item in search.results -%}
+            {%- if item.object_type == 'product' -%}
+              {%- render 'twp-card', product: item -%}
+            {%- else -%}
+              <li class="twp-card twp-card--gen"><div class="twp-card__info"><a class="twp-card__nombre" href="{{ item.url }}">{{ item.title }}</a></div></li>
+            {%- endif -%}
+          {%- endfor -%}
         </ul>
-
-        {% if paginate.pages > 1 %}
-      {% assign pag_ant = 'general.pagination_previous' | t %}
-      {% assign pag_sig = 'general.pagination_next' | t %}
-          <nav class="rov-pag">{{ paginate | default_pagination: previous: pag_ant, next: pag_sig }}</nav>
-        {% endif %}
-      {% endpaginate %}
-    {% endif %}
-  {% endif %}
+        {%- if paginate.pages > 1 -%}
+          <nav class="twp-pag" aria-label="Páginas">{{ paginate | default_pagination }}</nav>
+        {%- endif -%}
+      {%- endif -%}
+    {%- endpaginate -%}
+  {%- endif -%}
 </div>
 
 {% schema %}
-{
-  "name": "Búsqueda",
-  "settings": []
-}
+{ "name": "Búsqueda", "settings": [] }
 {% endschema %}

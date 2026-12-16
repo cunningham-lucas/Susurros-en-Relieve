@@ -17,6 +17,7 @@
         {{ 'twp-ficha-base.css' | asset_url | stylesheet_tag }}
       {%- when 'collection', 'search', 'list-collections' -%}
         {{ 'twp-cat.css' | asset_url | stylesheet_tag }}
+        {{ 'twp-listados.css' | asset_url | stylesheet_tag }}
       {%- when 'page', '404', 'cart', 'blog', 'article' -%}
         {{ 'twp-paginas.css' | asset_url | stylesheet_tag }}
     {%- endcase -%}

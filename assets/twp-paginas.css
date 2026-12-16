@@ -1,0 +1,60 @@
+/* Susurros - tipo TWP. Páginas institucionales, contacto, seguimiento, 404, carrito como página, blog, contraseña y gift card.
+   Medidas del lienzo (tandas 3 y 4) y del bloque code_hn06 de Tiendanube: columna de 758 px, H1 Assistant 700 67,6/83,2,
+   texto Poppins 16/1,8 #3a3a3a; en celular H1 40 y texto 15. */
+.twp-pagina, .rov-pagina { max-width: 790px; margin: 0 auto; padding: 36px 16px 64px; }
+.twp-pagina h1, .rov-pagina h1 { font: 700 40px/1.3 Assistant, sans-serif; letter-spacing: 0.6px; color: #121212; margin: 0 0 24px; }
+.twp-rte p, .twp-rte li, .rov-pagina p, .rov-rte li { font: 400 15px/1.8 Poppins, sans-serif; color: #3a3a3a; letter-spacing: 0.3px; margin: 0 0 18px; }
+.twp-rte h2, .twp-rte h3, .rov-pagina h2 { font: 700 22px/1.4 Assistant, sans-serif; color: #121212; margin: 28px 0 10px; }
+.twp-rte a, .rov-pagina a:not(.rov-btn) { color: #366251; text-decoration: underline; }
+.twp-rte a:hover { color: #16423c; }
+.twp-rte img, .rov-rte img { max-width: 100%; height: auto; }
+.twp-rte ul, .twp-rte ol { padding-left: 22px; }
+.rov-pagina--centro { text-align: center; }
+.rov-meta { color: #777; font-size: 14px; }
+.rov-pag { margin-top: 28px; text-align: center; }
+.rov-pag > * { padding: 0 6px; }
+.rov-btn { display: inline-flex; align-items: center; justify-content: center; height: 47px; padding: 0 30px; border: 0; background: #121212; color: #fff; font: 400 15px/1 Poppins, sans-serif; letter-spacing: 0.6px; text-decoration: none; }
+.rov-gc-marca { font: 400 22px/1.3 Alike, Georgia, serif; color: #16423c; }
+.rov-gc-rotulo { margin-bottom: 4px !important; color: #555; }
+.rov-gc-codigo { font: 700 20px/1.3 Poppins, sans-serif; letter-spacing: 2px; }
+
+/* Contacto */
+.twp-contacto { display: grid; gap: 18px; margin-top: 8px; }
+.twp-contacto__dos { display: grid; gap: 18px; }
+.twp-campo { display: flex; flex-direction: column; gap: 6px; }
+.twp-campo label { font: 400 14px Poppins, sans-serif; color: #4d4d4d; }
+.twp-campo input, .twp-campo textarea { width: 100%; height: 45px; padding: 0 14px; border: 1px solid rgba(18, 18, 18, 0.55); border-radius: 0; background: #fff; font: 400 16px Poppins, sans-serif; color: #121212; }
+.twp-campo textarea { height: 150px; padding: 12px 14px; resize: vertical; }
+.twp-campo input:focus, .twp-campo textarea:focus { outline: none; box-shadow: 0 0 0 1px #121212; }
+.twp-contacto .twp-btn-negro { justify-self: start; }
+.twp-contacto__ok { padding: 12px 14px; background: #eef4f1; color: #16423c; font: 600 15px/1.5 Poppins, sans-serif; }
+.twp-contacto__err { padding: 12px 14px; background: #fdecea; color: #8a1c14; font: 400 15px/1.5 Poppins, sans-serif; }
+.twp-contacto__mas { margin-top: 28px; font: 400 15px/1.8 Poppins, sans-serif; color: #3a3a3a; }
+.twp-contacto__mas a { color: #366251; }
+
+/* Seguí tu pedido */
+.twp-seg { display: flex; flex-direction: column; align-items: flex-start; }
+.twp-seg__o { margin: 24px 0; font: 400 16px Poppins, sans-serif; color: #4d4d4d; }
+.twp-btn-negro--borde { background: #fff; color: #121212; box-shadow: inset 0 0 0 1px #121212; }
+
+/* 404 */
+.twp-404 { padding: 112px 16px 140px; text-align: center; }
+.twp-404__n { font: 400 16px Poppins, sans-serif; color: rgba(18, 18, 18, 0.75); }
+.twp-404 h1 { font: 700 40px/1.3 Assistant, sans-serif; letter-spacing: 0.6px; color: #121212; margin: 8px 0 28px; }
+.twp-404 .twp-btn-negro { min-width: 220px; }
+
+/* Página de preguntas: el acordeón del inicio con el título de página */
+.template-page .twp-faq { background: #fefdf8; padding-top: 36px; }
+.template-page .twp-faq h2 { font: 700 40px/1.3 Assistant, sans-serif; letter-spacing: 0.6px; text-align: left; color: #121212; }
+
+@media (min-width: 750px) {
+  .twp-pagina, .rov-pagina { padding: 56px 16px 96px; }
+  .twp-pagina h1, .rov-pagina h1 { font-size: 67.6px; line-height: 83.2px; letter-spacing: 0.78px; margin-bottom: 32px; }
+  .twp-rte p, .twp-rte li, .rov-pagina p { font-size: 16px; margin-bottom: 20px; }
+  .twp-rte h2, .twp-rte h3, .rov-pagina h2 { font-size: 24px; margin: 32px 0 12px; }
+  .twp-contacto__dos { grid-template-columns: 1fr 1fr; gap: 20px; }
+  .twp-404 h1 { font-size: 52px; }
+  .twp-seg__o { margin: 26px 0; }
+  .template-page .twp-faq { padding-top: 56px; }
+  .template-page .twp-faq h2 { font-size: 67.6px; line-height: 83.2px; }
+}

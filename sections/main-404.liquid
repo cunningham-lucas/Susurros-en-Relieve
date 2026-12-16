@@ -1,12 +1,17 @@
-<div class="rov-pagina rov-pagina--centro">
-  <h1>{{ 'general.404_title' | t }}</h1>
-  <p>{{ 'general.404_text' | t }}</p>
-  <p><a class="rov-btn" href="{{ routes.root_url }}">{{ 'general.back_home' | t }}</a></p>
+{% comment %} 404 del lienzo: centrado, «404» chico, título en Assistant 700 y botón negro de 220 × 47. {% endcomment %}
+
+<div class="twp-404">
+  <p class="twp-404__n">404</p>
+  <h1>{{ section.settings.title }}</h1>
+  <a class="twp-btn-negro" href="{{ routes.all_products_collection_url }}">{{ section.settings.button }}</a>
 </div>
 
 {% schema %}
 {
   "name": "Página no encontrada",
-  "settings": []
+  "settings": [
+    { "type": "text", "id": "title", "label": "Título", "default": "Página no encontrada" },
+    { "type": "text", "id": "button", "label": "Botón", "default": "Seguir comprando" }
+  ]
 }
 {% endschema %}
