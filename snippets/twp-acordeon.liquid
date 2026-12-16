@@ -1,0 +1,36 @@
+{% doc %}
+  Acordeón de la descripción y de las preguntas de la ficha (.ex-ac del bloque ficha2): botón con + y −, panel con altura animada.
+  Lo abre y lo cierra assets/twp.js. Sin JavaScript los paneles quedan cerrados: por eso el contenido importante no va solo acá.
+
+  @param {string} items - Ítems separados por «||»; en cada uno, pregunta y respuesta separadas por «::»
+  @param {string} id - Sufijo único para los id de botones y paneles
+
+  @example
+  {% render 'twp-acordeon', items: '¿Cuánto tarda?::14 días corridos como máximo.', id: 'f' %}
+{% enddoc %}
+
+{%- assign ac_items = items | split: '||' -%}
+<div class="ex-ac">
+  {%- for it in ac_items -%}
+    {%- liquid
+      assign par = it | split: '::'
+      assign q = par[0] | strip
+      assign r = par[1] | strip
+      if q == blank
+        continue
+      endif
+    -%}
+    <div>
+      <h3>
+        <button type="button" class="ex-ac-b" id="ex-ac-b{{ id }}{{ forloop.index }}" aria-expanded="false" aria-controls="ex-ac-p{{ id }}{{ forloop.index }}">
+          <svg class="ex-ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          <svg class="ex-ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>
+          <span>{{ q }}</span>
+        </button>
+      </h3>
+      <div class="ex-ac-p" id="ex-ac-p{{ id }}{{ forloop.index }}" role="region" aria-labelledby="ex-ac-b{{ id }}{{ forloop.index }}" inert>
+        <div><div class="ex-ac-c">{{ r }}</div></div>
+      </div>
+    </div>
+  {%- endfor -%}
+</div>

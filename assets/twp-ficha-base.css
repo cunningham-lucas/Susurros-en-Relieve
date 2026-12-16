@@ -1,0 +1,72 @@
+/* Susurros - tipo TWP. Ficha de producto: lo que en Tiendanube eran reglas sobre el marcado de Ipanema (columnas, galería, título,
+   botón de compra), reescrito para el marcado del tema con las mismas medidas (code_w7sa, code_9id3, code_stk), más los colores
+   tachados de code_colores (src/auxiliares/aux-colores.html). Las reglas de las clases propias (.ex-*) están en twp-ficha.css. */
+
+.twp-ficha { background: #fff; padding: 15px 0 0; font-family: Poppins, sans-serif; }
+.twp-cols { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 16px; padding: 0 15px; }
+.twp-media, .twp-info { min-width: 0; }
+.twp-titulo { font: 700 20px/26px Poppins, sans-serif; letter-spacing: 0.78px; color: #121212; margin: 0; }
+.twp-form { margin: 0; }
+
+/* Galería: un cuadro 1:1; las fotos se superponen y se ve la elegida. La vista previa del sello (.ex-stage) va encima */
+.twp-gal { position: relative; aspect-ratio: 1/1; width: 100%; overflow: hidden; background: #fbfaf6; }
+.twp-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 0.2s; }
+.twp-slide.ex-vis { opacity: 1; z-index: 1; }
+.twp-slide img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.ex-stage > svg { max-width: 100%; }
+.ex-thumbs-f > button.ex-live { border: 1px solid #e5e1d8; }
+.ex-thumbs-f > button.ex-live.on { border: 2px solid #121212; }
+.ex-thumbs-f .ex-live span { display: grid; place-items: center; height: 100%; padding: 4px; }
+
+/* Colores tachados (code_colores): se ven, no se pueden elegir */
+.ex-c.ex-c-no { position: relative; cursor: not-allowed; opacity: 0.75; }
+.ex-c.ex-c-no::after {
+  content: ''; position: absolute; left: 50%; top: 50%; width: 122%; height: 2px; border-radius: 1px; background: #d0021b;
+  transform: translate(-50%, -50%) rotate(-45deg); pointer-events: none;
+}
+.ex-col-logo { margin: 4px 0 18px; }
+.ex-col-logo .ex-col-t { margin: 0 0 8px; font-size: 14px; line-height: 1.4; }
+.ex-col-logo .ex-colores { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* Tarjetas de edición: son botones; heredan la letra y no traen estilos del navegador */
+.ex-deal { width: 100%; border: 0; text-align: left; color: inherit; cursor: pointer; }
+.ex-deal:disabled { opacity: 0.5; cursor: not-allowed; }
+.ex-d, .ex-c, .ex-f, .ex-pill { font-family: inherit; }
+#ex-slot input { width: 100%; }
+
+/* Botón de compra y línea de cuotas */
+.twp-acciones { margin: 0; }
+.twp-comprar {
+  display: block; width: 100%; height: 67px; margin-top: 4px; padding: 12px 32px; border: 0; border-radius: 0; background: var(--ex-verde, #366251); color: #fff;
+  font: 700 24px/1 Poppins, sans-serif; transition: background 0.2s;
+}
+.twp-comprar:hover { background: var(--ex-verde-osc, #16423c); }
+.twp-comprar:disabled { opacity: 0.55; cursor: not-allowed; }
+.twp-comprar.cargando { opacity: 0.7; pointer-events: none; }
+.twp-err-form:empty { display: none; }
+.twp-pago { margin: 10px 0 0; text-align: center; }
+.twp-incl-foto img { display: block; width: 100%; height: auto; }
+.twp-desc-simple { max-width: 758px; margin: 0 auto; padding: 32px 16px 64px; font: 400 16px/1.8 Poppins, sans-serif; color: #3a3a3a; }
+.ex-kv .ex-dots button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 50%; background: #c9c4b8; }
+.ex-kv .ex-dots button.on { background: #16423c; }
+.ex-kc img { display: block; width: 100%; height: auto; aspect-ratio: 1/1; object-fit: cover; }
+
+@media (min-width: 768px) {
+  .twp-ficha { padding-top: 40px; }
+  .twp-cols { grid-template-columns: repeat(2, minmax(0, 584px)); column-gap: 32px; justify-content: center; align-items: start; max-width: 1232px; margin: 0 auto; padding: 0 16px; }
+  .twp-media { position: sticky; top: calc(var(--twp-head, 110px) + 16px); }
+  .twp-titulo { font-size: 24px; line-height: 31.2px; }
+  .twp-comprar { height: 56px; font-size: 18px; }
+  .ex-kv .ex-dots { display: none; }
+}
+/* Stickers (code_stk): desde 990, galería 55 % y compra 45 % en 1100 de contenido */
+@media (min-width: 768px) {
+  .twp-ficha--stk .twp-cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 0; max-width: 1200px; padding: 0 50px; }
+  .twp-ficha--stk .twp-info { padding-left: 30px; }
+}
+@media (min-width: 990px) {
+  .twp-ficha--stk .twp-cols { grid-template-columns: minmax(0, 55fr) minmax(0, 45fr); }
+  .twp-ficha--stk .twp-info { padding-left: 50px; }
+}
+.twp-ficha--stk, .twp-ficha--simple { padding-bottom: 48px; }
+@media (min-width: 768px) { .twp-ficha--stk, .twp-ficha--simple { padding-bottom: 88px; } }

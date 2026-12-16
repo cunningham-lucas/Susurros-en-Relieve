@@ -3,518 +3,65 @@
     "main": {
       "type": "main-product",
       "blocks": {
-        "linea_1": {
-          "type": "linea",
-          "settings": {
-            "emoji": "🎁",
-            "text": "El regalo que emociona a cualquier lector"
-          }
-        },
-        "linea_2": {
-          "type": "linea",
-          "settings": {
-            "emoji": "✍️",
-            "text": "Hacé tuya tu biblioteca, con tu nombre"
-          }
-        },
-        "linea_3": {
-          "type": "linea",
-          "settings": {
-            "emoji": "⚡",
-            "text": "Sin tinta y nítido, listo en segundos"
-          }
-        },
-        "linea_4": {
-          "type": "linea",
-          "settings": {
-            "emoji": "🛡️",
-            "text": "De acero, para toda la vida"
-          }
-        },
-        "catalogo_ori": {
-          "type": "catalogo",
-          "settings": {
-            "title": "Originales",
-            "designs": "ORI-01 | Daga y laurel\nORI-02\nORI-03 | Girasol\nORI-05\nORI-06\nORI-07\nORI-08\nORI-09\nORI-10\nORI-11\nORI-12\nORI-13\nORI-14\nORI-15\nORI-16\nORI-17\nORI-18\nORI-19\nORI-20\nORI-21\nORI-22\nORI-23\nORI-24\nORI-25\nORI-26\nORI-27\nORI-28\nORI-29\nORI-30 | Gato con libros y mariposas",
-            "thumb_url_pattern": ""
-          }
-        },
-        "edicion_clasico": {
+        "ed_clasico": {
           "type": "edicion",
           "settings": {
             "variante": "Embosador clásico",
-            "nombre": "Embosador clásico",
-            "cartel": "",
-            "linea_1": "",
-            "linea_2": "",
-            "colores_no": "Plata mate",
-            "es_pack": false
+            "aplica": "emb",
+            "colores_no": "Plata mate, Plata esmerilada"
           }
         },
-        "edicion_autor": {
+        "ed_autor": {
           "type": "edicion",
           "settings": {
             "variante": "Embosador de Autor",
-            "nombre": "Embosador de autor",
+            "aplica": "emb",
+            "linea": "Grabado Floral Premium ✨",
             "cartel": "ELEGIDO POR EL 95% DE LOS CLIENTES",
-            "linea_1": "",
-            "linea_2": "Grabado floral premium ✨",
-            "colores_no": "Blanco crema",
-            "es_pack": false
+            "colores_no": "Blanco crema, Plata esmerilada"
           }
         },
-        "edicion_pack": {
+        "ed_pack": {
           "type": "edicion",
           "settings": {
             "variante": "Pack regalo",
-            "nombre": "Pack regalo",
-            "cartel": "",
-            "linea_1": "¡El regalo perfecto! 🎁",
-            "linea_2": "75 stickers dorados extra (100 en total) + gift card de [gift_card] ✨",
-            "colores_no": "Blanco crema",
-            "es_pack": true
+            "aplica": "emb",
+            "linea": "¡El regalo perfecto! 🎁",
+            "cartel": "EL MAYOR AHORRO",
+            "cartel_negro": true,
+            "colores_no": "Blanco crema, Plata esmerilada"
           }
         },
-        "regalo_stickers": {
-          "type": "regalo",
+        "ed_clip": {
+          "type": "edicion",
           "settings": {
-            "nombre": "25 stickers dorados",
-            "no_en": "Embosador clásico",
-            "candado_arriba": "Desde",
-            "candado_abajo": "de Autor",
-            "valor": 15000,
-            "image_url": "https://dcdn-us.mitiendanube.com/stores/008/442/578/media/2cc8206b-chat-98e572016099/webp/240.webp",
-            "exclusivo": false
+            "variante": "Clip",
+            "aplica": "clip",
+            "colores_no": "Plata esmerilada"
           }
         },
-        "regalo_estuche": {
-          "type": "regalo",
+        "ed_clip_pack": {
+          "type": "edicion",
           "settings": {
-            "nombre": "Estuche de viaje",
-            "valor": 15000,
-            "image_url": "https://dcdn-us.mitiendanube.com/stores/008/442/578/media/cdab1ac0-chat-fbbafdc425e9/webp/240.webp",
-            "exclusivo": false
-          }
-        },
-        "regalo_giftcard": {
-          "type": "regalo",
-          "settings": {
-            "nombre": "Gift card de [valor]",
-            "valor": 30000,
-            "image_url": "",
-            "exclusivo": true
-          }
-        },
-        "pago_visa": {
-          "type": "pago",
-          "settings": {
-            "image_url": "https://d26lpennugtm8s.cloudfront.net/assets/common/img/logos/payment/new_logos_payment/visa@2x.png",
-            "alt": "visa"
-          }
-        },
-        "pago_mastercard": {
-          "type": "pago",
-          "settings": {
-            "image_url": "https://d26lpennugtm8s.cloudfront.net/assets/common/img/logos/payment/new_logos_payment/mastercard@2x.png",
-            "alt": "mastercard"
-          }
-        },
-        "pago_amex": {
-          "type": "pago",
-          "settings": {
-            "image_url": "https://d26lpennugtm8s.cloudfront.net/assets/common/img/logos/payment/new_logos_payment/amex@2x.png",
-            "alt": "amex"
-          }
-        },
-        "pago_tarjeta_naranja": {
-          "type": "pago",
-          "settings": {
-            "image_url": "https://d26lpennugtm8s.cloudfront.net/assets/common/img/logos/payment/new_logos_payment/ar/tarjeta-naranja@2x.png",
-            "alt": "tarjeta naranja"
-          }
-        },
-        "pago_cabal": {
-          "type": "pago",
-          "settings": {
-            "image_url": "https://d26lpennugtm8s.cloudfront.net/assets/common/img/logos/payment/new_logos_payment/ar/cabal@2x.png",
-            "alt": "cabal"
-          }
-        },
-        "pago_pagofacil": {
-          "type": "pago",
-          "settings": {
-            "image_url": "https://d26lpennugtm8s.cloudfront.net/assets/common/img/logos/payment/new_logos_payment/pagofacil@2x.png",
-            "alt": "pagofacil"
-          }
-        },
-        "testimonio_1": {
-          "type": "testimonio",
-          "settings": {
-            "text": "10/10, excelente calidad y muy bien empaquetado. ¡Sin duda volveré a comprar!",
-            "author": "Hemmy"
-          }
-        },
-        "testimonio_2": {
-          "type": "testimonio",
-          "settings": {
-            "text": "¡Es genial! Llegó sin ningún problema y con la personalización solicitada :)",
-            "author": "Rachel"
-          }
-        },
-        "testimonio_3": {
-          "type": "testimonio",
-          "settings": {
-            "text": "Perfecto y muy bonito, un artículo de calidad.",
-            "author": "Coralie"
-          }
-        },
-        "acordeon_1": {
-          "type": "acordeon",
-          "settings": {
-            "icon": "corazon",
-            "title": "¿Cómo personalizo mi embosador?",
-            "text": "<p>¡Crear tu sello personalizado es muy fácil! Simplemente elegí el diseño que más te guste, escribí el nombre que quieras incluir y hacé clic en «Agregar al carrito». Empezamos a preparar tu sello el siguiente día hábil.</p>"
-          }
-        },
-        "acordeon_2": {
-          "type": "acordeon",
-          "settings": {
-            "icon": "camion",
-            "title": "Envío seguro con seguimiento",
-            "text": "<p>Hacemos envíos gratis a toda Argentina, con número de seguimiento. Lo recibís en 14 días hábiles como máximo desde la compra, contando fabricación y envío; normalmente llega antes. El seguimiento te llega apenas empieza la producción.</p>"
-          }
-        },
-        "acordeon_3": {
-          "type": "acordeon",
-          "settings": {
-            "icon": "escudo",
-            "title": "Garantía de 90 días",
-            "text": "<p>Tenés 90 días desde que recibís tu pedido para pedir el reembolso total o un cambio. El producto tiene que estar en su estado original. Escribinos desde el formulario de contacto y te explicamos cómo seguir.</p>"
+            "variante": "Pack regalo",
+            "aplica": "clip",
+            "linea": "¡El regalo perfecto! 🎁",
+            "cartel": "El regalo más completo",
+            "colores_no": "Plata esmerilada"
           }
         }
       },
       "block_order": [
-        "linea_1",
-        "linea_2",
-        "linea_3",
-        "linea_4",
-        "catalogo_ori",
-        "edicion_clasico",
-        "edicion_autor",
-        "edicion_pack",
-        "regalo_stickers",
-        "regalo_estuche",
-        "regalo_giftcard",
-        "pago_visa",
-        "pago_mastercard",
-        "pago_amex",
-        "pago_tarjeta_naranja",
-        "pago_cabal",
-        "pago_pagofacil",
-        "testimonio_1",
-        "testimonio_2",
-        "testimonio_3",
-        "acordeon_1",
-        "acordeon_2",
-        "acordeon_3"
+        "ed_clasico",
+        "ed_autor",
+        "ed_pack",
+        "ed_clip",
+        "ed_clip_pack"
       ],
-      "settings": {}
-    },
-    "videos": {
-      "type": "videos-clientes",
-      "blocks": {
-        "video_1": {
-          "type": "video",
-          "settings": {
-            "poster_url": "https://dcdn-us.mitiendanube.com/stores/008/442/578/media/33e0ca2c-chat-344255b39430/webp/480.webp",
-            "anim_url": "https://rovemira-susurros.pages.dev/rov-cliente-1-v1.webp",
-            "alt": "Clienta sellando la primera hoja de un libro"
-          }
-        },
-        "video_2": {
-          "type": "video",
-          "settings": {
-            "poster_url": "https://dcdn-us.mitiendanube.com/stores/008/442/578/media/0ee0755e-chat-14aea097c55f/webp/480.webp",
-            "anim_url": "https://rovemira-susurros.pages.dev/rov-cliente-2-v1.webp",
-            "alt": "Clienta sellando un sticker dorado sobre la tapa de un libro"
-          }
-        },
-        "video_3": {
-          "type": "video",
-          "settings": {
-            "poster_url": "https://dcdn-us.mitiendanube.com/stores/008/442/578/media/e2e2b860-chat-ea846f563f12/webp/480.webp",
-            "anim_url": "https://rovemira-susurros.pages.dev/rov-cliente-3-v1.webp",
-            "alt": "Clienta sellando un sticker entre libros y girasoles"
-          }
-        },
-        "video_4": {
-          "type": "video",
-          "settings": {
-            "poster_url": "https://dcdn-us.mitiendanube.com/stores/008/442/578/media/17f7ff42-chat-7d186b2385aa/webp/480.webp",
-            "anim_url": "https://rovemira-susurros.pages.dev/rov-cliente-4-v1.webp",
-            "alt": "Clienta mostrando un libro con su sello en la primera hoja"
-          }
-        },
-        "video_5": {
-          "type": "video",
-          "settings": {
-            "poster_url": "https://dcdn-us.mitiendanube.com/stores/008/442/578/media/5d49902e-chat-7474eed97acc/webp/480.webp",
-            "anim_url": "https://rovemira-susurros.pages.dev/rov-cliente-5-v1.webp",
-            "alt": "Stickers dorados con el sello en relieve"
-          }
-        }
-      },
-      "block_order": [
-        "video_1",
-        "video_2",
-        "video_3",
-        "video_4",
-        "video_5"
-      ],
-      "settings": {
-        "title": "Amado por miles de lectores"
-      }
-    },
-    "faq": {
-      "type": "faq-verde",
-      "blocks": {
-        "pregunta_1": {
-          "type": "pregunta",
-          "settings": {
-            "icon": "escudo",
-            "question": "¿Daña o arruga las páginas de mis libros?",
-            "answer": "<p>No. El embosador marca la hoja en relieve, sin romperla ni mancharla: no usa tinta. Las primeras veces probalo en un papel borrador.</p>"
-          }
-        },
-        "pregunta_2": {
-          "type": "pregunta",
-          "settings": {
-            "icon": "ojo",
-            "question": "¿Se va a ver bien el dibujo y mi nombre?",
-            "answer": "<p>Sí. Antes de comprar ves la vista previa del sello con tu diseño, tu nombre y la frase que elegiste, y la usamos para fabricarlo.</p>"
-          }
-        },
-        "pregunta_3": {
-          "type": "pregunta",
-          "settings": {
-            "icon": "lapiz",
-            "question": "¿Cómo personalizo mi sello?",
-            "answer": "<p>¡Crear tu sello personalizado es muy fácil! Simplemente elegí el diseño que más te guste, escribí el nombre que quieras incluir (hasta 20 caracteres, con mayúsculas y minúsculas) y hacé clic en «Agregar al carrito». Empezamos a preparar tu sello el siguiente día hábil.</p>"
-          }
-        },
-        "pregunta_4": {
-          "type": "pregunta",
-          "settings": {
-            "icon": "mano",
-            "question": "¿Es difícil de usar? ¿Necesita tinta o recambios?",
-            "answer": "<p>Es muy fácil: ponés la hoja entre las dos caras del sello y presionás. No necesita tinta ni recambios. Presioná con fuerza moderada, guardalo en un lugar seco y limpialo con un paño seco.</p>"
-          }
-        },
-        "pregunta_5": {
-          "type": "pregunta",
-          "settings": {
-            "icon": "capas",
-            "question": "¿Sobre qué materiales puedo usarlo?",
-            "answer": "<p>El embosador está pensado para funcionar mejor con papel de libro estándar, stickers y sobres. También se puede usar en papeles de mayor gramaje, pero no lo recomendamos para cartón ni materiales más gruesos.</p>"
-          }
-        },
-        "pregunta_6": {
-          "type": "pregunta",
-          "settings": {
-            "icon": "diamante",
-            "question": "¿El embosador es de metal?",
-            "answer": "<p>Sí. Es de acero y está hecho para durar toda la vida.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "pregunta_1",
-        "pregunta_2",
-        "pregunta_3",
-        "pregunta_4",
-        "pregunta_5",
-        "pregunta_6"
-      ],
-      "settings": {
-        "title": "Preguntas frecuentes"
-      }
-    },
-    "historia": {
-      "type": "texto-con-imagen",
-      "settings": {
-        "title": "Tu historia, en cada libro",
-        "text": "<p>Ese libro que no pudiste soltar. El que algún día te gustaría que leyeran tus hijos.</p><p>Imaginá abrirlo y ver tu nombre en relieve. Y que, años después, tus hijos o nietos descubran esa huella entre tus páginas.</p><p>Elegí el diseño que te representa y hacé tuya cada nueva historia. <strong>Una biblioteca con tu nombre y recuerdos para compartir.</strong></p>",
-        "image_url": "https://dcdn-us.mitiendanube.com/stores/008/442/578/media/8652487e-chat-6bc4d899cbdc/webp/1024.webp",
-        "anim_url": "https://rovemira-susurros.pages.dev/rov-historia-v1.webp",
-        "image_alt": "Mano sellando la primera hoja de un libro con el embosador",
-        "invert": false
-      }
-    },
-    "beneficios": {
-      "type": "beneficios",
-      "blocks": {
-        "beneficio_1": {
-          "type": "beneficio",
-          "settings": {
-            "icon": "mano",
-            "title": "Hecho a mano",
-            "text": "Lo fabricamos nosotros, uno por uno"
-          }
-        },
-        "beneficio_2": {
-          "type": "beneficio",
-          "settings": {
-            "icon": "pluma",
-            "title": "Pieza única",
-            "text": "Tu diseño y tu nombre, solo para vos"
-          }
-        },
-        "beneficio_3": {
-          "type": "beneficio",
-          "settings": {
-            "icon": "corazon",
-            "title": "Artesanal",
-            "text": "Elaboración cuidada a mano, pieza por pieza"
-          }
-        },
-        "beneficio_4": {
-          "type": "beneficio",
-          "settings": {
-            "icon": "medalla",
-            "title": "Para toda la vida",
-            "text": "Acabado premium que se hereda"
-          }
-        }
-      },
-      "block_order": [
-        "beneficio_1",
-        "beneficio_2",
-        "beneficio_3",
-        "beneficio_4"
-      ],
-      "settings": {
-        "title": "El mejor regalo posible"
-      }
-    },
-    "librerias": {
-      "type": "marquesina-librerias",
-      "blocks": {
-        "nombre_1": {
-          "type": "nombre",
-          "settings": {
-            "name": "Yenny"
-          }
-        },
-        "nombre_2": {
-          "type": "nombre",
-          "settings": {
-            "name": "El Ateneo"
-          }
-        },
-        "nombre_3": {
-          "type": "nombre",
-          "settings": {
-            "name": "Cúspide"
-          }
-        },
-        "nombre_4": {
-          "type": "nombre",
-          "settings": {
-            "name": "Librería Santa Fe"
-          }
-        },
-        "nombre_5": {
-          "type": "nombre",
-          "settings": {
-            "name": "Librería Hernández"
-          }
-        },
-        "nombre_6": {
-          "type": "nombre",
-          "settings": {
-            "name": "SBS"
-          }
-        }
-      },
-      "block_order": [
-        "nombre_1",
-        "nombre_2",
-        "nombre_3",
-        "nombre_4",
-        "nombre_5",
-        "nombre_6"
-      ],
-      "settings": {
-        "aria_label": "Librerías",
-        "speed": 22.6
-      }
-    },
-    "conozco": {
-      "type": "texto-con-imagen",
-      "settings": {
-        "title": "El regalo que dice \"te conozco de verdad\"",
-        "text": "<p>Lo tiene todo y nunca acertás. Regalale un sello con su nombre y cada libro que ama se vuelve suyo, para siempre.</p><p>Y cada vez que lo abra, <strong>se va a acordar de vos</strong>. Un gesto que incluso sus hijos y nietos van a encontrar entre las páginas. <strong>Le regalás algo que se hereda.</strong></p>",
-        "image_url": "https://dcdn-us.mitiendanube.com/stores/008/442/578/media/657999da-chat-e35b59320803/webp/1024.webp",
-        "anim_url": "",
-        "image_alt": "Hoja de libro con el sello «Biblioteca de Emilia Serrano» en relieve, junto al embosador",
-        "invert": true
-      }
-    },
-    "noventa": {
-      "type": "noventa-dias",
-      "settings": {}
-    },
-    "tabla": {
-      "type": "tabla-comparativa",
-      "blocks": {
-        "fila_1": {
-          "type": "fila",
-          "settings": {
-            "text": "Para siempre"
-          }
-        },
-        "fila_2": {
-          "type": "fila",
-          "settings": {
-            "text": "Nombre y diseño"
-          }
-        },
-        "fila_3": {
-          "type": "fila",
-          "settings": {
-            "text": "Relieve, no daña"
-          }
-        },
-        "fila_4": {
-          "type": "fila",
-          "settings": {
-            "text": "Vista previa real"
-          }
-        }
-      },
-      "block_order": [
-        "fila_1",
-        "fila_2",
-        "fila_3",
-        "fila_4"
-      ],
-      "settings": {}
-    },
-    "resenas": {
-      "type": "resenas",
       "settings": {}
     }
   },
   "order": [
-    "main",
-    "videos",
-    "faq",
-    "historia",
-    "beneficios",
-    "librerias",
-    "conozco",
-    "noventa",
-    "tabla",
-    "resenas"
+    "main"
   ]
 }

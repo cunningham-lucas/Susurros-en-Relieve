@@ -121,7 +121,7 @@
 
   /* ----- Videos e imágenes animadas: se piden recién a 300 px de la pantalla. Con «menos movimiento», el video no arranca solo ----- */
   function tarde(root) {
-    var vs = qa('video[data-src], img[data-ex-src]', root);
+    var vs = qa('video[data-src], img[data-ex-src]', root).filter(function (v) { return !v.closest('.ex-d'); }); // las miniaturas de diseños las maneja twp-ficha.js
     if (!vs.length) return;
     if (!('IntersectionObserver' in window)) { vs.forEach(cargar); return; }
     var o = new IntersectionObserver(function (es) {
@@ -130,7 +130,8 @@
     vs.forEach(function (v) { o.observe(v); });
   }
   function cargar(v) {
-    if (v.tagName === 'IMG') { v.src = v.getAttribute('data-ex-src'); v.removeAttribute('data-ex-src'); return; }
+    if (v.tagName === 'IMG') { var u = v.getAttribute('data-ex-src'); if (u) { v.src = u; v.removeAttribute('data-ex-src'); } return; }
+    if (!v.dataset.src) return;
     if (v.dataset.poster) v.poster = v.dataset.poster;
     v.src = v.dataset.src;
     v.removeAttribute('data-src');

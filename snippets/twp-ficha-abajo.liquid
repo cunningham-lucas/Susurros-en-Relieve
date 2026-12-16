@@ -1,0 +1,183 @@
+{% doc %}
+  Secciones de abajo de la ficha, en el orden de cada tipo (bloques code_9id3 y code_be de Tiendanube):
+  descripción con dos acordeones (.ex-sd), franja verde «Por qué lo vas a amar» (.ex-be) y preguntas frecuentes (.ex-sd-faq).
+  Embosador con tu diseño suma el carrusel de clips con video; Gift card empieza con «Cómo funciona».
+  Los textos son los de la tienda en Tiendanube; el plazo dice «14 días corridos» (decisión del 8/12).
+
+  @param {string} tipo - emb, ini, clip, logo o gift
+  @param {number} [ini_max] - Letras del monograma (1 o 2)
+  @param {string} [foto_desc] - Foto de la descripción
+  @param {string} [foto_faq] - Foto de las preguntas
+  @param {product} product - Producto de la ficha
+  @param {section} section - Sección de la ficha (ajustes del video)
+
+  @example
+  {% render 'twp-ficha-abajo', tipo: 'emb', foto_desc: foto_desc, foto_faq: foto_faq, product: product, section: section %}
+{% enddoc %}
+
+{%- liquid
+  assign nom = 'embosador personalizado'
+  if tipo == 'clip'
+    assign nom = product.title | downcase
+  endif
+  capture sd_items
+    echo 'Política de envíos a todo el país::Recibís tu '
+    echo nom
+    echo ' de Susurros en Relieve en 14 días corridos como máximo, contando fabricación y envío. Normalmente llega antes. Hacemos envíos a todo el país, para que todos puedan disfrutar de nuestro producto único. El número de seguimiento se emite apenas comienza la producción, así estás al tanto en cada paso.'
+    echo '||Garantía de 90 días - 100% de reembolso::Si no quedás completamente conforme con tu '
+    echo nom
+    echo ' de Susurros en Relieve, podés devolverlo dentro de los 90 días desde la entrega y recibir un reembolso total o un cambio. Asegurate de que el producto esté en su estado y empaque originales. Escribile a nuestro equipo de atención al cliente desde el formulario de contacto de la web para iniciar la devolución, y te vamos a guiar paso a paso para que todo sea simple.'
+  endcapture
+
+  assign q1 = '¡Crear tu diseño único es muy fácil! Elegí el diseño de tu sello, escribí tu nombre y hacé clic en "Agregar al carrito". Empezamos a fabricar tu sello al siguiente día hábil y lo despachamos apenas está listo.'
+  if tipo == 'ini'
+    if ini_max == 1
+      assign q1 = '¡Es muy fácil! Elegí el diseño, el color y tu inicial en esta página, y mirá la vista previa antes de comprar. Empezamos a fabricar tu sello al siguiente día hábil y lo despachamos apenas está listo.'
+    else
+      assign q1 = '¡Es muy fácil! Elegí el diseño, el color y tus iniciales en esta página, y mirá la vista previa antes de comprar. Empezamos a fabricar tu sello al siguiente día hábil y lo despachamos apenas está listo.'
+    endif
+  elsif tipo == 'logo'
+    assign q1 = '¡Es muy fácil! Después de comprar, mandanos por mail una imagen de tu logo o de tu diseño, legible y de buena calidad; aceptamos cualquier formato. Empezamos a fabricar tu sello al día hábil siguiente de recibir tu imagen y lo despachamos apenas está listo.'
+  endif
+  capture faq_items
+    case tipo
+      when 'clip'
+        echo '¿Cómo armo el diseño de mi clip?::¡Es muy fácil! Elegí el diseño y el color, escribí tu texto (hasta 20 caracteres) y mirá la vista previa antes de comprar. Con esos datos fabricamos tu clip.'
+        echo '||¿Con qué materiales se puede usar el clip?::Puesto en tu embosador, el clip marca hojas de libro, sobres, tarjetas, papeles gruesos y nuestros stickers. No sirve para cartón.'
+        echo '||¿Cuánto tarda en llegar mi clip?::Lo recibís en 14 días corridos como máximo desde la compra, contando fabricación y envío. Normalmente llega antes.'
+        echo '||¿Cómo uso y cuido mi clip para que dure mucho tiempo?::Para usarlo, sacá el clip que tenés puesto en tu embosador y poné el nuevo: se cambia en segundos, sin herramientas. Para que dure, presioná con fuerza moderada, guardalo en un lugar seco y, si se ensucia, limpialo con un paño seco. Las primeras veces, probalo en un papel borrador.'
+        echo '||¿Qué hago si mi clip llega con algún problema?::Si tu clip llega con algún problema, escribile enseguida a nuestro equipo de atención al cliente. Contanos en detalle qué pasó y, si podés, mandanos fotos. Vamos a resolverlo con vos, ya sea enviándote un reemplazo o haciéndote un reembolso según nuestra política de devolución de 90 días.'
+      when 'gift'
+        echo '¿Dónde recibo mi tarjeta de regalo digital?::Te enviaremos tu Gift Card al correo electrónico que ingreses al finalizar la compra, dentro de las 24 horas. Podrás compartirla con quien quieras.'
+        echo '||¿Cómo puedo personalizar mi sello en relieve?::¡Crear tu sello personalizado es muy fácil! Elegí el diseño que más te guste, escribí el nombre que quieras incluir y hacé clic en «Agregar al carrito». Nos encargaremos de preparar tu sello y dejarlo listo para su envío.'
+        echo '||¿En qué materiales puedo utilizar mi sello?::Nuestro sello funciona mejor sobre papel de libros, stickers y sobres. También podés utilizarlo sobre papeles de mayor gramaje, aunque no recomendamos usarlo sobre cartón u otros materiales demasiado gruesos.'
+        echo '||¿Cuánto tarda en llegar mi sello personalizado?::Tu sello llega en 14 días corridos como máximo desde la compra, contando fabricación y envío. Normalmente llega antes.'
+        echo '||¿Cómo debo usar y cuidar mi sello?::Para prolongar la vida útil de tu sello, utilizalo sobre papeles de grosor adecuado, evitá aplicar demasiada fuerza y guardalo en un lugar limpio y seco. Si se ensucia, limpialo suavemente con un paño seco. Antes de usarlo por primera vez, te recomendamos probarlo sobre una hoja de descarte para eliminar posibles residuos de fabricación.'
+        echo '||¿Qué hago si mi sello llega con algún problema?::Si tu sello presenta algún inconveniente al recibirlo, comunicate con nosotros lo antes posible. Contanos qué sucedió y, si es posible, envianos fotos del problema. Vamos a ayudarte a encontrar una solución, ya sea mediante un reemplazo o un reembolso, según nuestra política de devoluciones de 90 días.'
+      else
+        echo '¿Cómo envío mi diseño personalizado para el embosador?::'
+        echo q1
+        echo '||¿Con qué materiales se puede usar el embosador?::El embosador está pensado para funcionar mejor con papel de libro estándar, stickers y sobres. También se puede usar en papeles de mayor gramaje, pero no lo recomendamos para cartón ni materiales más gruesos.'
+        echo '||¿Cuánto tarda en llegar mi embosador personalizado?::Lo recibís en 14 días corridos como máximo desde la compra, contando fabricación y envío. Normalmente llega antes.'
+        echo '||¿Cómo uso y cuido mi embosador para que dure mucho tiempo?::Para que tu embosador dure, usalo en papel del grosor adecuado, no hagas fuerza de más y guardalo en un lugar seco y limpio. Si se ensucia, pasale suavemente un paño seco por las superficies. Las primeras veces, probalo en papel borrador para quitar cualquier residuo de fabricación.'
+        echo '||¿Qué hago si mi embosador llega con algún problema?::Si tu embosador llega con algún problema, escribile enseguida a nuestro equipo de atención al cliente. Contanos en detalle qué pasó y, si podés, mandanos fotos. Vamos a resolverlo con vos, ya sea enviándote un reemplazo o haciéndote un reembolso según nuestra política de devolución de 90 días.'
+    endcase
+  endcapture
+
+  if tipo == 'logo'
+    assign amar = 'Hecho para vos::Tu logo o tu diseño, tal cual.||Clips intercambiables::Un embosador, todos los diseños que quieras.||Cuida las hojas::Marca el papel sin romperlo.||Calidad profesional::Pensado para durar toda la vida.' | split: '||'
+  else
+    assign amar = 'Hecho para vos::Tu nombre y tu diseño, en cada libro.||Sin tinta::Un relieve limpio que no mancha.||Cuida las hojas::Marca el papel sin romperlo.||Calidad profesional::Pensado para durar toda la vida.' | split: '||'
+  endif
+-%}
+
+{%- capture descripcion -%}
+  <section class="ex-sd{% if foto_desc == blank %} ex-sd-1{% endif %}" aria-labelledby="ex-sd-t">
+    <div>
+      <div class="ex-sd-tit">
+        <svg class="ex-ic" width="35" height="35" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6.5c3-1.5 6.5-1.5 10 .5 3.5-2 7-2 10-.5v12c-3-1.5-6.5-1.5-10 .5-3.5-2-7-2-10-.5zM12 7v12"/></svg>
+        <h2 id="ex-sd-t">Transformá cada libro de tu colección en un recuerdo personalizado.</h2>
+      </div>
+      <p>Sentí el toque cálido y nostálgico de la elegancia vintage: con cada presión, tu firma personal queda grabada en el corazón de tu colección más querida. Convertí tu biblioteca en un tesoro hecho a medida, donde cada página susurra tu nombre y te une para siempre a tus historias favoritas.</p>
+      {%- if foto_desc != blank -%}
+        <div class="ex-sd-foto ex-sd-m"><img data-ex-src="{{ foto_desc | escape }}" alt="" loading="lazy" decoding="async"></div>
+      {%- endif -%}
+      <hr>
+      {%- render 'twp-acordeon', items: sd_items, id: 'd' -%}
+    </div>
+    {%- if foto_desc != blank -%}
+      <div class="ex-sd-foto ex-sd-e"><img data-ex-src="{{ foto_desc | escape }}" alt="" loading="lazy" decoding="async"></div>
+    {%- endif -%}
+  </section>
+{%- endcapture -%}
+
+{%- capture franja -%}
+  <section class="ex-be" aria-label="Por qué lo vas a amar">
+    <ul>
+      {%- for a in amar -%}
+        {%- assign par = a | split: '::' -%}
+        <li>
+          {%- case forloop.index -%}
+            {%- when 1 -%}
+              <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 84C30 70 13 55 13 37 13 25 22 16 33 16c8 0 13 4 17 11 4-7 9-11 17-11 11 0 20 9 20 21 0 18-17 33-37 47z"/><path d="M58 30c6-3 13 0 15 7" stroke-width="2"/></svg>
+            {%- when 2 -%}
+              <svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#fff" stroke="none" d="M48 14c4 0 5 9 7 13 3 5 9-4 13-1 4 4-5 9-2 13 2 4 11-1 13 3 2 5-9 6-8 11 1 4 13 4 12 9-1 6-12 0-14 4-2 5 6 12 2 16-5 4-9-6-14-5-4 1-3 14-8 14s-5-12-9-14c-5-2-10 9-15 5-4-4 5-11 2-16-2-4-13 2-15-3-1-6 11-6 11-10 0-5-12-6-10-11 2-5 12 2 14-2 2-5-6-12-2-16 4-3 9 5 13 2 4-4 3-16 8-16z"/><circle cx="20" cy="24" r="4" fill="#fff" stroke="none"/><circle cx="84" cy="80" r="5" fill="#fff" stroke="none"/><circle cx="16" cy="70" r="3" fill="#fff" stroke="none"/></svg>
+            {%- when 3 -%}
+              <svg viewBox="0 0 100 100" aria-hidden="true"><rect x="18" y="64" width="64" height="12" rx="2"/><rect x="22" y="52" width="58" height="12" rx="2"/><rect x="16" y="40" width="62" height="12" rx="2"/><rect x="24" y="28" width="56" height="12" rx="2"/><path d="M30 64v12M70 52v12M28 40v12M66 28v12" stroke-width="2"/></svg>
+            {%- else -%}
+              <svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#fff" stroke="none" d="M50 16c3 20 9 27 26 30-17 3-23 10-26 32-3-22-9-29-26-32 17-3 23-10 26-30z"/><path fill="#fff" stroke="none" d="M25 18c1 8 4 11 11 12-7 1-10 4-11 13-1-9-4-12-11-13 7-1 10-4 11-12zM78 12c1 6 3 8 8 9-5 1-7 3-8 9-1-6-3-8-8-9 5-1 7-3 8-9z"/></svg>
+          {%- endcase -%}
+          <h3>{{ par[0] }}</h3>
+          <p>{{ par[1] }}</p>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </section>
+{%- endcapture -%}
+
+<div id="ex-abajo">
+  {%- if tipo == 'gift' -%}
+    <section class="ex-band ex-como">
+      <div class="ex-gico"><svg class="ex-ic" width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="1"/><path d="M12 8v13M3 12h18M12 8C10 4 6 4 6 6.5S10 8 12 8zm0 0c2-4 6-4 6-1.5S14 8 12 8z"/></svg></div>
+      <h2>Cómo funciona</h2>
+      <div class="ex-b3">
+        <div><svg class="ex-ic" width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l-1.4 13H5.4z"/><path d="M8.5 7a3.5 3.5 0 0 1 7 0"/></svg><b>1. Elegí tu Gift Card</b><span>Seleccioná el monto que querés regalar.</span></div>
+        <div><svg class="ex-ic" width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3"/><path d="M7 14h10v7H7z"/></svg><b>2. Enviá tu regalo</b><span>Recibila por email, lista para sorprender.</span></div>
+        <div><svg class="ex-ic" width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/></svg><b>3. ¡Que lo personalice!</b><span>Podrá elegir su diseño, color y nombre usando el código.</span></div>
+      </div>
+    </section>
+  {%- endif -%}
+
+  {{ descripcion }}
+
+  {%- if tipo == 'logo' -%}
+    {%- assign clips = collections.clips.products -%}
+    {%- if clips.size > 0 -%}
+      <section class="ex-kcar">
+        {%- if section.settings.logo_video_url != blank -%}
+          <div class="ex-kv">
+            <video class="ex-kvid" muted loop playsinline preload="none" width="720" height="720" data-poster="{{ section.settings.logo_video_poster | escape }}" data-src="{{ section.settings.logo_video_url | escape }}" aria-label="El embosador marcando un relieve"></video>
+        {%- endif -%}
+        <div>
+          <h2>Un embosador, más de 200 diseños intercambiables</h2>
+          <div class="ex-k5" data-twp-car>
+            {%- for p in clips limit: 5 -%}
+              {%- liquid
+                assign v = p.variants.first
+                capture foto
+                  render 'twp-foto-producto', handle: p.handle, w: 480
+                endcapture
+                assign foto = foto | strip
+              -%}
+              <article class="ex-kc">
+                {%- render 'rov-img', image: p.featured_image, url: foto, alt: p.title, width: 480, height: 480, sizes: '272px' -%}
+                <h3>{{ p.title }}</h3>
+                <div>
+                  <span class="ex-kp">{% render 'plata', cents: v.price %}</span>
+                  {%- if v.compare_at_price > v.price -%}<span class="ex-kpc">{% render 'plata', cents: v.compare_at_price %}</span>{%- endif -%}
+                </div>
+                <a class="ex-vd" href="{{ p.url }}">Ver más<span class="rov-sr">: {{ p.title }}</span></a>
+              </article>
+            {%- endfor -%}
+          </div>
+        </div>
+        {%- if section.settings.logo_video_url != blank -%}</div>{%- endif -%}
+      </section>
+    {%- endif -%}
+  {%- endif -%}
+
+  {{ franja }}
+
+  <section class="ex-sd ex-sd-faq{% if foto_faq == blank %} ex-sd-1{% endif %}" aria-labelledby="ex-faq-t">
+    {%- if foto_faq != blank -%}
+      <div class="ex-sd-foto"><img src="{{ foto_faq | escape }}" alt="" loading="lazy" decoding="async"></div>
+    {%- endif -%}
+    <div>
+      <div class="ex-sd-tit">
+        <svg class="ex-ic" width="35" height="35" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.1 1.6 2.6-.4 1 2.4 2.4 1-.4 2.6 1.6 2.1-1.6 2.1.4 2.6-2.4 1-1 2.4-2.6-.4-2.1 1.6-2.1-1.6-2.6.4-1-2.4-2.4-1 .4-2.6L2.8 12l1.6-2.1-.4-2.6 2.4-1 1-2.4 2.6.4z"/><path d="M9.8 9.6a2.3 2.3 0 1 1 3.2 2.1c-.6.3-1 .8-1 1.5v.4M12 16.3v.1"/></svg>
+        <h2 id="ex-faq-t">Preguntas frecuentes</h2>
+      </div>
+      {%- render 'twp-acordeon', items: faq_items, id: 'f' -%}
+    </div>
+  </section>
+</div>

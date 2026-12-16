@@ -1,0 +1,67 @@
+{% doc %}
+  Datos fijos de cada ficha que dependen del producto: catálogo de diseños y fotos de las secciones «descripción» y «preguntas».
+  Único lugar de estas tablas (en Tiendanube: FICHAS de code_w7sa y CAT de code_9id3). Devuelve «CATÁLOGO|foto descripción|foto preguntas».
+
+  @param {string} handle - Handle del producto
+  @param {string} tipo - Tipo de ficha: emb, ini, clip, logo, gift o stk
+
+  @example
+  {% capture datos %}{% render 'twp-ficha-datos', handle: product.handle, tipo: tipo %}{% endcapture %}
+{% enddoc %}
+
+{%- liquid
+  assign m = 'https://dcdn-us.mitiendanube.com/stores/008/442/578/media/'
+  assign w = '/source.webp'
+  assign cat = ''
+  assign f1 = '3026bfe2-1'
+  assign f2 = '7c90ac13-originales-preguntas-embosador'
+  if tipo == 'clip'
+    assign f1 = 'c8e5c4fd-originales-descripcion-clip'
+    assign f2 = 'e3c0a717-originales-preguntas-clip'
+  endif
+  case handle
+    when 'sello-personalizado', 'clip-personalizado'
+      assign cat = 'ORI'
+    when 'embosador-gatos'
+      assign cat = 'GAT'
+      assign f1 = 'a937ab46-gatos-seccion-1'
+      assign f2 = '1a0f053a-gatos-seccion-2'
+    when 'embosador-perros'
+      assign cat = 'PER'
+      assign f1 = 'bc079e4f-perros-seccion-1'
+      assign f2 = '9d17c4cf-perros-seccion-2'
+    when 'embosador-mitologia'
+      assign cat = 'MIT'
+      assign f1 = 'b720999f-clip-mitologia-3'
+      assign f2 = 'c227765e-mitologia-seccion-2'
+    when 'embosador-zodiaco'
+      assign cat = 'ZOD'
+      assign f1 = '477564ea-zodiaco-seccion-1'
+      assign f2 = '758989ed-zodiaco-seccion-2'
+    when 'embosador-fe'
+      assign cat = 'FE'
+      assign f1 = '994a5b03-fe-seccion-1'
+      assign f2 = '7d8d0061-fe-seccion-2'
+    when 'embosador-san-valentin'
+      assign cat = 'SVA'
+      assign f1 = 'c8e5c4fd-originales-descripcion-clip'
+      assign f2 = 'e3c0a717-originales-preguntas-clip'
+    when 'embosador-otono'
+      assign cat = 'OTO'
+      assign f1 = 'ffd12e2b-otono-seccion-1'
+      assign f2 = 'cb7eb3e3-otono-seccion-2'
+    when 'clip-zodiaco'
+      assign cat = 'ZOD'
+    when 'clip-romance'
+      assign cat = 'SVA'
+    when 'clip-otono'
+      assign cat = 'OTO'
+    when 'clip-mitologia'
+      assign cat = 'MIT'
+  endcase
+  if tipo == 'ini'
+    assign cat = 'MONO'
+    assign f2 = '02a87939-iniciales-3'
+  endif
+-%}
+{{- cat }}|{% if tipo == 'ini' %}{{ m }}0995e1ba-iniciales-seccion-1/source.gif{% else %}{{ m }}{{ f1 }}{{ w }}{% endif %}|{{ m }}{{ f2 }}{{ w -}}
