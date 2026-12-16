@@ -28,6 +28,9 @@
           "border_color": "#16423C"
         }
       }
-    }
+    },
+    "transfer_checkout_url": "/discount/TRANSFERENCIA?redirect=/checkout",
+    "warranty_product": "garantia-de-por-vida",
+    "upsell_product": "stickers-dorados-pack-de-100"
   }
 }
