@@ -1,5 +1,33 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "current": {
-    "main_product": "embosador-personalizado"
+    "main_product": "embosador-personalizado",
+    "sections": {
+      "cart-drawer": {
+        "type": "cart-drawer",
+        "settings": {}
+      }
+    },
+    "content_for_index": [],
+    "blocks": {
+      "9650329421321441341": {
+        "type": "shopify://apps/bank-transfer-discount-pro/blocks/bank_transfer/01a0b00b-900b-7139-b78f-7e4565f52250",
+        "disabled": false,
+        "settings": {
+          "title": "10% off con transferencia",
+          "bg_color": "#16423C",
+          "text_color": "#ffffff",
+          "border_color": "#16423C"
+        }
+      }
+    }
   }
 }
