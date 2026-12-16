@@ -6,8 +6,8 @@
 {% endcomment %}
 
 {%- liquid
-  assign menu = linklists[section.settings.menu]
-  if menu.links.size == 0
+  assign menu = section.settings.menu
+  if menu == blank or menu.links.size == 0
     assign menu = linklists['main-menu']
   endif
   capture respaldo
@@ -38,7 +38,6 @@
       {%- endif -%}
     {%- endfor -%}
   {%- else -%}
-    {%- assign abierto = false -%}
     {%- for linea in respaldo -%}
       {%- liquid
         assign l = linea | strip

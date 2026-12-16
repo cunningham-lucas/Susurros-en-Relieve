@@ -5,7 +5,10 @@
 {% endcomment %}
 
 {%- liquid
-  assign menu = linklists[section.settings.menu]
+  assign menu = section.settings.menu
+  if menu == blank or menu.links.size == 0
+    assign menu = linklists['footer']
+  endif
   assign con_hijos = false
   for link in menu.links
     if link.links.size > 0

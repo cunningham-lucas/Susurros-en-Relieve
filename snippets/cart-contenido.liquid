@@ -309,18 +309,6 @@
             {%- if e1 > 0 -%}
               {%- render 'rov-img', image: settings.gift_1_image, url: settings.gift_1_image_url, alt: '', width: 46, height: 46, sizes: '46px' -%}
             {%- endif -%}
-      {%- comment -%} Clips sin embosador en el carrito: su regalo son los stickers (el estuche va con los embosadores) {%- endcomment -%}
-      {%- if e == 0 and cl > 0 and settings.gift_1_name != blank -%}
-        <div class="rc-reg">
-          <div class="rc-reg-f" aria-hidden="true">
-            {%- render 'rov-img', image: settings.gift_1_image, url: settings.gift_1_image_url, alt: '', width: 46, height: 46, sizes: '46px' -%}
-          </div>
-          <div>
-            <span class="rc-reg-t">{{ settings.cart_gifts_title }}</span>
-            <span class="rc-reg-n">{{ settings.gift_1_name }}</span>
-          </div>
-        </div>
-      {%- endif -%}
             {%- render 'rov-img', image: settings.gift_2_image, url: settings.gift_2_image_url, alt: '', width: 46, height: 46, sizes: '46px' -%}
           </div>
           <div>
@@ -332,6 +320,19 @@
               {%- endif -%}
               {{- settings.gift_2_name -}}
             </span>
+          </div>
+        </div>
+      {%- endif -%}
+
+      {%- comment -%} Clips sin embosador en el carrito: su regalo son los stickers (el estuche va con los embosadores) {%- endcomment -%}
+      {%- if e == 0 and cl > 0 and settings.gift_1_name != blank -%}
+        <div class="rc-reg">
+          <div class="rc-reg-f" aria-hidden="true">
+            {%- render 'rov-img', image: settings.gift_1_image, url: settings.gift_1_image_url, alt: '', width: 46, height: 46, sizes: '46px' -%}
+          </div>
+          <div>
+            <span class="rc-reg-t">{{ settings.cart_gifts_title }}</span>
+            <span class="rc-reg-n">{{ settings.gift_1_name }}</span>
           </div>
         </div>
       {%- endif -%}

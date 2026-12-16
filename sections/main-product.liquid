@@ -97,14 +97,13 @@
   endif
 
   # Variantes de referencia para los renglones del Pack regalo
-  assign v_pack = nil
   assign v_base = nil
   assign pack_t = settings.pack_variant_title | downcase | strip
   assign autor_t = settings.author_variant_title | downcase | strip
   for v in product.variants
     assign vt = v.title | downcase | strip
     if vt == pack_t
-      assign v_pack = v
+      continue
     elsif familia == 'embosador' and vt == autor_t
       assign v_base = v
     elsif familia == 'clip' and v_base == nil
