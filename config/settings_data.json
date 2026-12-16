@@ -10,6 +10,11 @@
 {
   "current": {
     "main_product": "embosador-personalizado",
+    "transfer_discount_percent": 0,
+    "installments": 3,
+    "show_transfer_button": false,
+    "warranty_product": "garantia-de-por-vida",
+    "upsell_product": "stickers-dorados-pack-de-100",
     "sections": {
       "cart-drawer": {
         "type": "cart-drawer",
@@ -18,21 +23,11 @@
     },
     "content_for_index": [],
     "blocks": {
-      "9650329421321441341": {
-        "type": "shopify://apps/bank-transfer-discount-pro/blocks/bank_transfer/01a0b00b-900b-7139-b78f-7e4565f52250",
-        "disabled": true,
-        "settings": {
-          "title": "10% off con transferencia",
-          "bg_color": "#16423C",
-          "text_color": "#ffffff",
-          "border_color": "#16423C"
-        }
+      "14060646107696862457": {
+        "type": "shopify://apps/judge-me-reviews/blocks/judgeme_core/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+        "disabled": false,
+        "settings": {}
       }
-    },
-    "warranty_product": "garantia-de-por-vida",
-    "upsell_product": "stickers-dorados-pack-de-100",
-    "transfer_discount_percent": 0,
-    "show_transfer_button": false,
-    "installments": 3
+    }
   }
 }
