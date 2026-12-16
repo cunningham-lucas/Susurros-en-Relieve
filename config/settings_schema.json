@@ -33,6 +33,18 @@
         "default": 80
       },
       {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Ícono de la pestaña (favicon)",
+        "info": "Cuadrado, 180 px o más."
+      },
+      {
+        "type": "text",
+        "id": "favicon_url",
+        "label": "Ícono de la pestaña: dirección de respaldo",
+        "default": "https://dcdn-us.mitiendanube.com/stores/008/442/578/themes/common/logo-1932413795766318930-1795654844-015adbc96109e61294249dfd9a5f648c1795654844.ico"
+      },
+      {
         "type": "color",
         "id": "color_brand",
         "label": "Verde de marca",

@@ -1,7 +1,7 @@
 {% comment %}
   Categoría. «embosadores» y «clips» llevan la cabecera verde con borde rasgado (bloque code_cab de Tiendanube) y sus tarjetas propias;
   cualquier otra colección (y «Todos los productos») sale con título y la grilla general.
-  El orden de las tarjetas es el de la colección (ordenarla a mano en el admin como estaba en Tiendanube).
+  En «embosadores» el orden de las tarjetas es el de The Whispering Pages (ajuste «Orden») y no sale el de inicial única (ajuste «No mostrar»).
 {% endcomment %}
 
 {%- liquid
@@ -11,6 +11,8 @@
   elsif collection.handle == 'clips'
     assign estilo = 'clip'
   endif
+  assign orden = section.settings.embossers_order | remove: ' ' | split: ','
+  assign ocultos = section.settings.embossers_hidden | remove: ' ' | split: ','
 -%}
 
 {%- if estilo != '' -%}
@@ -86,11 +88,31 @@
   <div class="twp-lista twp-lista--{{ estilo | default: 'gen' }}" id="twp-lista">
     {%- if collection.products.size > 0 -%}
       <ul class="twp-grilla">
+        {%- if estilo == 'emb' -%}
+          {%- comment -%} Orden de The Whispering Pages (ajuste «Orden»); después los que no figuran; los de «No mostrar» no salen {%- endcomment -%}
+          {%- for oh in orden -%}
+            {%- for product in collection.products -%}
+              {%- if product.handle == oh -%}
+          {%- assign eager = false -%}
+          {%- if forloop.index <= 4 -%}{%- assign eager = true -%}{%- endif -%}
+          {%- render 'twp-card', product: product, estilo: estilo, eager: eager -%}
+                      {%- endif -%}
+            {%- endfor -%}
+          {%- endfor -%}
+          {%- for product in collection.products -%}
+            {%- unless orden contains product.handle or ocultos contains product.handle -%}
+          {%- assign eager = false -%}
+          {%- if forloop.index <= 4 -%}{%- assign eager = true -%}{%- endif -%}
+          {%- render 'twp-card', product: product, estilo: estilo, eager: eager -%}
+                    {%- endunless -%}
+          {%- endfor -%}
+        {%- else -%}
         {%- for product in collection.products -%}
           {%- assign eager = false -%}
           {%- if forloop.index <= 4 -%}{%- assign eager = true -%}{%- endif -%}
           {%- render 'twp-card', product: product, estilo: estilo, eager: eager -%}
         {%- endfor -%}
+        {%- endif -%}
       </ul>
       {%- if paginate.pages > 1 -%}
         <nav class="twp-pag" aria-label="Páginas">{{ paginate | default_pagination }}</nav>
@@ -105,6 +127,18 @@
 {
   "name": "Categoría",
   "settings": [
+    {
+      "type": "textarea",
+      "id": "embossers_order",
+      "label": "Embosadores: orden de las tarjetas (handles separados por coma)",
+      "default": "sello-personalizado, embosador-de-iniciales, embosador-mitologia, embosador-zodiaco, embosador-fe, embosador-gatos, embosador-perros, embosador-otono, embosador-san-valentin, embosador-con-tu-diseno"
+    },
+    {
+      "type": "text",
+      "id": "embossers_hidden",
+      "label": "Embosadores: no mostrar en la grilla (handles separados por coma)",
+      "default": "embosador-de-inicial-unica"
+    },
     { "type": "header", "content": "Cabecera de Embosadores" },
     { "type": "text", "id": "emb_eyebrow", "label": "Antetítulo", "default": "Miles de lectores, miles de historias" },
     { "type": "text", "id": "emb_title", "label": "Título", "default": "Elegí entre más de 200 diseños" },
