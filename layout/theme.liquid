@@ -4,6 +4,15 @@
     {% # Título, descripción y datos para compartir %}
     {% render 'meta-tags' %}
 
+    {% # Ícono de la pestaña: imagen elegida en Configuración del tema > Marca; si no hay, la dirección de respaldo %}
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 96, height: 96 }}">
+      <link rel="apple-touch-icon" href="{{ settings.favicon | image_url: width: 180, height: 180 }}">
+    {%- elsif settings.favicon_url != blank -%}
+      <link rel="icon" href="{{ settings.favicon_url }}">
+      <link rel="apple-touch-icon" href="{{ settings.favicon_url }}">
+    {%- endif -%}
+
     {% # Tipografías alojadas en el tema y colores de marca %}
     {% render 'fuentes' %}
 
