@@ -1,0 +1,51 @@
+{% comment %}
+  Reseñas sobre verde (#16423C): tres tarjetas con foto 1:1, estrellas, cita y firma «Nombre - Compra verificada».
+  El título se ve solo en computadora (como en el lienzo); en celular es un carrusel con puntos.
+  Las reseñas son bloques del tema: no llevan fecha ni etiqueta de origen.
+{% endcomment %}
+
+{%- if section.blocks.size > 0 -%}
+  <section class="twp-res">
+    {%- if section.settings.title != blank -%}
+      <h2 class="ex-res-t">{{ section.settings.title }}</h2>
+    {%- endif -%}
+    <div class="twp-res__car" data-twp-car>
+      {%- for block in section.blocks -%}
+        <article class="twp-rt" {{ block.shopify_attributes }}>
+          {%- if block.settings.image != blank or block.settings.image_url != blank -%}
+            <div class="twp-rt__foto">
+              {%- render 'rov-img', image: block.settings.image, url: block.settings.image_url, alt: block.settings.author, width: 540, height: 540, sizes: '(min-width: 768px) 360px, 326px' -%}
+            </div>
+          {%- endif -%}
+          {%- render 'twp-estrellas', n: block.settings.stars -%}
+          <p class="twp-rt__tx">“{{ block.settings.text }}”</p>
+          <p class="twp-rt__n">{{ block.settings.author }}{% if section.settings.suffix != blank %} - {{ section.settings.suffix }}{% endif %}</p>
+        </article>
+      {%- endfor -%}
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Inicio: reseñas (verde)",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Título (solo en computadora)", "default": "Lo que dicen nuestros lectores" },
+    { "type": "text", "id": "suffix", "label": "Texto después del nombre", "default": "Compra verificada" }
+  ],
+  "blocks": [
+    {
+      "type": "resena",
+      "name": "Reseña",
+      "settings": [
+        { "type": "text", "id": "author", "label": "Nombre", "default": "Nombre A." },
+        { "type": "range", "id": "stars", "label": "Estrellas", "min": 1, "max": 5, "step": 1, "default": 5 },
+        { "type": "textarea", "id": "text", "label": "Texto" },
+        { "type": "image_picker", "id": "image", "label": "Foto (1:1)" },
+        { "type": "text", "id": "image_url", "label": "Foto: dirección externa de respaldo" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Inicio: reseñas (verde)" }]
+}
+{% endschema %}

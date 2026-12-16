@@ -1,0 +1,57 @@
+{% doc %}
+  Dirección de la primera foto de un producto alojada en Tiendanube, para cuando el producto todavía no tiene fotos en Shopify
+  (respaldo; ver docs/PENDIENTES.md). Devuelve la dirección completa o nada. Único lugar de esta tabla.
+
+  @param {string} handle - Handle del producto
+  @param {number} [w] - Ancho: 480 o 1024 (por defecto 1024)
+
+  @example
+  {% capture foto %}{% render 'twp-foto-producto', handle: product.handle %}{% endcapture %}
+{% enddoc %}
+
+{%- liquid
+  assign n = ''
+  case handle
+    when 'sello-personalizado'
+      assign n = 'embosador-personalizado-f7a37a5c8b283fca6f17954470485122'
+    when 'embosador-gatos'
+      assign n = 'embosador-gatos-20dafb413c2f4d241717954530209148'
+    when 'embosador-perros'
+      assign n = 'embosador-perros-f99805a01cb0c0ceac17954473564755'
+    when 'embosador-mitologia'
+      assign n = 'embosador-mitologia-877b53d66fe111922217954473120388'
+    when 'embosador-zodiaco'
+      assign n = 'embosador-zodiaco-d6abe2c2112e2fb40e17954473995780'
+    when 'embosador-fe'
+      assign n = 'embosador-fe-a755ef4ad67e58e66517954539870694'
+    when 'embosador-san-valentin'
+      assign n = 'embosador-san-valentin-fc5e78432128d5e1a417954472267896'
+    when 'embosador-otono'
+      assign n = 'embosador-otono-47f563166c807419f917954472683656'
+    when 'embosador-de-iniciales'
+      assign n = 'embosador-de-iniciales-7399e6d2dc79af456c17954471099783'
+    when 'embosador-de-inicial-unica'
+      assign n = 'embosador-de-inicial-unica-3224ab9a8e64d66d6b17954471871119'
+    when 'embosador-con-tu-diseno'
+      assign n = '1-embosador-con-tu-diseno-fc38e2cefcd0bc7c2b17955741410627'
+    when 'clip-personalizado'
+      assign n = 'source-7f47eb16068dd9141f17950299182812'
+    when 'clip-zodiaco'
+      assign n = 'clips-zodiacos-358c4e797437bbbbb717954439679243'
+    when 'clip-romance'
+      assign n = 'source-fc125383ee10270f1117950332445780'
+    when 'clip-otono'
+      assign n = 'source-1e6e4fc919b71a5bcb17950332114330'
+    when 'clip-mitologia'
+      assign n = 'source-20b4e1b23afc2d8e3e17950331910007'
+    when 'stickers-pack-de-100'
+      assign n = '1-bokstampel-stickers-e51cad07f366f3def717960645945414'
+    when 'gift-card-embosador'
+      assign n = 'gift-card-961e7036edf1ed686117954438860928'
+  endcase
+  assign sufijo = '-1024-1024.webp'
+  if w == 480
+    assign sufijo = '-480-0.webp'
+  endif
+-%}
+{%- if n != '' -%}https://dcdn-us.mitiendanube.com/stores/008/442/578/products/{{ n }}{{ sufijo }}{%- endif -%}

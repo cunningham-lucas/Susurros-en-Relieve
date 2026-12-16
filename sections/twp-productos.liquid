@@ -1,0 +1,60 @@
+{% comment %}
+  Las dos tarjetas de producto del inicio (Embosador personalizado y Clip personalizado): foto 1:1, nombre, bajada, precio y
+  tachado de la primera variante, y botón «Ver más». En celular, carrusel de tarjetas de 272 px con puntos.
+  Sin producto elegido en el bloque, se busca por el handle de respaldo.
+{% endcomment %}
+
+<section class="twp-prod">
+  <div class="twp-prod__car" data-twp-car>
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign p = block.settings.product
+        if p == blank and block.settings.handle != blank
+          assign p = all_products[block.settings.handle]
+        endif
+        if p == blank or p.handle == blank
+          continue
+        endif
+        assign v = p.variants.first
+        capture respaldo
+          render 'twp-foto-producto', handle: p.handle
+        endcapture
+        assign respaldo = respaldo | strip
+      -%}
+      <article class="twp-pc" {{ block.shopify_attributes }}>
+        <a class="twp-pc__img" href="{{ p.url }}" tabindex="-1" aria-hidden="true">
+          {%- render 'rov-img', image: p.featured_image, url: respaldo, alt: '', width: 1024, height: 1024, sizes: '(min-width: 768px) 530px, 272px' -%}
+        </a>
+        <h3><a href="{{ p.url }}">{{ p.title }}</a></h3>
+        {%- if block.settings.text != blank -%}<p class="twp-pc__baj">{{ block.settings.text }}</p>{%- endif -%}
+        <p class="twp-pc__precio">
+          <b>{% render 'plata', cents: v.price %}</b>
+          {%- if v.compare_at_price > v.price -%}
+            <s><span class="rov-sr">Antes: </span>{% render 'plata', cents: v.compare_at_price %}</s>
+          {%- endif -%}
+        </p>
+        <a class="ex-ver" href="{{ p.url }}">{{ section.settings.button }}<span class="rov-sr">: {{ p.title }}</span></a>
+      </article>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Inicio: productos",
+  "settings": [{ "type": "text", "id": "button", "label": "Botón", "default": "Ver más" }],
+  "blocks": [
+    {
+      "type": "producto",
+      "name": "Producto",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Producto" },
+        { "type": "text", "id": "handle", "label": "Handle de respaldo", "info": "Se usa si no hay un producto elegido arriba." },
+        { "type": "text", "id": "text", "label": "Bajada" }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [{ "name": "Inicio: productos" }]
+}
+{% endschema %}

@@ -1,15 +1,30 @@
 {% comment %}
-  Encabezado: marca al centro y carrito a la derecha. Sin menú: la tienda es la landing, la ficha y el carrito.
-  El ícono abre el carrito lateral (theme.js); sin JavaScript lleva a la página del carrito.
+  Encabezado tipo TWP (lienzo): fondo #FEFDF8, 110 px de alto, fijo arriba al deslizar.
+  Computadora: logo a la izquierda, menú al lado (Tienda ▾, Nosotros, Ayuda ▾, Seguí tu pedido; los desplegables se abren con clic),
+  buscador y carrito a la derecha. Celular: grilla 44 / 1fr / 44 con menú, logo y carrito; el buscador va dentro del panel del menú.
+  El menú sale de «main-menu» (Contenido > Menús); si no existe, usa el menú fijo de snippets/twp-menu.liquid.
+  El ícono del carrito abre el carrito lateral (theme.js); sin JavaScript lleva a la página del carrito.
 {% endcomment %}
 
-<header class="ser-header">
-  <div class="ser-header__in">
-    <a class="ser-header__logo" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }}">
+{%- liquid
+  capture lineas
+    render 'twp-menu', menu: 'principal'
+  endcapture
+  assign lineas = lineas | strip | newline_to_br | split: '<br />'
+-%}
+
+<header class="twp-head" data-twp-head>
+  <div class="twp-head__in">
+    <button type="button" class="twp-head__ic twp-head__menu" aria-label="Abrir el menú" aria-controls="twp-panel" data-twp-menu-open>
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+
+    <a class="twp-logo" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }}">
       {%- if settings.logo != blank -%}
         <img
-          src="{{ settings.logo | image_url: width: 420 }}"
-          srcset="{{ settings.logo | image_url: width: 210 }} 1x, {{ settings.logo | image_url: width: 420 }} 2x"
+          src="{{ settings.logo | image_url: width: 480 }}"
+          srcset="{{ settings.logo | image_url: width: 240 }} 240w, {{ settings.logo | image_url: width: 480 }} 480w"
+          sizes="159px"
           alt="{{ settings.logo.alt | default: shop.name | escape }}"
           width="{{ settings.logo.width }}"
           height="{{ settings.logo.height }}"
@@ -24,28 +39,155 @@
           loading="eager"
           decoding="async"
           data-ser-respaldo-texto="{{ shop.name | escape }}"
-          data-ser-respaldo-clase="ser-header__nombre"
+          data-ser-respaldo-clase="twp-logo__txt"
         >
       {%- else -%}
-        <span class="ser-header__nombre">{{ shop.name }}</span>
+        <span class="twp-logo__txt">{{ shop.name }}</span>
       {%- endif -%}
     </a>
 
-    <a class="ser-header__cart" href="{{ routes.cart_url }}" data-ser-cart-open aria-label="Carrito">
-      {%- render 'rov-icono', icono: 'bolsa', size: 30 -%}
-      <span class="ser-header__n" data-ser-cart-count {% if cart.item_count == 0 %}hidden{% endif %}>{{ cart.item_count }}</span>
-    </a>
+    <nav class="twp-nav" aria-label="Menú principal">
+      <ul>
+        {%- for l in lineas -%}
+          {%- liquid
+            assign linea = l | strip
+            if linea == blank
+              continue
+            endif
+            assign es_hijo = false
+            assign primero = linea | slice: 0
+            if primero == '>'
+              assign es_hijo = true
+              assign linea = linea | remove_first: '>'
+            endif
+            assign partes = linea | split: '|'
+            assign sig = lineas[forloop.index] | strip | slice: 0
+          -%}
+          {%- if es_hijo -%}
+            <li><a href="{{ partes[1] }}">{{ partes[0] }}</a></li>
+            {%- if sig != '>' -%}</ul></li>{%- endif -%}
+          {%- elsif sig == '>' -%}
+            <li class="twp-nav__dd" data-twp-dd>
+              <button type="button" aria-expanded="false">
+                {{- partes[0] -}}
+                <svg width="10" height="10" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg>
+              </button>
+              <ul>
+          {%- else -%}
+            <li><a href="{{ partes[1] }}">{{ partes[0] }}</a></li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </nav>
+
+    <div class="twp-head__util">
+      <button type="button" class="twp-head__ic twp-head__buscar" aria-label="Buscar" aria-controls="twp-busca" data-twp-busca-open>
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      </button>
+      <a class="twp-head__ic twp-head__cart" href="{{ routes.cart_url }}" data-ser-cart-open aria-label="Carrito">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l-1.4 13H5.4z"/><path d="M8.5 7a3.5 3.5 0 0 1 7 0"/></svg>
+        <span class="twp-head__n" data-ser-cart-count {% if cart.item_count == 0 %}hidden{% endif %}>{{ cart.item_count }}</span>
+      </a>
+    </div>
+  </div>
+
+  {%- comment -%} Panel de búsqueda (lienzo «Búsqueda: panel»): campo de 740 centrado y velo {%- endcomment -%}
+  <div class="twp-busca" id="twp-busca" hidden>
+    <form action="{{ routes.search_url }}" method="get" role="search">
+      <input type="hidden" name="type" value="product">
+      <label class="rov-sr" for="twp-busca-q">Buscar</label>
+      <input id="twp-busca-q" type="search" name="q" placeholder="Buscar" autocomplete="off">
+      <button type="submit" aria-label="Buscar">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      </button>
+    </form>
+    <button type="button" class="twp-busca__x" aria-label="Cerrar la búsqueda" data-twp-busca-close>
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+    </button>
   </div>
 </header>
+
+{%- comment -%} Panel del menú en celular: ítems grandes y subpaneles (Tienda, Ayuda) que entran deslizando, con flecha para volver {%- endcomment -%}
+<dialog class="twp-panel" id="twp-panel" aria-label="Menú" closedby="any">
+  <div class="twp-panel__cab">
+    <button type="button" class="twp-head__ic" aria-label="Cerrar el menú" data-twp-menu-close>
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+    </button>
+  </div>
+  <div class="twp-panel__cuerpo">
+    <ul class="twp-panel__lista">
+      {%- assign n_sub = 0 -%}
+      {%- for l in lineas -%}
+        {%- liquid
+          assign linea = l | strip
+          assign primero = linea | slice: 0
+          if linea == blank or primero == '>'
+            continue
+          endif
+          assign partes = linea | split: '|'
+          assign sig = lineas[forloop.index] | strip | slice: 0
+        -%}
+        {%- if sig == '>' -%}
+          {%- assign n_sub = n_sub | plus: 1 -%}
+          <li>
+            <button type="button" data-twp-sub-open="twp-sub-{{ n_sub }}">
+              {{- partes[0] -}}
+              <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </li>
+        {%- else -%}
+          <li><a href="{{ partes[1] }}">{{ partes[0] }}</a></li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+    <form class="twp-panel__busca" action="{{ routes.search_url }}" method="get" role="search">
+      <input type="hidden" name="type" value="product">
+      <label class="rov-sr" for="twp-panel-q">Buscar</label>
+      <input id="twp-panel-q" type="search" name="q" placeholder="Buscar" autocomplete="off">
+      <button type="submit" aria-label="Buscar">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      </button>
+    </form>
+
+    {%- assign n_sub = 0 -%}
+    {%- assign en_sub = false -%}
+    {%- for l in lineas -%}
+      {%- liquid
+        assign linea = l | strip
+        if linea == blank
+          continue
+        endif
+        assign primero = linea | slice: 0
+        assign sig = lineas[forloop.index] | strip | slice: 0
+        assign partes = linea | remove_first: '>' | split: '|'
+      -%}
+      {%- if primero != '>' and sig == '>' -%}
+        {%- assign n_sub = n_sub | plus: 1 -%}
+        <div class="twp-panel__sub" id="twp-sub-{{ n_sub }}" hidden>
+          <button type="button" class="twp-panel__volver" data-twp-sub-close>
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+            {{- partes[0] -}}
+          </button>
+          <ul class="twp-panel__lista">
+      {%- elsif primero == '>' -%}
+            <li><a href="{{ partes[1] }}">{{ partes[0] }}</a></li>
+        {%- if sig != '>' -%}
+          </ul>
+        </div>
+        {%- endif -%}
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</dialog>
 
 {% schema %}
 {
   "name": "Encabezado",
-  "class": "ser-header-wrap",
+  "class": "twp-head-wrap",
   "settings": [
     {
       "type": "paragraph",
-      "content": "El logo y el color de fondo se cambian en Configuración del tema > Marca."
+      "content": "El logo se cambia en Configuración del tema > Marca. El menú es «main-menu» (Contenido > Menús); si no existe, se usa el menú fijo del tema."
     }
   ]
 }

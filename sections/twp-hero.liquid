@@ -1,0 +1,47 @@
+{% comment %}
+  Hero del inicio (lienzo): fondo crema, texto a la izquierda y foto 1:1 a la derecha; en celular la foto va arriba y el texto centrado.
+  Antetítulo con estrellas, H1 en Alike, bajada, trazo, botón verde #00A356 y dos tildes.
+{% endcomment %}
+
+{%- assign principal = routes.root_url | append: 'products/sello-personalizado' -%}
+
+<section class="twp-hero" style="background:{{ section.settings.bg }}">
+  <div class="twp-hero__in">
+    <div class="twp-hero__foto">
+      {%- render 'rov-img', image: section.settings.image, url: section.settings.image_url, alt: section.settings.alt, width: 1254, height: 1254, sizes: '(min-width: 768px) 585px, 100vw', loading: 'eager', fetchpriority: 'high' -%}
+    </div>
+    <div class="twp-hero__tx">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="twp-hero__ante"><span class="ex-est" aria-hidden="true">★★★★★</span>{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+      <h1>{{ section.settings.title }}</h1>
+      <p class="twp-hero__baj">{{ section.settings.text }}</p>
+      <svg class="ex-trazo" viewBox="0 0 450 18" preserveAspectRatio="none" aria-hidden="true"><path d="M2 10 C 120 2, 200 16, 300 9 S 420 6, 448 10"/></svg>
+      <a class="twp-hero__btn" href="{{ section.settings.link | default: settings.main_product.url | default: principal }}">{{ section.settings.button }}</a>
+      <ul class="twp-hero__ok">
+        {%- if section.settings.check_1 != blank -%}<li>{{ section.settings.check_1 }}</li>{%- endif -%}
+        {%- if section.settings.check_2 != blank -%}<li>{{ section.settings.check_2 }}</li>{%- endif -%}
+      </ul>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Inicio: hero",
+  "settings": [
+    { "type": "color", "id": "bg", "label": "Color de fondo", "default": "#F3F1EC" },
+    { "type": "image_picker", "id": "image", "label": "Foto (1:1)" },
+    { "type": "text", "id": "image_url", "label": "Foto: dirección externa de respaldo", "default": "https://dcdn-us.mitiendanube.com/stores/008/442/578/media/62ef1938-seiscoloresnuevosparatuslibros/webp/1254.webp" },
+    { "type": "text", "id": "alt", "label": "Texto alternativo de la foto", "default": "Embosadores de Susurros en Relieve en seis colores" },
+    { "type": "text", "id": "eyebrow", "label": "Antetítulo (va después de las estrellas)", "default": "El regalo ideal para amantes de los libros" },
+    { "type": "text", "id": "title", "label": "Título", "default": "Un embosador para tus libros, hecho solo para vos" },
+    { "type": "textarea", "id": "text", "label": "Bajada", "default": "Personalizá tus libros y creaciones con un sello en relieve que les da un toque mágico, único y duradero." },
+    { "type": "text", "id": "button", "label": "Botón", "default": "Personalizá el tuyo" },
+    { "type": "url", "id": "link", "label": "Enlace del botón", "info": "Vacío: lleva al producto principal (Configuración del tema > Producto y precios)." },
+    { "type": "text", "id": "check_1", "label": "Tilde 1", "default": "Stickers dorados de regalo" },
+    { "type": "text", "id": "check_2", "label": "Tilde 2", "default": "Garantía de devolución" }
+  ],
+  "presets": [{ "name": "Inicio: hero" }]
+}
+{% endschema %}

@@ -1,0 +1,63 @@
+{% comment %}
+  Cuenta regresiva de la promo (barra roja arriba de todo). Réplica del bloque code_navidad de Tiendanube (ronda 4-12 m):
+  40 px de alto en celular y 36 en computadora. El alto queda reservado desde el primer pintado; el script de abajo corre apenas
+  se lee: si la promo ya terminó, oculta la barra antes de pintar. Al llegar a cero se va y no vuelve a empezar.
+{% endcomment %}
+
+{%- if section.settings.show and section.settings.end_date != blank -%}
+  <div
+    id="ex-navidad"
+    class="ex-nv"
+    role="timer"
+    aria-label="{{ section.settings.aria | escape }}"
+    data-fin="{{ section.settings.end_date | escape }}"
+    {{ section.shopify_attributes }}
+  >
+    <span class="ex-nv-t">{{ section.settings.label }}</span>
+    <span class="ex-nv-d"><b data-u="d">00</b><i>Días</i></span>
+    <span class="ex-nv-d"><b data-u="h">00</b><i>Horas</i></span>
+    <span class="ex-nv-d"><b data-u="m">00</b><i>Min</i></span>
+    <span class="ex-nv-d"><b data-u="s">00</b><i>Seg</i></span>
+  </div>
+  <script>
+    (function () {
+      var b = document.getElementById('ex-navidad');
+      if (!b) return;
+      var fin = Date.parse(b.getAttribute('data-fin')), u = {};
+      ['d', 'h', 'm', 's'].forEach(function (k) { u[k] = b.querySelector('[data-u="' + k + '"]'); });
+      function dos(n) { return (n < 10 ? '0' : '') + n; }
+      function tic() {
+        var r = Math.floor((fin - Date.now()) / 1000);
+        if (!(r > 0)) { document.documentElement.classList.add('ex-nv-fin'); return; }
+        var v = { d: Math.floor(r / 86400), h: Math.floor(r / 3600) % 24, m: Math.floor(r / 60) % 60, s: r % 60 };
+        for (var k in v) if (u[k].textContent !== dos(v[k])) u[k].textContent = dos(v[k]);
+        setTimeout(tic, ((fin - Date.now()) % 1000) + 5);
+      }
+      tic();
+    })();
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Cuenta regresiva",
+  "class": "twp-navidad",
+  "settings": [
+    { "type": "checkbox", "id": "show", "label": "Mostrar la cuenta regresiva", "default": true },
+    { "type": "text", "id": "label", "label": "Texto", "default": "LA PROMO NAVIDEÑA TERMINA EN:" },
+    {
+      "type": "text",
+      "id": "end_date",
+      "label": "Fin de la promo",
+      "info": "Fecha y hora con huso horario, por ejemplo 2026-12-25T00:00:00-03:00 (hora de Argentina). Al llegar a cero la barra desaparece.",
+      "default": "2026-12-25T00:00:00-03:00"
+    },
+    {
+      "type": "text",
+      "id": "aria",
+      "label": "Descripción para lectores de pantalla",
+      "default": "Tiempo que falta para que termine la promo navideña"
+    }
+  ]
+}
+{% endschema %}

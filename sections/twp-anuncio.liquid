@@ -1,0 +1,30 @@
+{% comment %}
+  Barra de anuncio verde (la «navigation-bar» de Ipanema con un solo mensaje e ícono de regalo).
+  Medidas del lienzo: #366251, Assistant 700 19/1.3 con ícono de 20 en computadora; 17/20.4 sin ícono en celular.
+{% endcomment %}
+
+{%- if section.settings.text != blank -%}
+  <div class="twp-anuncio" {{ section.shopify_attributes }}>
+    {%- if section.settings.link != blank -%}<a href="{{ section.settings.link }}">{%- endif -%}
+    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <rect x="3" y="8" width="18" height="13" rx="1"/><path d="M12 8v13M3 12h18M12 8C10 4 6 4 6 6.5S10 8 12 8zm0 0c2-4 6-4 6-1.5S14 8 12 8z"/>
+    </svg>
+    <span>{{ section.settings.text }}</span>
+    {%- if section.settings.link != blank -%}</a>{%- endif -%}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Barra de anuncio",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Texto",
+      "default": "¡Hasta 40 % de descuento y stickers dorados de regalo en todo el sitio!"
+    },
+    { "type": "url", "id": "link", "label": "Enlace (opcional)" }
+  ]
+}
+{% endschema %}

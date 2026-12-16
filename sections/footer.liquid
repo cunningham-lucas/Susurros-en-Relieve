@@ -1,56 +1,96 @@
 {% comment %}
-  Pie sobrio: marca, contacto, políticas de la tienda y el «Botón de arrepentimiento» (requisito legal en Argentina).
+  Pie tipo TWP: marca y descripción, columnas Tienda, Ayuda y Legales (menús «pie-tienda», «pie-ayuda» y «pie-legales»; si no
+  existen, los enlaces fijos de snippets/twp-menu.liquid), suscripción por email, medios de pago, Defensa del Consumidor y
+  «Botón de arrepentimiento» (requisitos legales en Argentina). Medidas del lienzo: 4 columnas con 32 de separación, letra 14;
+  en celular todo centrado.
 {% endcomment %}
 
-<footer class="ser-footer">
-  <div class="ser-footer__in">
-    <div class="ser-footer__col">
-      <p class="ser-footer__marca">{{ shop.name }}</p>
+<footer class="twp-pie">
+  <div class="twp-pie__in">
+    <div class="twp-pie__marca">
+      <p class="twp-pie__nombre">{{ shop.name }}</p>
       {%- if section.settings.text != blank -%}
         <p>{{ section.settings.text }}</p>
       {%- endif -%}
     </div>
 
-    <div class="ser-footer__col">
-      <h2>{{ section.settings.contact_title }}</h2>
-      <ul>
-        {%- if settings.contact_email != blank -%}
-          <li><a href="mailto:{{ settings.contact_email | escape }}">{{ settings.contact_email }}</a></li>
-        {%- endif -%}
-        {%- if settings.whatsapp_url != blank -%}
-          <li>
-            <a href="{{ settings.whatsapp_url | escape }}" target="_blank" rel="noopener">WhatsApp {{ settings.whatsapp_label }}</a>
-          </li>
-        {%- endif -%}
-      </ul>
-    </div>
-
-    {%- if shop.policies.size > 0 -%}
-      <div class="ser-footer__col">
-        <h2>{{ section.settings.policies_title }}</h2>
+    {%- assign menus = 'tienda,ayuda,legales' | split: ',' -%}
+    {%- for m in menus -%}
+      {%- liquid
+        capture lineas
+          render 'twp-menu', menu: m
+        endcapture
+        assign lineas = lineas | strip | newline_to_br | split: '<br />'
+        case m
+          when 'tienda'
+            assign titulo = section.settings.title_1
+          when 'ayuda'
+            assign titulo = section.settings.title_2
+          else
+            assign titulo = section.settings.title_3
+        endcase
+      -%}
+      <nav class="twp-pie__col" aria-label="{{ titulo | escape }}">
+        <h2>{{ titulo }}</h2>
         <ul>
-          {%- for policy in shop.policies -%}
-            <li><a href="{{ policy.url }}">{{ policy.title }}</a></li>
+          {%- for l in lineas -%}
+            {%- liquid
+              assign partes = l | strip | remove_first: '>' | split: '|'
+              if partes[0] == blank
+                continue
+              endif
+            -%}
+            <li><a href="{{ partes[1] }}">{{ partes[0] }}</a></li>
           {%- endfor -%}
         </ul>
-      </div>
-    {%- endif -%}
+      </nav>
+    {%- endfor -%}
   </div>
 
-  <div class="ser-footer__legal">
-    {%- if settings.arrepentimiento_url != blank -%}
-      <a class="ser-footer__arrep" href="{{ settings.arrepentimiento_url | escape }}">{{ settings.arrepentimiento_label }}</a>
-    {%- endif -%}
+  {%- if section.settings.show_newsletter -%}
+    <div class="twp-pie__news">
+      <h2>{{ section.settings.news_title }}</h2>
+      <p>{{ section.settings.news_text }}</p>
+      {%- form 'customer', id: 'twp-news' -%}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        {%- if form.posted_successfully? -%}
+          <p class="twp-pie__ok" role="status">{{ section.settings.news_ok }}</p>
+        {%- else -%}
+          <div class="twp-pie__campo">
+            <label class="rov-sr" for="twp-news-email">Tu email</label>
+            <input id="twp-news-email" type="email" name="contact[email]" placeholder="Tu email" autocomplete="email" required>
+            <button type="submit">{{ section.settings.news_button }}</button>
+          </div>
+          {%- if form.errors -%}
+            <p class="twp-pie__err" role="alert">{{ section.settings.news_error }}</p>
+          {%- endif -%}
+        {%- endif -%}
+      {%- endform -%}
+    </div>
+  {%- endif -%}
 
-    {%- if section.settings.show_payment_icons -%}
-      <div class="ser-footer__pagos">
-        {%- for type in shop.enabled_payment_types -%}
-          {{ type | payment_type_svg_tag: class: 'ser-footer__pago' }}
-        {%- endfor -%}
+  <div class="twp-pie__legal">
+    {%- if section.settings.show_payment_icons and shop.enabled_payment_types.size > 0 -%}
+      <div class="twp-pie__pagos">
+        <span>{{ section.settings.payments_title }}</span>
+        <div>
+          {%- for type in shop.enabled_payment_types -%}
+            {{ type | payment_type_svg_tag: class: 'twp-pie__pago' }}
+          {%- endfor -%}
+        </div>
       </div>
     {%- endif -%}
 
-    <p class="ser-footer__copy">&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}</p>
+    <div class="twp-pie__links">
+      {%- if section.settings.consumer_url != blank -%}
+        <a href="{{ section.settings.consumer_url }}" target="_blank" rel="noopener">{{ section.settings.consumer_label }}</a>
+      {%- endif -%}
+      {%- if settings.arrepentimiento_url != blank -%}
+        <a class="twp-pie__arrep" href="{{ settings.arrepentimiento_url | escape }}">{{ settings.arrepentimiento_label }}</a>
+      {%- endif -%}
+    </div>
+
+    <p class="twp-pie__copy">&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}</p>
   </div>
 </footer>
 
@@ -58,33 +98,22 @@
 {
   "name": "Pie",
   "settings": [
-    {
-      "type": "text",
-      "id": "text",
-      "label": "Línea bajo la marca (opcional)"
-    },
-    {
-      "type": "text",
-      "id": "contact_title",
-      "label": "Título de contacto",
-      "default": "Contacto"
-    },
-    {
-      "type": "text",
-      "id": "policies_title",
-      "label": "Título de las políticas",
-      "default": "Legales"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_payment_icons",
-      "label": "Mostrar los medios de pago activos de la tienda",
-      "default": false
-    },
-    {
-      "type": "paragraph",
-      "content": "El mail, el WhatsApp y el Botón de arrepentimiento se cambian en Configuración del tema > Contacto y legales. Las políticas salen de Configuración de la tienda > Políticas."
-    }
+    { "type": "text", "id": "text", "label": "Descripción", "default": "Embosadores personalizados para tus libros. Hechos a pedido." },
+    { "type": "text", "id": "title_1", "label": "Título de la columna 1 (menú «pie-tienda»)", "default": "Tienda" },
+    { "type": "text", "id": "title_2", "label": "Título de la columna 2 (menú «pie-ayuda»)", "default": "Ayuda" },
+    { "type": "text", "id": "title_3", "label": "Título de la columna 3 (menú «pie-legales»)", "default": "Legales" },
+    { "type": "header", "content": "Suscripción por email" },
+    { "type": "checkbox", "id": "show_newsletter", "label": "Mostrar la suscripción", "default": true },
+    { "type": "text", "id": "news_title", "label": "Título", "default": "Suscribite a nuestros emails" },
+    { "type": "text", "id": "news_text", "label": "Texto", "default": "Novedades y colecciones nuevas" },
+    { "type": "text", "id": "news_button", "label": "Botón", "default": "Enviar" },
+    { "type": "text", "id": "news_ok", "label": "Mensaje al suscribirse", "default": "¡Gracias por suscribirte!" },
+    { "type": "text", "id": "news_error", "label": "Mensaje de error", "default": "No pudimos suscribirte. Revisá el email e intentá de nuevo." },
+    { "type": "header", "content": "Legales" },
+    { "type": "checkbox", "id": "show_payment_icons", "label": "Mostrar los medios de pago", "default": true },
+    { "type": "text", "id": "payments_title", "label": "Título de los medios de pago", "default": "Medios de pago" },
+    { "type": "text", "id": "consumer_label", "label": "Texto del enlace de Defensa del Consumidor", "default": "Defensa de las y los consumidores. Para reclamos ingresá acá." },
+    { "type": "text", "id": "consumer_url", "label": "Enlace de Defensa del Consumidor", "default": "https://www.argentina.gob.ar/produccion/defensadelconsumidor/formulario" }
   ]
 }
 {% endschema %}

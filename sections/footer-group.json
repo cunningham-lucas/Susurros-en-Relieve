@@ -2,12 +2,7 @@
   "type": "footer",
   "name": "Pie",
   "sections": {
-    "footer": {
-      "type": "footer",
-      "settings": {}
-    }
+    "footer": { "type": "footer", "settings": {} }
   },
-  "order": [
-    "footer"
-  ]
+  "order": ["footer"]
 }

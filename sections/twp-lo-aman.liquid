@@ -1,0 +1,61 @@
+{% comment %}
+  «Amado por miles de lectores»: título, cifra, tres tarjetas de reseña con foto (fondo #FBFBFB, radio 10) y botón de compra.
+  En celular es un carrusel con puntos. Las reseñas son bloques del tema, sin fecha ni etiqueta de origen.
+{% endcomment %}
+
+{%- assign principal = routes.root_url | append: 'products/sello-personalizado' -%}
+
+<section class="twp-aman">
+  <div class="twp-aman__in">
+    <h2>{{ section.settings.title }}</h2>
+    {%- if section.settings.number != blank -%}<p class="twp-aman__n">{{ section.settings.number }}</p>{%- endif -%}
+    <div class="twp-aman__car" data-twp-car>
+      {%- for block in section.blocks -%}
+        <article class="twp-at" {{ block.shopify_attributes }}>
+          {%- if block.settings.image != blank or block.settings.image_url != blank -%}
+            <div class="twp-at__foto">
+              {%- render 'rov-img', image: block.settings.image, url: block.settings.image_url, alt: block.settings.author, width: 1024, height: 1024, sizes: '(min-width: 768px) 380px, 100vw' -%}
+            </div>
+          {%- endif -%}
+          {%- render 'twp-estrellas', n: block.settings.stars -%}
+          <p class="twp-at__tx">“{{ block.settings.text }}”</p>
+          <p class="twp-at__n">{{ block.settings.author }}{% if section.settings.suffix != blank %} - {{ section.settings.suffix }}{% endif %}</p>
+        </article>
+      {%- endfor -%}
+    </div>
+    {%- if section.settings.button != blank -%}
+      <div class="ex-cta">
+        <a class="ex-ver" href="{{ section.settings.link | default: settings.main_product.url | default: principal }}">{{ section.settings.button }}</a>
+        {%- if section.settings.micro != blank -%}<div class="ex-micro">{{ section.settings.micro }}</div>{%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Inicio: lo aman los lectores",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Título", "default": "Amado por miles de lectores" },
+    { "type": "text", "id": "number", "label": "Cifra", "default": "50.000 +" },
+    { "type": "text", "id": "suffix", "label": "Texto después del nombre", "default": "Cliente verificado" },
+    { "type": "text", "id": "button", "label": "Botón", "default": "Comprar" },
+    { "type": "url", "id": "link", "label": "Enlace del botón", "info": "Vacío: lleva al producto principal." },
+    { "type": "text", "id": "micro", "label": "Texto chico debajo del botón", "default": "Envío gratis | Garantía de 90 días" }
+  ],
+  "blocks": [
+    {
+      "type": "resena",
+      "name": "Reseña",
+      "settings": [
+        { "type": "text", "id": "author", "label": "Nombre", "default": "Nombre A." },
+        { "type": "range", "id": "stars", "label": "Estrellas", "min": 1, "max": 5, "step": 1, "default": 5 },
+        { "type": "textarea", "id": "text", "label": "Texto" },
+        { "type": "image_picker", "id": "image", "label": "Foto (1:1)" },
+        { "type": "text", "id": "image_url", "label": "Foto: dirección externa de respaldo" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Inicio: lo aman los lectores" }]
+}
+{% endschema %}

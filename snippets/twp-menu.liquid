@@ -1,0 +1,67 @@
+{% doc %}
+  Enlaces de un menú de la tienda como una lista «Título|url» por línea; los hijos van debajo de su padre con «>» adelante.
+  Si el menú no existe en el admin (o está vacío), devuelve el menú fijo de respaldo, el mismo que tenía la tienda en Tiendanube.
+  Quien lo usa lo captura y lo parte por líneas: así el encabezado, el panel de celular y el pie salen de un solo lugar.
+
+  @param {string} menu - 'principal', 'tienda', 'ayuda' o 'legales'
+
+  @example
+  {% capture lineas %}{% render 'twp-menu', menu: 'principal' %}{% endcapture %}
+{% enddoc %}
+
+{%- capture nl %}
+{% endcapture -%}
+{%- liquid
+  case menu
+    when 'principal'
+      assign lista = linklists['main-menu']
+    when 'tienda'
+      assign lista = linklists['pie-tienda']
+    when 'ayuda'
+      assign lista = linklists['pie-ayuda']
+    when 'legales'
+      assign lista = linklists['pie-legales']
+  endcase
+-%}
+{%- if lista.links.size > 0 -%}
+  {%- for link in lista.links -%}
+    {{- link.title }}|{{ link.url }}{{ nl -}}
+    {%- for hijo in link.links -%}
+      >{{ hijo.title }}|{{ hijo.url }}{{ nl -}}
+    {%- endfor -%}
+  {%- endfor -%}
+{%- else -%}
+  {%- case menu -%}
+    {%- when 'principal' -%}
+Tienda|#
+>Embosadores|{{ routes.collections_url }}/embosadores
+>Clip personalizado|{{ routes.collections_url }}/clips
+>Embosador de iniciales|{{ routes.root_url }}products/embosador-de-iniciales
+>Embosador de inicial única|{{ routes.root_url }}products/embosador-de-inicial-unica
+>Embosador con tu diseño|{{ routes.root_url }}products/embosador-con-tu-diseno
+>Gift card|{{ routes.root_url }}products/gift-card-embosador
+Nosotros|{{ routes.root_url }}pages/nosotros
+Ayuda|#
+>Contacto|{{ routes.root_url }}pages/contacto
+>Envíos|{{ routes.root_url }}pages/envios
+>Cambios y devoluciones|{{ routes.root_url }}pages/cambios-y-devoluciones
+>Preguntas frecuentes|{{ routes.root_url }}pages/preguntas-frecuentes
+Seguí tu pedido|{{ routes.root_url }}pages/seguimiento
+    {%- when 'tienda' -%}
+Embosadores|{{ routes.collections_url }}/embosadores
+Clip personalizado|{{ routes.collections_url }}/clips
+Embosador de iniciales|{{ routes.root_url }}products/embosador-de-iniciales
+Embosador de inicial única|{{ routes.root_url }}products/embosador-de-inicial-unica
+Embosador con tu diseño|{{ routes.root_url }}products/embosador-con-tu-diseno
+Gift card|{{ routes.root_url }}products/gift-card-embosador
+    {%- when 'ayuda' -%}
+Contacto|{{ routes.root_url }}pages/contacto
+Envíos|{{ routes.root_url }}pages/envios
+Cambios y devoluciones|{{ routes.root_url }}pages/cambios-y-devoluciones
+Preguntas frecuentes|{{ routes.root_url }}pages/preguntas-frecuentes
+Seguí tu pedido|{{ routes.root_url }}pages/seguimiento
+    {%- when 'legales' -%}
+Términos y condiciones|{{ routes.root_url }}pages/terminos-y-condiciones
+Política de privacidad|{{ routes.root_url }}pages/politica-de-privacidad
+  {%- endcase -%}
+{%- endif -%}

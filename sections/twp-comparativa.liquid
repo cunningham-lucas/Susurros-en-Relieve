@@ -1,0 +1,85 @@
+{% comment %}
+  «¿Por qué elegirnos?»: foto a la izquierda y tabla «Nosotros vs. otros» (comparativa() del bloque home). Cada fila es un bloque.
+  En celular la foto no se muestra y la tabla ocupa todo el ancho.
+{% endcomment %}
+
+{%- assign principal = routes.root_url | append: 'products/sello-personalizado' -%}
+
+<section class="ex-cmp-on">
+  <div class="ex-cmp-w">
+    <h2>{{ section.settings.title }}</h2>
+    <div class="ex-cmp-cols">
+      {%- if section.settings.image != blank or section.settings.image_url != blank -%}
+        <div class="ex-cmp-foto">
+          {%- render 'rov-img', image: section.settings.image, url: section.settings.image_url, alt: section.settings.alt, width: 825, height: 739, sizes: '550px' -%}
+        </div>
+      {%- endif -%}
+      <div class="ex-cmp-caja">
+        <table class="ex-cmp">
+          <thead>
+            <tr>
+              <th scope="col">{{ section.settings.head }}</th>
+              <th scope="col" class="us">
+                {%- if section.settings.us_image != blank or section.settings.us_image_url != blank -%}
+                  <span class="ex-nos-w">{%- render 'rov-img', image: section.settings.us_image, url: section.settings.us_image_url, alt: shop.name, width: 165, height: 165, sizes: '110px' -%}</span>
+                {%- else -%}
+                  <span class="ex-sr">{{ shop.name }}</span>
+                {%- endif -%}
+              </th>
+              <th scope="col">
+                {%- if section.settings.others_image != blank or section.settings.others_image_url != blank -%}
+                  <span class="ex-otros-w">{%- render 'rov-img', image: section.settings.others_image, url: section.settings.others_image_url, alt: 'Otros', width: 90, height: 106, sizes: '60px' -%}</span>
+                {%- else -%}
+                  <span class="ex-sr">Otros</span>
+                {%- endif -%}
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {%- for block in section.blocks -%}
+              <tr {{ block.shopify_attributes }}>
+                <td>{{ block.settings.text }}</td>
+                <td class="us">
+                  <svg class="si" width="26" height="26" viewBox="0 0 26 26" role="img" aria-label="Sí"><path fill="#fff" fill-rule="evenodd" d="M13 0a13 13 0 1 1 0 26a13 13 0 1 1 0-26zm-6 13.4 4 4 8-8.4-1.5-1.4-6.5 6.9-2.5-2.5z"/></svg>
+                </td>
+                <td>
+                  <svg class="no" width="22" height="22" viewBox="0 0 22 22" role="img" aria-label="No"><circle cx="11" cy="11" r="10.25"/><path d="m7.5 7.5 7 7m0-7-7 7"/></svg>
+                </td>
+              </tr>
+            {%- endfor -%}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    {%- if section.settings.button != blank -%}
+      <div class="ex-cta">
+        <a class="ex-ver" href="{{ section.settings.link | default: settings.main_product.url | default: principal }}">{{ section.settings.button }}</a>
+        {%- if section.settings.micro != blank -%}<div class="ex-micro">{{ section.settings.micro }}</div>{%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Inicio: por qué elegirnos",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Título", "default": "¿Por qué elegirnos?" },
+    { "type": "text", "id": "head", "label": "Encabezado de la tabla", "default": "Nosotros vs. otros" },
+    { "type": "image_picker", "id": "image", "label": "Foto" },
+    { "type": "text", "id": "image_url", "label": "Foto: dirección externa de respaldo", "default": "https://dcdn-us.mitiendanube.com/stores/008/442/578/media/dbdd0e1d-07/webp/825.webp" },
+    { "type": "text", "id": "alt", "label": "Texto alternativo de la foto" },
+    { "type": "image_picker", "id": "us_image", "label": "Columna «nosotros»: imagen" },
+    { "type": "text", "id": "us_image_url", "label": "Columna «nosotros»: dirección externa", "default": "https://dcdn-us.mitiendanube.com/stores/008/442/578/media/3f952504-encabezado_nosotros_transparente/webp/165.webp" },
+    { "type": "image_picker", "id": "others_image", "label": "Columna «otros»: imagen" },
+    { "type": "text", "id": "others_image_url", "label": "Columna «otros»: dirección externa", "default": "https://dcdn-us.mitiendanube.com/stores/008/442/578/media/be0b3b2e-encabezado_otros_transparente/webp/90.webp" },
+    { "type": "text", "id": "button", "label": "Botón", "default": "Comprar" },
+    { "type": "url", "id": "link", "label": "Enlace del botón", "info": "Vacío: lleva al producto principal." },
+    { "type": "text", "id": "micro", "label": "Texto chico debajo del botón", "default": "Envío gratis | Garantía de 90 días" }
+  ],
+  "blocks": [
+    { "type": "fila", "name": "Fila", "settings": [{ "type": "text", "id": "text", "label": "Texto", "default": "Sin tinta" }] }
+  ],
+  "presets": [{ "name": "Inicio: por qué elegirnos" }]
+}
+{% endschema %}

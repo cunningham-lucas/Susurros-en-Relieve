@@ -7,11 +7,19 @@
     {% # Tipografías alojadas en el tema y colores de marca %}
     {% render 'fuentes' %}
 
-    {{ 'base.css' | asset_url | stylesheet_tag: preload: true }}
-    {%- if template.name == 'product' -%}
-      {{ 'ficha.css' | asset_url | stylesheet_tag }}
-      {{ 'secciones.css' | asset_url | stylesheet_tag }}
-    {%- endif -%}
+    {{ 'twp-base.css' | asset_url | stylesheet_tag: preload: true }}
+    {{ 'carrito.css' | asset_url | stylesheet_tag }}
+    {%- case template.name -%}
+      {%- when 'index' -%}
+        {{ 'twp-home.css' | asset_url | stylesheet_tag }}
+      {%- when 'product' -%}
+        {{ 'twp-ficha.css' | asset_url | stylesheet_tag }}
+        {{ 'twp-ficha-base.css' | asset_url | stylesheet_tag }}
+      {%- when 'collection', 'search', 'list-collections' -%}
+        {{ 'twp-cat.css' | asset_url | stylesheet_tag }}
+      {%- when 'page', '404', 'cart', 'blog', 'article' -%}
+        {{ 'twp-paginas.css' | asset_url | stylesheet_tag }}
+    {%- endcase -%}
 
     <script>
       window.SER = {
@@ -21,13 +29,39 @@
           cartChange: {{ routes.cart_change_url | json }}
         }
       };
+      {% # Dirección y formato de las imágenes de los diseños: único lugar (lo leen los motores del sello) %}
+      window.EX_IMG = { base: {{ settings.designs_base_url | default: 'https://sellos-susurros.pages.dev/' | json }}, logo: ['logos/', '.svg'], mini: ['miniaturas/', '.png'] };
     </script>
     <script src="{{ 'theme.js' | asset_url }}" defer></script>
+    <script src="{{ 'twp.js' | asset_url }}" defer></script>
 
     {{ content_for_header }}
   </head>
 
-  <body class="ser-body template-{{ template.name }}">
+  {%- liquid
+    # Clases del cuerpo que usa el CSS heredado de Tiendanube (body.ex-on, ex-logo, ex-gift, ex-stkf, ex-col…)
+    assign clases = ''
+    if template.name == 'product'
+      assign clases = 'ex-on'
+      case product.type
+        when 'Embosador con tu diseno'
+          assign clases = 'ex-on ex-logo ex-sd-on'
+        when 'Gift card'
+          assign clases = 'ex-on ex-gift ex-sd-on'
+        when 'Stickers'
+          assign clases = 'ex-on ex-stkf'
+        else
+          assign clases = 'ex-on ex-sd-on'
+      endcase
+    elsif template.name == 'collection'
+      if collection.handle == 'clips'
+        assign clases = 'ex-col ex-col-clip sdl-cab sdl-cab-clips'
+      elsif collection.handle == 'embosadores'
+        assign clases = 'ex-col ex-col-emb sdl-cab'
+      endif
+    endif
+  -%}
+  <body class="twp-body template-{{ template.name }} {{ clases }}">
     <a class="rov-sr rov-saltar" href="#MainContent">{{ 'general.skip_to_content' | t }}</a>
 
     {% sections 'header-group' %}

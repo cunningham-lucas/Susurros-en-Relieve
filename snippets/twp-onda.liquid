@@ -1,0 +1,17 @@
+{% doc %}
+  Borde ondulado de las franjas verdes del inicio (ondas() del bloque home): 47 px de alto en computadora y 13 en celular.
+
+  @param {string} lado - 'a' (arriba de la franja) o 'b' (abajo)
+  @param {string} [fondo] - Color de la sección vecina, que se ve detrás de la onda
+
+  @example
+  {% render 'twp-onda', lado: 'a', fondo: '#FFFFFF' %}
+{% enddoc %}
+
+{%- if lado == 'a' -%}
+  <svg class="ex-onda a" viewBox="0 0 1440 47" preserveAspectRatio="none" aria-hidden="true" style="background:{{ fondo | default: '#FEFDF8' }}"><path d="M0 47V20c80-14 160 14 240 0s160-14 240 0 160 14 240 0 160-14 240 0 160 14 240 0 160-14 240 0V47z"/></svg>
+  <svg class="ex-onda m a" viewBox="0 0 390 13" preserveAspectRatio="none" aria-hidden="true" style="background:{{ fondo | default: '#FEFDF8' }}"><path d="M0 13V6c32-5 65 5 97 0s65-5 98 0 65 5 97 0 65-5 98 0V13z"/></svg>
+{%- else -%}
+  <svg class="ex-onda b" viewBox="0 0 1440 47" preserveAspectRatio="none" aria-hidden="true" style="background:{{ fondo | default: '#FEFDF8' }}"><path d="M0 0v27c80 14 160-14 240 0s160 14 240 0 160-14 240 0 160 14 240 0 160-14 240 0 160 14 240 0V0z"/></svg>
+  <svg class="ex-onda m b" viewBox="0 0 390 13" preserveAspectRatio="none" aria-hidden="true" style="background:{{ fondo | default: '#FEFDF8' }}"><path d="M0 0v7c32 5 65-5 97 0s65 5 98 0 65-5 97 0 65 5 98 0V0z"/></svg>
+{%- endif -%}

@@ -1,37 +1,34 @@
 {% doc %}
-  Tipografías de la plantilla, alojadas en el tema: DM Sans (texto; variable con tamaño óptico y peso) e Instrument Sans
-  (títulos; variable de peso), subconjunto latino, tomadas de los paquetes @fontsource-variable. Se precargan las dos
-  porque las usa la primera pantalla.
-
-  Licencia SIL Open Font License 1.1 (https://openfontlicense.org):
-  - DM Sans: Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)
-  - Instrument Sans: Copyright 2022 The Instrument Sans Project Authors (https://github.com/Instrument/instrument-sans)
+  Tipografías del tema, alojadas en el tema (subconjunto latino, paquetes @fontsource; licencia SIL OFL 1.1):
+  Poppins (texto, producto), Alike (logo de respaldo y hero), Passion One (títulos de sección), Assistant (barra de anuncio,
+  páginas y categorías), Bebas Neue (botones de listados), Crimson Pro (textos en arco de la vista previa del sello;
+  el motor la detecta y no la pide a Google) y, para el carrito tipo Rovemira, DM Sans e Instrument Sans.
+  Se precargan Poppins 400 y 700, que usa la primera pantalla de todas las páginas.
 
   @example
   {% render 'fuentes' %}
 {% enddoc %}
 
-{{ 'dm-sans-latin.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
-{{ 'instrument-sans-latin.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+{{ 'poppins-400.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+{{ 'poppins-700.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
 {% style %}
-  @font-face {
-    font-family: 'DM Sans';
-    font-style: normal;
-    font-display: swap;
-    font-weight: 100 1000;
-    src: url('{{ 'dm-sans-latin.woff2' | asset_url }}') format('woff2');
-  }
-  @font-face {
-    font-family: 'Instrument Sans';
-    font-style: normal;
-    font-display: swap;
-    font-weight: 400 700;
-    src: url('{{ 'instrument-sans-latin.woff2' | asset_url }}') format('woff2');
-  }
+  @font-face { font-family: Poppins; font-style: normal; font-display: swap; font-weight: 400; src: url('{{ 'poppins-400.woff2' | asset_url }}') format('woff2'); }
+  @font-face { font-family: Poppins; font-style: normal; font-display: swap; font-weight: 500; src: url('{{ 'poppins-500.woff2' | asset_url }}') format('woff2'); }
+  @font-face { font-family: Poppins; font-style: normal; font-display: swap; font-weight: 600; src: url('{{ 'poppins-600.woff2' | asset_url }}') format('woff2'); }
+  @font-face { font-family: Poppins; font-style: normal; font-display: swap; font-weight: 700; src: url('{{ 'poppins-700.woff2' | asset_url }}') format('woff2'); }
+  @font-face { font-family: Alike; font-style: normal; font-display: swap; font-weight: 400; src: url('{{ 'alike-400.woff2' | asset_url }}') format('woff2'); }
+  @font-face { font-family: 'Passion One'; font-style: normal; font-display: swap; font-weight: 400; src: url('{{ 'passion-one-400.woff2' | asset_url }}') format('woff2'); }
+  @font-face { font-family: 'Passion One'; font-style: normal; font-display: swap; font-weight: 900; src: url('{{ 'passion-one-900.woff2' | asset_url }}') format('woff2'); }
+  @font-face { font-family: 'Bebas Neue'; font-style: normal; font-display: swap; font-weight: 400; src: url('{{ 'bebas-neue-400.woff2' | asset_url }}') format('woff2'); }
+  @font-face { font-family: Assistant; font-style: normal; font-display: swap; font-weight: 200 800; src: url('{{ 'assistant-var.woff2' | asset_url }}') format('woff2'); }
+  @font-face { font-family: 'Crimson Pro'; font-style: normal; font-display: swap; font-weight: 200 900; src: url('{{ 'crimson-pro-var.woff2' | asset_url }}') format('woff2'); }
+  @font-face { font-family: 'DM Sans'; font-style: normal; font-display: swap; font-weight: 100 1000; src: url('{{ 'dm-sans-latin.woff2' | asset_url }}') format('woff2'); }
+  @font-face { font-family: 'Instrument Sans'; font-style: normal; font-display: swap; font-weight: 400 700; src: url('{{ 'instrument-sans-latin.woff2' | asset_url }}') format('woff2'); }
   :root {
-    --rv: {{ settings.color_brand | default: '#40634F' }};
+    --rv: {{ settings.color_brand | default: '#366251' }};
     --rv-cl: {{ settings.color_brand_light | default: '#EEF4F1' }};
+    --ex-verde: {{ settings.color_brand | default: '#366251' }};
+    --ex-verde-osc: #16423C;
     --ser-header-bg: {{ settings.color_header_bg | default: '#FEFDF8' }};
-    --ser-logo-h: {{ settings.logo_height | default: 80 }}px;
   }
 {% endstyle %}

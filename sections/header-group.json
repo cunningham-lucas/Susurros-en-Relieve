@@ -2,17 +2,9 @@
   "type": "header",
   "name": "Encabezado",
   "sections": {
-    "barras": {
-      "type": "barras",
-      "settings": {}
-    },
-    "header": {
-      "type": "header",
-      "settings": {}
-    }
+    "navidad": { "type": "twp-navidad", "settings": {} },
+    "anuncio": { "type": "twp-anuncio", "settings": {} },
+    "header": { "type": "header", "settings": {} }
   },
-  "order": [
-    "barras",
-    "header"
-  ]
+  "order": ["navidad", "anuncio", "header"]
 }

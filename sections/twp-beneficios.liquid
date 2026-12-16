@@ -1,0 +1,61 @@
+{% comment %}
+  Cuatro beneficios con ícono (lienzo): 4 columnas centradas en computadora, apilados en celular. El ícono es una imagen
+  (subida o externa) o, si no hay, uno de los dibujos de línea del tema.
+{% endcomment %}
+
+<section class="twp-ben">
+  <ul>
+    {%- for block in section.blocks -%}
+      <li {{ block.shopify_attributes }}>
+        <span class="twp-ben__ic">
+          {%- if block.settings.image != blank or block.settings.image_url != blank -%}
+            {%- render 'rov-img', image: block.settings.image, url: block.settings.image_url, alt: '', width: 206, height: 206, sizes: '44px' -%}
+          {%- else -%}
+            <svg class="ex-ben" width="44" height="44" viewBox="0 0 24 24" aria-hidden="true">
+              {%- case block.settings.icon -%}
+                {%- when 'escudo' -%}<path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/>
+                {%- when 'camion' -%}<path d="M2 7h12v9H2zM14 10h4l3 3v3h-7z"/><circle cx="6" cy="17.5" r="1.7"/><circle cx="17" cy="17.5" r="1.7"/>
+                {%- when 'pin' -%}<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/>
+                {%- else -%}<path d="M4 5h11v14H4z"/><path d="M15 8h5v11h-5M7 9h5M7 12h5"/>
+              {%- endcase -%}
+            </svg>
+          {%- endif -%}
+        </span>
+        <h3>{{ block.settings.title }}</h3>
+        <p>{{ block.settings.text }}</p>
+      </li>
+    {%- endfor -%}
+  </ul>
+</section>
+
+{% schema %}
+{
+  "name": "Inicio: beneficios",
+  "blocks": [
+    {
+      "type": "beneficio",
+      "name": "Beneficio",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Título", "default": "Garantía de 90 días" },
+        { "type": "textarea", "id": "text", "label": "Texto" },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Ícono del tema",
+          "options": [
+            { "value": "escudo", "label": "Escudo con tilde" },
+            { "value": "camion", "label": "Camión" },
+            { "value": "pin", "label": "Ubicación" },
+            { "value": "hojas", "label": "Hojas" }
+          ],
+          "default": "escudo"
+        },
+        { "type": "image_picker", "id": "image", "label": "Ícono propio (reemplaza al del tema)" },
+        { "type": "text", "id": "image_url", "label": "Ícono propio: dirección externa" }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [{ "name": "Inicio: beneficios" }]
+}
+{% endschema %}

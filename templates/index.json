@@ -1,13 +1,373 @@
 {
   "sections": {
-    "landing": {
-      "type": "hero-landing",
+    "hero": {
+      "type": "twp-hero",
+      "settings": {}
+    },
+    "resenas": {
+      "type": "twp-resenas",
+      "settings": {},
+      "blocks": {
+        "resena_1": {
+          "type": "resena",
+          "settings": {
+            "author": "Cindy A.",
+            "stars": 5,
+            "text": "¡¡¡NO PUEDO ESTAR MÁS FELIZ!!! Vino perfectamente empaquetado, se nota que es un producto de excelente calidad y es un regalo súper original.",
+            "image_url": "https://dcdn-us.mitiendanube.com/stores/008/442/578/media/10c00b5d-resena-1/webp/540.webp"
+          }
+        },
+        "resena_2": {
+          "type": "resena",
+          "settings": {
+            "author": "Tianna W.",
+            "stars": 5,
+            "text": "¡Este sello en relieve es perfecto para cualquier amante de los libros! Le da un toque personal y único a cada libro de mi colección.",
+            "image_url": "https://dcdn-us.mitiendanube.com/stores/008/442/578/media/06a32671-resena-2/webp/540.webp"
+          }
+        },
+        "resena_3": {
+          "type": "resena",
+          "settings": {
+            "author": "Annicka A.",
+            "stars": 5,
+            "text": "¡Me encanta! El envío fue excelente y la calidad también. Es fácil de usar y queda hermoso.",
+            "image_url": "https://dcdn-us.mitiendanube.com/stores/008/442/578/media/e1f0b8e9-resena-3/webp/540.webp"
+          }
+        }
+      },
+      "block_order": [
+        "resena_1",
+        "resena_2",
+        "resena_3"
+      ]
+    },
+    "productos": {
+      "type": "twp-productos",
+      "settings": {},
+      "blocks": {
+        "producto_1": {
+          "type": "producto",
+          "settings": {
+            "handle": "sello-personalizado",
+            "text": "Incluye el embosador + el clip con tu diseño"
+          }
+        },
+        "producto_2": {
+          "type": "producto",
+          "settings": {
+            "handle": "clip-personalizado",
+            "text": "Sumá otro diseño a tu embosador"
+          }
+        }
+      },
+      "block_order": [
+        "producto_1",
+        "producto_2"
+      ]
+    },
+    "beneficios": {
+      "type": "twp-beneficios",
+      "settings": {},
+      "blocks": {
+        "beneficio_1": {
+          "type": "beneficio",
+          "settings": {
+            "title": "Garantía de 90 días",
+            "text": "Tu satisfacción es nuestra prioridad. Disfrutá de una garantía de 90 días para comprar con total tranquilidad.",
+            "icon": "escudo"
+          }
+        },
+        "beneficio_2": {
+          "type": "beneficio",
+          "settings": {
+            "title": "Envío rápido",
+            "text": "Recibí tu pedido rápidamente y con un embalaje seguro para protegerlo durante el envío.",
+            "icon": "camion",
+            "image_url": "https://dcdn-us.mitiendanube.com/stores/008/442/578/media/396d46c5-inocosinformativos_enviogratis/webp/206.webp"
+          }
+        },
+        "beneficio_3": {
+          "type": "beneficio",
+          "settings": {
+            "title": "A todo el país",
+            "text": "No importa en qué parte de Argentina estés, llevamos tu sello personalizado hasta la puerta de tu casa.",
+            "icon": "pin"
+          }
+        },
+        "beneficio_4": {
+          "type": "beneficio",
+          "settings": {
+            "title": "Múltiples superficies",
+            "text": "Personalizá tus libros, stickers y sobres con un relieve único y elegante.",
+            "icon": "hojas",
+            "image_url": "https://dcdn-us.mitiendanube.com/stores/008/442/578/media/b6fbeec3-iconosinformativos_muchas-superficies/webp/203.webp"
+          }
+        }
+      },
+      "block_order": [
+        "beneficio_1",
+        "beneficio_2",
+        "beneficio_3",
+        "beneficio_4"
+      ]
+    },
+    "banda": {
+      "type": "twp-banda",
       "settings": {
-        "product": "embosador-personalizado"
+        "layout": "producto",
+        "image_url": "https://dcdn-us.mitiendanube.com/stores/008/442/578/media/dfd8ac98-09/webp/1080.webp",
+        "alt": "El embosador marcando el relieve en una hoja",
+        "title": "Embosador personalizado",
+        "subtitle": "Un toque de magia en cada página",
+        "button": "Comprar Ahora",
+        "micro": "Envío gratis | Garantía de 90 días",
+        "bg_above": "#FFFFFF",
+        "bg_below": "#FEFDF8"
+      },
+      "blocks": {
+        "punto_1": {
+          "type": "punto",
+          "settings": {
+            "bold": "Hecho para vos",
+            "text": "un sello personalizado que le da identidad a tu colección de libros."
+          }
+        },
+        "punto_2": {
+          "type": "punto",
+          "settings": {
+            "bold": "Sin tinta ni manchas",
+            "text": "olvidate de los sellos tradicionales. Marcá tus libros de forma rápida, limpia y sencilla."
+          }
+        },
+        "punto_3": {
+          "type": "punto",
+          "settings": {
+            "bold": "Delicado con las páginas",
+            "text": "creá un hermoso relieve en tus libros en cuestión de segundos."
+          }
+        },
+        "punto_4": {
+          "type": "punto",
+          "settings": {
+            "bold": "Calidad y precisión",
+            "text": "diseñado y fabricado cuidadosamente para lograr un acabado elegante y duradero."
+          }
+        }
+      },
+      "block_order": [
+        "punto_1",
+        "punto_2",
+        "punto_3",
+        "punto_4"
+      ]
+    },
+    "legado": {
+      "type": "twp-legado",
+      "settings": {
+        "image_url": "https://dcdn-us.mitiendanube.com/stores/008/442/578/media/a9360fa6-06/webp/1024.webp",
+        "alt": "Libros con el sello en relieve",
+        "title": "Un recuerdo que pasa de generación en generación",
+        "text": "Un sello personalizado es mucho más que un simple accesorio: es un recuerdo para toda la vida que puede pasar de generación en generación, dejando una huella única y personal en los libros y recuerdos más especiales de tu familia."
       }
+    },
+    "lo_aman": {
+      "type": "twp-lo-aman",
+      "settings": {},
+      "blocks": {
+        "resena_1": {
+          "type": "resena",
+          "settings": {
+            "author": "Rach D.",
+            "stars": 5,
+            "text": "¡Estoy muy feliz! El sello llegó preparado con mucho cuidado, con cada pieza envuelta individualmente en papel de seda y dentro de su estuche. Los stickers dorados tienen el tamaño perfecto para estamparlos en relieve, aunque también puedo marcar directamente las páginas de mis libros. Estoy ansiosa por empezar a poner mi nombre en mi biblioteca. Mis libros favoritos tienen su propia historia, al igual que los libros de mis antepasados.",
+            "image_url": "https://dcdn-us.mitiendanube.com/stores/008/442/578/media/45333f28-resena-4/webp/1024.webp"
+          }
+        },
+        "resena_2": {
+          "type": "resena",
+          "settings": {
+            "author": "Iris C.",
+            "stars": 5,
+            "text": "¡Estaba esperando con muchísimas ganas que llegara mi sello personalizado y finalmente llegó hoy, 27/08/2024! Es una belleza y hace que mi amor por la lectura sea todavía más especial y divertido. Me encanta ver mi nombre completo grabado en relieve sobre los stickers dorados, ¡queda tan elegante y clásico! Es un sueño hecho realidad. 💗",
+            "image_url": "https://dcdn-us.mitiendanube.com/stores/008/442/578/media/9a7010ad-resena-5/webp/1024.webp"
+          }
+        },
+        "resena_3": {
+          "type": "resena",
+          "settings": {
+            "author": "Karen M.",
+            "stars": 5,
+            "text": "Hay algo increíblemente emotivo en dejar mi sello personal en mis libros favoritos. Es como dejar un legado, una pequeña parte de mí entre sus páginas. Cada vez que veo el sello en relieve, recuerdo todas las historias que viví a través de los libros y todas las que todavía me esperan.",
+            "image_url": "https://dcdn-us.mitiendanube.com/stores/008/442/578/media/94a895a4-resena-6/webp/1024.webp"
+          }
+        }
+      },
+      "block_order": [
+        "resena_1",
+        "resena_2",
+        "resena_3"
+      ]
+    },
+    "como_se_usa": {
+      "type": "twp-como-se-usa",
+      "settings": {
+        "image_url": "https://dcdn-us.mitiendanube.com/stores/008/442/578/media/e420f80a-05/source.webp",
+        "alt": "El embosador marcando el relieve en una hoja"
+      },
+      "blocks": {
+        "paso_1": {
+          "type": "paso",
+          "settings": {
+            "text": "Elegí el diseño de sello que más te guste y escribí tu texto personalizado."
+          }
+        },
+        "paso_2": {
+          "type": "paso",
+          "settings": {
+            "text": "Apoyá el embosador sobre una superficie plana y firme."
+          }
+        },
+        "paso_3": {
+          "type": "paso",
+          "settings": {
+            "text": "Alineá el embosador y presioná la palanca con firmeza para marcar el relieve."
+          }
+        },
+        "paso_4": {
+          "type": "paso",
+          "settings": {
+            "text": "Revisá el relieve y ajustá si hace falta."
+          }
+        }
+      },
+      "block_order": [
+        "paso_1",
+        "paso_2",
+        "paso_3",
+        "paso_4"
+      ]
+    },
+    "regalo": {
+      "type": "twp-banda",
+      "settings": {
+        "layout": "regalo",
+        "image_url": "https://dcdn-us.mitiendanube.com/stores/008/442/578/media/a9360fa6-06/webp/1024.webp",
+        "alt": "El embosador de regalo",
+        "title": "Regalos aún más especiales",
+        "subtitle": "",
+        "text": "¿Buscás el regalo perfecto? Nuestro sello personalizado en relieve le da un toque único y personal a la colección de cualquier amante de los libros, convirtiéndolo en un regalo original, especial y lleno de significado.",
+        "button": "Asegurá tu regalo",
+        "micro": "",
+        "bg_above": "#FEFDF9",
+        "bg_below": "#FEFDF9"
+      }
+    },
+    "comparativa": {
+      "type": "twp-comparativa",
+      "settings": {},
+      "blocks": {
+        "fila_1": {
+          "type": "fila",
+          "settings": {
+            "text": "Cuida las hojas"
+          }
+        },
+        "fila_2": {
+          "type": "fila",
+          "settings": {
+            "text": "Sin tinta"
+          }
+        },
+        "fila_3": {
+          "type": "fila",
+          "settings": {
+            "text": "Diseños personalizables"
+          }
+        },
+        "fila_4": {
+          "type": "fila",
+          "settings": {
+            "text": "Fácil de usar"
+          }
+        },
+        "fila_5": {
+          "type": "fila",
+          "settings": {
+            "text": "Garantía de 90 días"
+          }
+        }
+      },
+      "block_order": [
+        "fila_1",
+        "fila_2",
+        "fila_3",
+        "fila_4",
+        "fila_5"
+      ]
+    },
+    "faq": {
+      "type": "twp-faq",
+      "settings": {
+        "title": "PREGUNTAS"
+      },
+      "blocks": {
+        "pregunta_1": {
+          "type": "pregunta",
+          "settings": {
+            "question": "¿Cómo armo mi diseño?",
+            "answer": "<p>En la página del producto elegís el diseño, el color y escribís tu nombre. Ves la vista previa del sello antes de comprar y la usamos para fabricarlo.</p>"
+          }
+        },
+        "pregunta_2": {
+          "type": "pregunta",
+          "settings": {
+            "question": "¿En qué papeles funciona?",
+            "answer": "<p>En la primera hoja de los libros, sobres, tarjetas, papeles gruesos y en nuestros stickers dorados. No sirve para cartón.</p>"
+          }
+        },
+        "pregunta_3": {
+          "type": "pregunta",
+          "settings": {
+            "question": "¿Cuánto tarda en llegar?",
+            "answer": "<p>Lo recibís en 14 días corridos como máximo. Normalmente llega antes. Te mandamos el seguimiento cuando arranca la producción.</p>"
+          }
+        },
+        "pregunta_4": {
+          "type": "pregunta",
+          "settings": {
+            "question": "¿Cómo lo cuido?",
+            "answer": "<p>Presioná con fuerza moderada, guardalo en un lugar seco y limpialo con un paño seco. Las primeras veces probá en un papel borrador.</p>"
+          }
+        },
+        "pregunta_5": {
+          "type": "pregunta",
+          "settings": {
+            "question": "¿Qué pasa si llega con un problema?",
+            "answer": "<p>Escribinos con fotos y te lo reemplazamos o te devolvemos el dinero.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "pregunta_1",
+        "pregunta_2",
+        "pregunta_3",
+        "pregunta_4",
+        "pregunta_5"
+      ]
     }
   },
   "order": [
-    "landing"
+    "hero",
+    "resenas",
+    "productos",
+    "beneficios",
+    "banda",
+    "legado",
+    "lo_aman",
+    "como_se_usa",
+    "regalo",
+    "comparativa",
+    "faq"
   ]
 }

@@ -1,0 +1,39 @@
+{% comment %}
+  Preguntas del inicio (lienzo, fila 48): título en Passion One, acordeón de 820 px con signo + que gira 45° al abrir.
+  También se usa en la página «Preguntas frecuentes» (templates/page.preguntas-frecuentes.json).
+{% endcomment %}
+
+<section class="twp-faq">
+  <div class="twp-faq__in">
+    {%- if section.settings.title != blank -%}<h2>{{ section.settings.title }}</h2>{%- endif -%}
+    <div class="twp-faq__lista">
+      {%- for block in section.blocks -%}
+        <details {{ block.shopify_attributes }}>
+          <summary>
+            {{- block.settings.question -}}
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </summary>
+          <div class="twp-faq__r">{{ block.settings.answer }}</div>
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Preguntas",
+  "settings": [{ "type": "text", "id": "title", "label": "Título", "default": "PREGUNTAS" }],
+  "blocks": [
+    {
+      "type": "pregunta",
+      "name": "Pregunta",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Pregunta", "default": "¿Cuánto tarda en llegar?" },
+        { "type": "richtext", "id": "answer", "label": "Respuesta" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Preguntas" }]
+}
+{% endschema %}

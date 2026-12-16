@@ -1,0 +1,30 @@
+{% comment %}
+  Imagen con texto sobre crema («Un recuerdo que pasa de generación en generación»): foto 585 × 379 a la izquierda y texto a la
+  derecha; en celular, título y texto centrados y la foto debajo.
+{% endcomment %}
+
+<section class="twp-legado">
+  <div class="twp-legado__in">
+    <div class="twp-legado__foto">
+      {%- render 'rov-img', image: section.settings.image, url: section.settings.image_url, alt: section.settings.alt, width: 1024, height: 663, sizes: '(min-width: 768px) 585px, 350px' -%}
+    </div>
+    <div class="twp-legado__tx">
+      <h2>{{ section.settings.title }}</h2>
+      <p>{{ section.settings.text }}</p>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Inicio: imagen con texto",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Imagen" },
+    { "type": "text", "id": "image_url", "label": "Imagen: dirección externa de respaldo" },
+    { "type": "text", "id": "alt", "label": "Texto alternativo de la imagen" },
+    { "type": "text", "id": "title", "label": "Título", "default": "Un recuerdo que pasa de generación en generación" },
+    { "type": "textarea", "id": "text", "label": "Texto" }
+  ],
+  "presets": [{ "name": "Inicio: imagen con texto" }]
+}
+{% endschema %}

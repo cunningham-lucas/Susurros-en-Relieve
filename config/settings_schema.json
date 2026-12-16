@@ -1,7 +1,7 @@
 [
   {
     "name": "theme_info",
-    "theme_name": "Susurros - tipo Rovemira",
+    "theme_name": "Susurros - tipo TWP",
     "theme_version": "0.1.0",
     "theme_author": "Susurros en Relieve",
     "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
@@ -36,7 +36,7 @@
         "type": "color",
         "id": "color_brand",
         "label": "Verde de marca",
-        "default": "#40634F"
+        "default": "#366251"
       },
       {
         "type": "color",
@@ -70,7 +70,7 @@
         "max": 30,
         "step": 1,
         "unit": "%",
-        "default": 10
+        "default": 0
       },
       {
         "type": "range",
@@ -94,6 +94,23 @@
         "id": "design_logo_url_pattern",
         "label": "Dibujo de los diseños (carrito): patrón de dirección",
         "default": "https://sellos-susurros.pages.dev/logos/[codigo].svg"
+      },
+      {
+        "type": "range",
+        "id": "installments_clip",
+        "label": "Cuotas sin interés en los clips",
+        "min": 1,
+        "max": 12,
+        "step": 1,
+        "default": 2,
+        "info": "Con 1 no se muestra la línea de cuotas."
+      },
+      {
+        "type": "text",
+        "id": "designs_base_url",
+        "label": "Dirección base de los diseños",
+        "default": "https://sellos-susurros.pages.dev/",
+        "info": "Sitio donde están logos/, miniaturas/ e iniciales.json. Lo usan la vista previa del sello y el carrito."
       }
     ]
   },
@@ -117,7 +134,7 @@
         "id": "gift_1_no_en",
         "label": "Regalo 1: no viene con estas ediciones",
         "info": "Nombres de variante separados por coma. Vacío: viene con todas.",
-        "default": "Embosador clásico"
+        "default": ""
       },
       {
         "type": "image_picker",
