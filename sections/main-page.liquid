@@ -8,7 +8,7 @@
 
 <div class="twp-pagina twp-pagina--{{ page.handle }}">
   <h1>{{ page.title }}</h1>
-  <div class="twp-rte">{{ page.content }}</div>
+  {%- unless page.handle == 'preguntas-frecuentes' -%}<div class="twp-rte">{{ page.content }}</div>{%- endunless -%}
 
   {%- if page.handle == section.settings.contact_handle -%}
     {%- form 'contact', class: 'twp-contacto' -%}

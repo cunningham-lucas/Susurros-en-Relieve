@@ -3,9 +3,85 @@
     "main": {
       "type": "main-page",
       "settings": {}
+    },
+    "faq": {
+      "type": "twp-faq",
+      "settings": {
+        "title": "Preguntas frecuentes",
+        "solo_handle": "preguntas-frecuentes"
+      },
+      "blocks": {
+        "pregunta_1": {
+          "type": "pregunta",
+          "settings": {
+            "question": "¿Cómo armo mi diseño?",
+            "answer": "<p>En la página del producto elegís el diseño, el color y escribís tu nombre. Ves la vista previa del sello antes de comprar y la usamos para fabricarlo.</p>"
+          }
+        },
+        "pregunta_2": {
+          "type": "pregunta",
+          "settings": {
+            "question": "¿En qué papeles funciona?",
+            "answer": "<p>En la primera hoja de los libros, sobres, tarjetas, papeles gruesos y en nuestros stickers dorados. No sirve para cartón.</p>"
+          }
+        },
+        "pregunta_3": {
+          "type": "pregunta",
+          "settings": {
+            "question": "¿Cuánto tarda en llegar?",
+            "answer": "<p>Lo recibís en 14 días corridos como máximo. Normalmente llega antes. Te mandamos el seguimiento cuando arranca la producción.</p>"
+          }
+        },
+        "pregunta_4": {
+          "type": "pregunta",
+          "settings": {
+            "question": "¿Cómo lo cuido?",
+            "answer": "<p>Presioná con fuerza moderada, guardalo en un lugar seco y limpialo con un paño seco. Las primeras veces probá en un papel borrador.</p>"
+          }
+        },
+        "pregunta_5": {
+          "type": "pregunta",
+          "settings": {
+            "question": "¿Qué pasa si llega con un problema?",
+            "answer": "<p>Escribinos con fotos y te lo reemplazamos o te devolvemos el dinero.</p>"
+          }
+        },
+        "pregunta_x1": {
+          "type": "pregunta",
+          "settings": {
+            "question": "¿Cómo envío mi diseño personalizado para el embosador?",
+            "answer": "<p>¡Crear tu diseño único es muy fácil! Elegí el diseño de tu sello, escribí tu nombre y hacé clic en \"Agregar al carrito\". Empezamos a fabricar tu sello al siguiente día hábil y lo despachamos apenas está listo.</p>"
+          }
+        },
+        "pregunta_x2": {
+          "type": "pregunta",
+          "settings": {
+            "question": "¿Es compatible el clip con mi embosador?",
+            "answer": "<p>Sí: encaja en cualquier embosador Susurros en Relieve. Sacás el clip que tenés puesto y ponés el nuevo.</p>"
+          }
+        },
+        "pregunta_x3": {
+          "type": "pregunta",
+          "settings": {
+            "question": "¿Cuál es la política de devolución?",
+            "answer": "<p>Tenés 90 días desde que recibís tu pedido para pedir el reembolso total o un cambio. El producto tiene que estar en su estado original. Escribinos desde el <a href=\"/pages/contacto\">formulario de contacto</a> y te explicamos cómo seguir.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "pregunta_1",
+        "pregunta_2",
+        "pregunta_3",
+        "pregunta_4",
+        "pregunta_5",
+        "pregunta_x1",
+        "pregunta_x2",
+        "pregunta_x3"
+      ]
     }
   },
   "order": [
-    "main"
+    "main",
+    "faq"
   ]
 }

@@ -14,7 +14,7 @@
 {%- liquid
   case menu
     when 'principal'
-      assign lista = linklists['main-menu']
+      assign lista = linklists['menu-tienda']
     when 'tienda'
       assign lista = linklists['pie-tienda']
     when 'ayuda'
@@ -61,7 +61,7 @@ Cambios y devoluciones|{{ routes.root_url }}pages/cambios-y-devoluciones
 Preguntas frecuentes|{{ routes.root_url }}pages/preguntas-frecuentes
 Seguí tu pedido|{{ routes.root_url }}pages/seguimiento
     {%- when 'legales' -%}
-Términos y condiciones|{{ routes.root_url }}pages/terminos-y-condiciones
-Política de privacidad|{{ routes.root_url }}pages/politica-de-privacidad
+Términos y condiciones|{{ shop.terms_of_service.url | default: '/pages/terminos-y-condiciones' }}
+Política de privacidad|{{ shop.privacy_policy.url | default: '/pages/politica-de-privacidad' }}
   {%- endcase -%}
 {%- endif -%}

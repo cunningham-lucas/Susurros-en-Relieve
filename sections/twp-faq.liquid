@@ -3,6 +3,13 @@
   También se usa en la página «Preguntas frecuentes» (templates/page.preguntas-frecuentes.json).
 {% endcomment %}
 
+{%- liquid
+  assign ver = true
+  if section.settings.solo_handle != blank and page.handle != section.settings.solo_handle
+    assign ver = false
+  endif
+-%}
+{%- if ver -%}
 {{ 'twp-faq.css' | asset_url | stylesheet_tag }}
 
 <section class="twp-faq">
@@ -21,11 +28,18 @@
     </div>
   </div>
 </section>
+{%- endif -%}
 
 {% schema %}
 {
   "name": "Preguntas",
-  "settings": [{ "type": "text", "id": "title", "label": "Título", "default": "PREGUNTAS" }],
+  "settings": [
+    {
+      "type": "text",
+      "id": "solo_handle",
+      "label": "Mostrar solo en la página con este handle",
+      "info": "Vacío: se muestra siempre."
+    },{ "type": "text", "id": "title", "label": "Título", "default": "PREGUNTAS" }],
   "blocks": [
     {
       "type": "pregunta",
