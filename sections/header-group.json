@@ -2,9 +2,24 @@
   "type": "header",
   "name": "Encabezado",
   "sections": {
-    "navidad": { "type": "twp-navidad", "settings": {} },
-    "anuncio": { "type": "twp-anuncio", "settings": {} },
-    "header": { "type": "header", "settings": {} }
+    "navidad": {
+      "type": "twp-navidad",
+      "settings": {}
+    },
+    "anuncio": {
+      "type": "twp-anuncio",
+      "settings": {
+        "text": "¡Hasta 40 % de descuento y stickers dorados de regalo! · 10 % OFF extra con transferencia"
+      }
+    },
+    "header": {
+      "type": "header",
+      "settings": {}
+    }
   },
-  "order": ["navidad", "anuncio", "header"]
+  "order": [
+    "navidad",
+    "anuncio",
+    "header"
+  ]
 }
