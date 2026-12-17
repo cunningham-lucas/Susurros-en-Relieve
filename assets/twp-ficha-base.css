@@ -72,3 +72,11 @@
 @media (min-width: 768px) { .twp-ficha--stk, .twp-ficha--simple { padding-bottom: 88px; } }
 .ex-kc { position: relative; }
 .ex-thumbs-f > button { max-width: 100px; }
+
+/* Miniatura del sello en vivo (primera de la tira) */
+.ex-thumbs-f > button.ex-live { position: relative; background: #fbfaf6; cursor: pointer; }
+.ex-live-s { position: absolute; inset: 6px 6px 16px; display: block; }
+.ex-live-s svg { display: block; width: 100%; height: 100%; }
+.ex-live-t { position: absolute; left: 0; right: 0; bottom: 2px; font: 500 9px/1.2 Poppins, sans-serif; color: #121212; text-align: center; }
+@media (min-width: 768px) { .ex-live-s { inset: 8px 8px 22px; } .ex-live-t { font-size: 11px; bottom: 5px; } }
+.ex-thumbs-f > button { cursor: pointer; }

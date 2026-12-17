@@ -36,7 +36,7 @@
 
     /* ----- Vista previa del sello: la grande (en la galería) y la fija de celular comparten el dibujo ----- */
     if (perso && SE && stage) {
-      [stage, fija].forEach(function (s) { if (s) { s.innerHTML = SE.svg(); stages.push(s); } });
+      [stage, fija, q('[data-twp-live-s]', root)].forEach(function (s) { if (s) { s.innerHTML = SE.svg(); stages.push(s); } });
     }
     function dibujar() {
       if (!stages.length) return;
@@ -48,33 +48,43 @@
     /* Mientras se escribe se redibuja 120 ms después de la última tecla (personalizador.md, sección 6) */
     function dibujarLuego() { clearTimeout(pend); pend = setTimeout(dibujar, 120); }
 
-    /* ----- Galería: fotos y, en la última miniatura, la vista previa en vivo ----- */
-    var slides = qa('.twp-slide', gal), botones = thumbs ? qa('button', thumbs) : [], live = q('[data-twp-live]', root);
+    /* ----- Galería: fotos y, en la primera miniatura, el sello en vivo (índice -1). Flechas, arrastre y tira desplazable:
+       assets/galeria.js (window.SERgx) ----- */
+    var slides = qa('.twp-slide', gal), live = q('[data-twp-live]', root);
+    var botones = thumbs ? qa('button:not([data-twp-live])', thumbs) : [];
+    function actualFoto() { return slides.findIndex(function (s) { return s.classList.contains('ex-vis'); }); }
+    function enVivo() { return !!(stage && stage.classList.contains('on')); }
     function ver(k) {
       // k < 0: vista previa en vivo
       if (stage) stage.classList.toggle('on', k < 0 || !slides.length);
-      slides.forEach(function (s, j) { s.classList.toggle('ex-vis', j === k); });
-      botones.forEach(function (b, j) { b.classList.toggle('on', b === live ? k < 0 : j === k); });
+      if (k >= 0) slides.forEach(function (s, j) { s.classList.toggle('ex-vis', j === k); });
+      botones.forEach(function (b, j) { b.classList.toggle('on', k >= 0 && j === k); });
+      if (live) live.classList.toggle('on', k < 0);
     }
-    botones.forEach(function (b, j) { b.addEventListener('click', function () { ver(b === live ? -1 : j); }); });
-    function miniLive() {
-      if (!live) return;
-      var d = q('.ex-d.sel', perso) || q('.ex-d', perso), im = d && q('img', d);
-      var src = im ? im.getAttribute('src') || im.getAttribute('data-ex-src') : '';
-      live.innerHTML = src ? '<img src="' + src + '" alt="">' : '<span>Vista previa en vivo</span>';
-    }
-    /* Deslizar en celular cambia de foto */
+    botones.forEach(function (b, j) { b.addEventListener('click', function () { ver(j); }); });
+    if (live) live.addEventListener('click', function () { ver(-1); });
+    // La miniatura en vivo ya muestra el sello dibujado; queda por compatibilidad con quien la llama
+    function miniLive() {}
+    /* Deslizar en celular cambia de foto (con la vista previa encima, lo maneja galeria.js) */
     if (gal && slides.length > 1) {
       var x0 = null;
       gal.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
       gal.addEventListener('touchend', function (e) {
-        if (x0 === null || (stage && stage.classList.contains('on'))) { x0 = null; return; }
-        var dx = e.changedTouches[0].clientX - x0, a = slides.findIndex(function (s) { return s.classList.contains('ex-vis'); });
+        if (x0 === null || enVivo()) { x0 = null; return; }
+        var dx = e.changedTouches[0].clientX - x0, a = actualFoto();
         x0 = null;
         if (Math.abs(dx) < 40) return;
         ver(Math.max(0, Math.min(slides.length - 1, a + (dx < 0 ? 1 : -1))));
       }, { passive: true });
     }
+    if (gal && window.SERgx) window.SERgx({
+      marco: gal,
+      tira: thumbs,
+      pasos: function () { var p = live && stage ? [-1] : []; slides.forEach(function (s, j) { p.push(j); }); return p; },
+      actual: function () { return enVivo() ? -1 : Math.max(0, actualFoto()); },
+      ir: ver,
+      deslizar: enVivo
+    });
 
     /* ----- Vista previa fija en celular, solo mientras se edita ----- */
     function fijar(on) { if (fija) fija.classList.toggle('on', !!on && movil()); }

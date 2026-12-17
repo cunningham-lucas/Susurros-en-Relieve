@@ -15,6 +15,7 @@
 <script src="{{ 'sello-datos.js' | asset_url }}" defer></script>
 <script src="{{ 'sello-motor.js' | asset_url }}" defer></script>
 <script src="{{ 'sello-mono.js' | asset_url }}" defer></script>
+<script src="{{ 'galeria.js' | asset_url }}" defer></script>
 <script src="{{ 'twp-ficha.js' | asset_url }}" defer></script>
 
 {%- liquid
@@ -194,6 +195,10 @@
       </div>
       {%- if n_fotos > 1 or perso -%}
         <div class="ex-thumbs ex-thumbs-f" data-twp-thumbs>
+          {%- if perso -%}
+            {%- comment -%} Primera miniatura: el sello en vivo (se dibuja igual que la vista previa grande) {%- endcomment -%}
+            <button type="button" class="ex-live" aria-label="Vista previa en vivo de tu sello" data-twp-live><span class="ex-live-s" data-twp-live-s></span><span class="ex-live-t" aria-hidden="true">Tu sello</span></button>
+          {%- endif -%}
           {%- for media in product.media -%}
             <button type="button" class="ex-tf{% if forloop.first %} on{% endif %}" aria-label="Ver foto {{ forloop.index }}">
               {{ media.preview_image | image_url: width: 200 | image_tag: loading: 'lazy', alt: '' }}
@@ -203,9 +208,6 @@
               <button type="button" class="ex-tf on" aria-label="Ver foto 1"><img src="{{ respaldo | replace: '-1024-1024.', '-480-0.' }}" alt="" width="200" height="200" loading="lazy"></button>
             {%- endif -%}
           {%- endfor -%}
-          {%- if perso -%}
-            <button type="button" class="ex-live" aria-label="Vista previa en vivo de tu sello" data-twp-live></button>
-          {%- endif -%}
         </div>
       {%- endif -%}
     </div>
