@@ -132,11 +132,11 @@ T={}
 # 1. Confirmación de pedido
 T['01-confirmacion-pedido']=('{% if pendiente %}Recibimos tu pedido {{ name }}: falta el pago{% else %}Recibimos tu pedido {{ name }}{% endif %}',
  '''{% assign pendiente = false %}{% if financial_status == 'pending' or financial_status == 'unpaid' %}{% assign pendiente = true %}{% endif %}
-'''+cab('Pedido {{ name }}','{% if pendiente %}Te faltan los datos para transferir: están en el botón.{% else %}Pedido {{ name }} confirmado. Te contamos cómo sigue.{% endif %}')
+'''+cab('Pedido {{ name }}','{% if pendiente %}Falta la transferencia: te dejamos el alias y cómo avisarnos.{% else %}Pedido {{ name }} confirmado. Te contamos cómo sigue.{% endif %}')
  +'''  {% if pendiente %}
 '''+titular('Tu pedido está reservado. Falta la transferencia.','Pedido <strong style="color:#121212;">{{ name }}</strong> · Total a transferir: <strong style="color:#121212;">{{ total_price | money }}</strong>')
- +parrafo('En el botón están los datos para transferir (alias y monto exactos de este pedido). Cuando el pago se acredita, tu sello entra a fabricación. No hace falta que mandes el comprobante.')
- +boton('{{ order_status_url }}','Ver los datos para transferir')
+ +parrafo('Transferí el total al alias <strong style="color:#121212;">susurrosenrelieve</strong> (Mercado Pago) y mandanos el comprobante por WhatsApp con tu número de pedido. Apenas lo vemos acreditado te confirmamos y tu sello entra a fabricación. Reservamos tu pedido durante 48 horas.')
+ +boton('https://w.app/susurrosenrelieve','Enviar el comprobante por WhatsApp')
  +'''  {% else %}
 '''+titular('¡Gracias! Ya estamos con tu sello.','Pedido <strong style="color:#121212;">{{ name }}</strong> · Pago confirmado')
  +'''  {% endif %}

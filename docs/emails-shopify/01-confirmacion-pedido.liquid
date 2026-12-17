@@ -23,7 +23,7 @@
 </head>
 <body style="margin:0; padding:0; background-color:#F3F1EC;">
 {% assign plazo_total = 'entre 10 y 14 días hábiles' %}
-<div style="display:none; max-height:0; overflow:hidden; mso-hide:all; font-size:1px; line-height:1px; color:#F3F1EC;">{% if pendiente %}Te faltan los datos para transferir: están en el botón.{% else %}Pedido {{ name }} confirmado. Te contamos cómo sigue.{% endif %}</div>
+<div style="display:none; max-height:0; overflow:hidden; mso-hide:all; font-size:1px; line-height:1px; color:#F3F1EC;">{% if pendiente %}Falta la transferencia: te dejamos el alias y cómo avisarnos.{% else %}Pedido {{ name }} confirmado. Te contamos cómo sigue.{% endif %}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#F3F1EC;">
 <tr><td align="center" style="padding:24px 12px;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px; background-color:#FFFFFF; border:1px solid #E5E1D8;">
@@ -38,10 +38,10 @@
     <h1 class="sr-h1" style="margin:0; font-family:'Alike', Georgia, 'Times New Roman', serif; font-size:28px; line-height:36px; font-weight:400; color:#121212;">Tu pedido está reservado. Falta la transferencia.</h1>
     <p style="margin:12px 0 0; font-family:'Poppins', Arial, Helvetica, sans-serif; font-size:15px; line-height:24px; color:#575757;">Pedido <strong style="color:#121212;">{{ name }}</strong> · Total a transferir: <strong style="color:#121212;">{{ total_price | money }}</strong></p>
   </td></tr>
-  <tr><td style="padding:16px 32px 0;" class="sr-pad"><p style="margin:0; font-family:'Poppins', Arial, Helvetica, sans-serif; font-size:15px; line-height:24px; color:#242424;">En el botón están los datos para transferir (alias y monto exactos de este pedido). Cuando el pago se acredita, tu sello entra a fabricación. No hace falta que mandes el comprobante.</p></td></tr>
+  <tr><td style="padding:16px 32px 0;" class="sr-pad"><p style="margin:0; font-family:'Poppins', Arial, Helvetica, sans-serif; font-size:15px; line-height:24px; color:#242424;">Transferí el total al alias <strong style="color:#121212;">susurrosenrelieve</strong> (Mercado Pago) y mandanos el comprobante por WhatsApp con tu número de pedido. Apenas lo vemos acreditado te confirmamos y tu sello entra a fabricación. Reservamos tu pedido durante 48 horas.</p></td></tr>
   <tr><td align="center" style="padding:24px 32px 8px;" class="sr-pad sr-btn">
     <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" bgcolor="#366251" style="border-radius:6px;">
-      <a href="{{ order_status_url }}" target="_blank" style="display:inline-block; padding:15px 32px; font-family:'Poppins', Arial, Helvetica, sans-serif; font-size:16px; line-height:20px; font-weight:600; color:#FFFFFF; text-decoration:none; border-radius:6px;">Ver los datos para transferir</a>
+      <a href="https://w.app/susurrosenrelieve" target="_blank" style="display:inline-block; padding:15px 32px; font-family:'Poppins', Arial, Helvetica, sans-serif; font-size:16px; line-height:20px; font-weight:600; color:#FFFFFF; text-decoration:none; border-radius:6px;">Enviar el comprobante por WhatsApp</a>
     </td></tr></table>
   </td></tr>
   {% else %}
