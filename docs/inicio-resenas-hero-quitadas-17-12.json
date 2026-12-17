@@ -1,0 +1,60 @@
+{
+  "blocks": {
+    "resena_1": {
+      "type": "resena",
+      "settings": {
+        "author": "Cindy A.",
+        "text": "¡¡¡NO PUEDO ESTAR MÁS FELIZ!!! Vino perfectamente empaquetado, se nota que es un producto de excelente calidad y es un regalo súper original.",
+        "image_url": "inicio-resena-1.jpg"
+      }
+    },
+    "resena_2": {
+      "type": "resena",
+      "settings": {
+        "author": "Tianna W.",
+        "text": "¡Este sello en relieve es perfecto para cualquier amante de los libros! Le da un toque personal y único a cada libro de mi colección.",
+        "image_url": "inicio-resena-2.jpg"
+      }
+    },
+    "resena_3": {
+      "type": "resena",
+      "settings": {
+        "author": "Annicka A.",
+        "text": "¡Me encanta! El envío fue excelente y la calidad también. Es fácil de usar y queda hermoso.",
+        "image_url": "inicio-resena-3.jpg"
+      }
+    },
+    "resena_4": {
+      "type": "resena",
+      "settings": {
+        "author": "Rach D.",
+        "text": "¡Estoy muy feliz! El sello llegó preparado con mucho cuidado, con cada pieza envuelta individualmente en papel de seda y dentro de su estuche. Los stickers dorados tienen el tamaño perfecto para estamparlos en relieve, aunque también puedo marcar directamente las páginas de mis libros.",
+        "image_url": "inicio-resena-4.jpg"
+      }
+    },
+    "resena_5": {
+      "type": "resena",
+      "settings": {
+        "author": "Iris C.",
+        "text": "¡Estaba esperando con muchísimas ganas que llegara mi sello personalizado y finalmente llegó! Es una belleza y hace que mi amor por la lectura sea todavía más especial y divertido.",
+        "image_url": "inicio-resena-5.jpg"
+      }
+    },
+    "resena_6": {
+      "type": "resena",
+      "settings": {
+        "author": "Karen M.",
+        "text": "Hay algo increíblemente emotivo en dejar mi sello personal en mis libros favoritos. Es como dejar un legado, una pequeña parte de mí entre sus páginas.",
+        "image_url": "inicio-resena-6.jpg"
+      }
+    }
+  },
+  "block_order": [
+    "resena_1",
+    "resena_2",
+    "resena_3",
+    "resena_4",
+    "resena_5",
+    "resena_6"
+  ]
+}
