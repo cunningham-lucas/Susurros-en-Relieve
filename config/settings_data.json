@@ -10,10 +10,10 @@
 {
   "current": {
     "main_product": "embosador-personalizado",
-    "transfer_discount_percent": 15,
+    "transfer_discount_percent": 0,
     "installments": 3,
-    "show_transfer_button": true,
-    "transfer_checkout_url": "/discount/TRANSFERENCIA?redirect=/checkout",
+    "show_transfer_button": false,
+    "transfer_checkout_url": "/checkout",
     "warranty_product": "garantia-de-por-vida",
     "upsell_product": "stickers-dorados-pack-de-100",
     "sections": {
