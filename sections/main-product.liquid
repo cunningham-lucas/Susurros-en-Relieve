@@ -148,6 +148,7 @@
     <script src="{{ 'mono.js' | asset_url }}" defer></script>
   {%- endif -%}
 {%- endif -%}
+<script src="{{ 'galeria.js' | asset_url }}" defer></script>
 <script src="{{ 'ficha.js' | asset_url }}" defer></script>
 
 <div class="ms-ficha ms-ficha--{{ modo }}" data-ms-ficha>
@@ -207,8 +208,15 @@
           </div>
         {%- endif -%}
       </div>
-      {%- if n_fotos > 1 -%}
+      {%- if n_fotos > 1 or modo == 'sello' or modo == 'mono' -%}
         <div class="ms-gal__t" data-ms-gal-t>
+          {%- if modo == 'sello' or modo == 'mono' -%}
+            {%- comment -%} Primera miniatura: el sello en vivo (se dibuja igual que la vista previa grande) {%- endcomment -%}
+            <button type="button" class="ms-gal__b ms-gal__b--vivo" data-ms-gal-vivo aria-label="Vista previa de tu sello">
+              <span class="ms-gal__vivo" data-ms-sello></span>
+              <span class="ms-gal__vivo-t" aria-hidden="true">Tu sello</span>
+            </button>
+          {%- endif -%}
           {%- if product.media.size > 0 -%}
             {%- for media in product.media -%}
               <button type="button" class="ms-gal__b{% if forloop.first %} sel{% endif %}" aria-label="Foto {{ forloop.index }}">

@@ -5,7 +5,8 @@
    - Lo que viaja al carrito como propiedades de la línea: Diseño (código de producción), Color, Frase superior y Nombre
      (o Iniciales en los monogramas). «_Nombre del diseño» es solo para mostrarlo en el carrito.
    - Ediciones (variantes): precio de arriba, tarjeta elegida y colores tachados por edición.
-   - Galería: miniaturas, contador y, encima, la vista previa mientras se personaliza (en celular, fija arriba).
+   - Galería: miniaturas (la primera es el sello en vivo), contador, flechas y, encima, la vista previa mientras se personaliza
+     (en celular, fija arriba).
    - Agregar al carrito sin salir de la página (SER.cart de theme.js); sin nombre válido no se agrega.
    Otro script puede enterarse de cada cambio: document.addEventListener('ser:personalizacion', e => e.detail). */
 (function () {
@@ -17,21 +18,42 @@
   function plata(c) { return SER.plata ? SER.plata(c) : '$' + Math.round(c / 100).toLocaleString('es-AR'); }
   function movil() { return window.innerWidth < 768; }
 
-  function galeria(root) {
+  /* Galería: foto grande que se desliza, miniaturas y, como primera miniatura, el sello en vivo (índice -1).
+     Flechas, teclado, arrastre con el mouse y tira de miniaturas desplazable: assets/galeria.js (window.SERgx). */
+  function galeria(root, stage) {
     var v = q('[data-ms-gal-v]', root), t = q('[data-ms-gal-t]', root), n = q('[data-ms-gal-i]', root);
-    if (!v) return { ir: function () {} };
-    var bt = t ? qa('button', t) : [];
-    function actual() { return Math.round(v.scrollLeft / (v.clientWidth || 1)); }
+    if (!v) return { ir: function () {}, marcar: function () {} };
+    var bt = t ? qa('button:not([data-ms-gal-vivo])', t) : [], vivo = t && q('[data-ms-gal-vivo]', t);
+    var conVivo = !!(vivo && stage);
+    function enVivo() { return !!(stage && stage.classList.contains('on')); }
+    function foto() { return Math.round(v.scrollLeft / (v.clientWidth || 1)); }
+    function actual() { return enVivo() ? -1 : foto(); }
     function marcar() {
       var i = actual();
-      if (n) n.textContent = i + 1;
+      if (n) n.textContent = Math.max(0, foto()) + 1;
       bt.forEach(function (b, k) { b.classList.toggle('sel', k === i); });
+      if (vivo) vivo.classList.toggle('sel', i === -1);
     }
-    function ir(i, suave) { v.scrollTo({ left: i * v.clientWidth, behavior: suave ? 'smooth' : 'auto' }); }
-    bt.forEach(function (b, k) { b.addEventListener('click', function () { ir(k, true); root.dispatchEvent(new CustomEvent('ms:fotos')); }); });
+    function ir(i, suave) {
+      if (i < 0) { if (stage) stage.classList.add('on'); marcar(); return; }
+      if (stage) stage.classList.remove('on');
+      v.scrollTo({ left: i * v.clientWidth, behavior: suave ? 'smooth' : 'auto' });
+      marcar();
+    }
+    bt.forEach(function (b, k) { b.addEventListener('click', function () { ir(k, true); }); });
+    if (vivo) vivo.addEventListener('click', function () { ir(-1); });
     var tm;
     v.addEventListener('scroll', function () { clearTimeout(tm); tm = setTimeout(marcar, 80); }, { passive: true });
-    return { ir: ir };
+    if (window.SERgx) window.SERgx({
+      marco: q('.ms-gal__marco', root),
+      tira: t,
+      pasos: function () { var p = conVivo ? [-1] : []; for (var k = 0; k < bt.length; k++) p.push(k); if (!bt.length && v.children.length) p.push(0); return p; },
+      actual: actual,
+      ir: function (k) { ir(k, true); },
+      deslizar: enVivo
+    });
+    marcar();
+    return { ir: ir, marcar: marcar };
   }
 
   function ficha(root) {
@@ -40,13 +62,13 @@
     try { CFG = JSON.parse(dato.textContent); } catch (e) {}
     var form = q('[data-ms-form]', root);
     if (!form) return;
-    var gal = galeria(root);
     var MODO = CFG.modo, PERSO = MODO === 'sello' || MODO === 'mono';
     var S = MODO === 'sello' ? window.exSello : MODO === 'mono' ? window.exMono : null;
     var comprar = q('[data-ms-comprar]', root), errForm = q('[data-ms-err-form]', root);
     var texto = q('[data-ms-texto]', root), slot = q('[data-ms-slot]', root), err = q('[data-ms-err]', root), cont = q('[data-ms-cont]', root);
     var stage = q('[data-ms-stage]', root), fija = q('[data-ms-fija]', root), perso = q('#ex-perso', root);
     var svgs = [], DIS = [], cod = '';
+    var gal = galeria(root, (MODO === 'sello' || MODO === 'mono') ? stage : null);
 
     /* ---------- Variante elegida ---------- */
     function variante() {
@@ -105,7 +127,7 @@
       svgs.forEach(function (el) { S.pintar(el, cod, { sup: frase(), inf: t }); });
     }
     function fijar(on) { if (fija) fija.classList.toggle('on', !!on && movil()); }
-    function editando() { fijar(true); if (stage && S) stage.classList.add('on'); }
+    function editando() { fijar(true); if (stage && S) { stage.classList.add('on'); gal.marcar(); } }
     function avisar() {
       var c = q('[data-ms-colores] input:checked', root), v = variante();
       document.dispatchEvent(new CustomEvent('ser:personalizacion', { detail: { diseno: cod, color: c ? c.value : '', frase: frase(), texto: limpio(), variante: v && v.id } }));
@@ -181,8 +203,8 @@
         texto.addEventListener('focus', editando);
       }
       var vf = q('[data-ms-ver-fotos]', root);
-      if (vf) vf.addEventListener('click', function () { stage.classList.remove('on'); });
-      root.addEventListener('ms:fotos', function () { if (stage) stage.classList.remove('on'); });
+      if (vf) vf.addEventListener('click', function () { stage.classList.remove('on'); gal.marcar(); });
+      root.addEventListener('ms:fotos', function () { if (stage) stage.classList.remove('on'); gal.marcar(); });
       if (perso && 'IntersectionObserver' in window) new IntersectionObserver(function (es) { if (!es[0].isIntersecting) fijar(false); }).observe(perso);
       contar();
     }

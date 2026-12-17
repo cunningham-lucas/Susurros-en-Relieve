@@ -713,3 +713,11 @@ label.ex-legend {
 .ms-ficha--gift .ex-rating {
   display: none;
 }
+
+/* Miniatura del sello en vivo (primera de la tira) */
+.ms-gal__b--vivo{position:relative;background:#FBFAF6;cursor:pointer}
+.ms-gal__vivo{position:absolute;inset:6px 6px 16px;display:block}
+.ms-gal__vivo svg{display:block;width:100%;height:100%}
+.ms-gal__vivo-t{position:absolute;left:0;right:0;bottom:2px;font:500 9px/1.2 Poppins,sans-serif;color:#121212;text-align:center}
+@media (min-width:768px){.ms-gal__vivo{inset:8px 8px 22px}.ms-gal__vivo-t{font-size:11px;bottom:5px}}
+.ms-gal__b{cursor:pointer}
