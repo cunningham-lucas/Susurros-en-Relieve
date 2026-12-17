@@ -1,11 +1,11 @@
 {
   "current": {
     "main_product": "sello-personalizado",
-    "transfer_discount_percent": 15,
+    "transfer_discount_percent": 0,
     "installments": 3,
     "installments_clip": 2,
-    "show_transfer_button": true,
-    "transfer_checkout_url": "/discount/TRANSFERENCIA?redirect=/checkout",
+    "show_transfer_button": false,
+    "transfer_checkout_url": "/checkout",
     "gift_1_no_en": "",
     "warranty_product": "garantia-de-por-vida",
     "upsell_product": "stickers-pack-de-100",
