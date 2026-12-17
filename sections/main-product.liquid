@@ -11,6 +11,20 @@
 {%- unless template.name == 'product' -%}
   {{ 'ficha.css' | asset_url | stylesheet_tag }}
 {%- endunless -%}
+{%- assign rov_cats = section.blocks | where: 'type', 'catalogo' -%}
+{%- if rov_cats.size > 0 and section.settings.preview and section.settings.enable_personalizer -%}
+  {%- comment -%} Vista previa del sello: mismo motor y mismas imágenes que los temas tipo TWP y tipo MiSello {%- endcomment -%}
+  <script>
+    window.EX_IMG = {
+      base: {{ section.settings.designs_base_url | default: 'https://sellos-susurros.pages.dev/' | json }},
+      logo: ['logos/', '.svg'],
+      mini: ['miniaturas/', '.png'],
+      v: { 'MIT-05': 'MIT-05-v2', 'GAT-17': 'GAT-17-v2', 'MIT-16': 'MIT-16-v2', 'SVA-22': 'SVA-22-v2' }
+    };
+  </script>
+  <script src="{{ 'sellos.js' | asset_url }}" defer></script>
+{%- endif -%}
+<script src="{{ 'galeria.js' | asset_url }}" defer></script>
 <script src="{{ 'ficha.js' | asset_url }}" defer></script>
 
 {%- liquid
@@ -44,12 +58,21 @@
   assign color_defecto = section.settings.default_color | strip
   assign frases = section.settings.phrases | newline_to_br | split: '<br />'
   assign catalogos = section.blocks | where: 'type', 'catalogo'
+  assign con_preview = false
+  if catalogos.size > 0 and section.settings.preview and section.settings.enable_personalizer
+    assign con_preview = true
+  endif
 -%}
 
 <div class="rov-ficha" data-ser-ficha>
+  {%- if con_preview -%}
+    {%- comment -%} Vista previa fija arriba, en celular, mientras se personaliza {%- endcomment -%}
+    <div class="rov-fija" role="region" aria-label="Vista previa del sello mientras editás" data-rov-fija><div data-rov-sello></div></div>
+  {%- endif -%}
   <div class="rov-ficha__cols">
     {%- comment -%} Galería {%- endcomment -%}
     <div class="rov-galeria" data-rov-galeria>
+      <div class="rov-gal-m" data-rov-gal-m>
       <div class="rov-gal-v" data-rov-gal-v tabindex="0" aria-label="Fotos del producto">
         {%- for media in product.media -%}
           <div class="rov-gal-s">
@@ -84,7 +107,23 @@
       </div>
       {%- if product.media.size > 1 -%}
         <span class="rov-gal-n" aria-hidden="true"><span data-rov-gal-i>1</span> / {{ product.media.size }}</span>
+      {%- endif -%}
+      {%- if con_preview -%}
+        {%- comment -%} Vista previa del sello, encima de las fotos mientras se personaliza {%- endcomment -%}
+        <div class="rov-stage" data-ser-preview data-rov-stage>
+          <div data-rov-sello></div>
+          <button type="button" class="rov-stage__f" data-rov-ver-fotos>{{ section.settings.preview_photos_button | default: 'Ver fotos' }}</button>
+        </div>
+      {%- endif -%}
+      </div>
+      {%- if product.media.size > 1 or con_preview -%}
         <div class="rov-gal-t" data-rov-gal-t>
+          {%- if con_preview -%}
+            <button type="button" class="rov-gal-b rov-gal-b--vivo" data-rov-vivo aria-label="Vista previa de tu sello">
+              <span class="rov-gal-vivo" data-rov-sello></span>
+              <span class="rov-gal-vivo-t" aria-hidden="true">{{ section.settings.preview_thumb_label | default: 'Tu sello' }}</span>
+            </button>
+          {%- endif -%}
           {%- for media in product.media -%}
             <button type="button" class="rov-gal-b{% if forloop.first %} sel{% endif %}" aria-label="Foto {{ forloop.index }}">
               {{ media.preview_image | image_url: width: 200 | image_tag: loading: 'lazy', alt: '' }}
@@ -92,8 +131,6 @@
           {%- endfor -%}
         </div>
       {%- endif -%}
-      {%- comment -%} Lugar reservado para un módulo de vista previa del sello (hoy no hay): ver SER.onPersonalizacion en ficha.js {%- endcomment -%}
-      <div data-ser-preview hidden></div>
     </div>
 
     <div class="rov-info">
@@ -544,6 +581,7 @@
   <script type="application/json" data-ser-ficha-data>
     {
       "max": {{ max | json }},
+      "vacio": {{ section.settings.preview_empty | default: 'TU NOMBRE' | json }},
       "colorDefecto": {{ color_defecto | json }},
       "errores": {
         "vacio": {{ section.settings.error_empty | json }},
@@ -797,6 +835,42 @@
       "id": "sticky_button",
       "label": "Botón de la barra fija",
       "default": "Elegir oferta"
+    },
+    {
+      "type": "header",
+      "content": "Vista previa del sello"
+    },
+    {
+      "type": "checkbox",
+      "id": "preview",
+      "label": "Mostrar la vista previa del sello",
+      "info": "Dibuja el sello con el diseño, la frase y el nombre elegidos: encima de las fotos mientras se personaliza y como primera miniatura.",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "designs_base_url",
+      "label": "Dirección de las imágenes de los diseños",
+      "info": "Carpeta con logos/<CÓDIGO>.svg y miniaturas/<CÓDIGO>.png.",
+      "default": "https://sellos-susurros.pages.dev/"
+    },
+    {
+      "type": "text",
+      "id": "preview_empty",
+      "label": "Texto de la vista previa mientras no se escribe nada",
+      "default": "TU NOMBRE"
+    },
+    {
+      "type": "text",
+      "id": "preview_thumb_label",
+      "label": "Texto de la miniatura",
+      "default": "Tu sello"
+    },
+    {
+      "type": "text",
+      "id": "preview_photos_button",
+      "label": "Botón para volver a las fotos",
+      "default": "Ver fotos"
     }
   ],
   "blocks": [

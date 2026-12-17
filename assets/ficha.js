@@ -4,10 +4,10 @@
 
    Al pedido viajan como datos de la línea (line item properties): Color, Diseño (el código), Nombre y Frase superior.
 
-   ENGANCHE PARA LA VISTA PREVIA DEL SELLO (hoy no hay): un módulo aparte se suscribe con
+   VISTA PREVIA DEL SELLO: la dibuja este mismo archivo con assets/sellos.js (window.exSello), en [data-rov-sello]
+   (encima de las fotos, primera miniatura y fija arriba en celular). Otro módulo puede enterarse de cada cambio con
      SER.onPersonalizacion(function (p) { ... })
-   y recibe, al suscribirse y en cada cambio, p = { diseno, disenoNombre, frase, nombre, color, edicion, varianteId }.
-   Tiene un lugar reservado en la galería: el elemento [data-ser-preview] (oculto). */
+   y recibe, al suscribirse y en cada cambio, p = { diseno, disenoNombre, frase, nombre, color, edicion, varianteId }. */
 (function () {
   'use strict';
 
@@ -351,33 +351,151 @@
       }).observe(comprar);
     }
 
-    /* Galería: las miniaturas llevan a su foto; al deslizar se actualizan el contador y la miniatura marcada */
+    /* Vista previa del sello (assets/sellos.js, window.exSello): encima de las fotos mientras se personaliza, como primera
+       miniatura de la galería y, en celular, fija arriba. Se dibuja con el diseño, la frase y el nombre elegidos. */
+    var S = window.exSello;
+    var stage = q('[data-rov-stage]', root), fija = q('[data-rov-fija]', root), vivo = q('[data-rov-vivo]', root);
+    var svgs = [];
+    if (S && stage) {
+      qa('[data-rov-sello]', root).forEach(function (h) {
+        h.innerHTML = S.svg();
+        svgs.push(h.firstChild);
+      });
+    } else {
+      // Sin motor (no cargó el script): no se muestra la miniatura vacía
+      if (vivo) vivo.remove();
+      vivo = null;
+      stage = null;
+    }
+    var tDib = 0;
+    function dibujar(p) {
+      if (!svgs.length || !p || !p.diseno) return;
+      clearTimeout(tDib);
+      tDib = setTimeout(function () {
+        svgs.forEach(function (el) {
+          S.pintar(el, p.diseno, { sup: p.frase, inf: p.nombre || datos.vacio || 'TU NOMBRE' });
+        });
+      }, 60);
+    }
+    function movil() {
+      return window.innerWidth < 768;
+    }
+    function fijar(on) {
+      if (fija) fija.classList.toggle('on', !!on && movil() && !!stage);
+    }
+
+    /* Galería: foto grande que se desliza, contador y miniaturas (la primera es el sello en vivo, índice -1).
+       Flechas, teclado, arrastre con el mouse y tira de miniaturas desplazable: assets/galeria.js (window.SERgx). */
     var gal = q('[data-rov-galeria]', root);
     var vista = gal && q('[data-rov-gal-v]', gal);
+    var marcarGal = function () {};
+    var irGal = function () {};
     if (vista) {
-      var minis = qa('.rov-gal-b', gal);
+      var minis = qa('.rov-gal-b:not([data-rov-vivo])', gal);
       var num = q('[data-rov-gal-i]', gal);
       var pend = 0;
+      var enVivo = function () {
+        return !!(stage && stage.classList.contains('on'));
+      };
+      var foto = function () {
+        return Math.round(vista.scrollLeft / Math.max(1, vista.clientWidth));
+      };
+      marcarGal = function () {
+        var k = enVivo() ? -1 : foto();
+        if (num) num.textContent = foto() + 1;
+        minis.forEach(function (b, i) {
+          b.classList.toggle('sel', i === k);
+        });
+        if (vivo) vivo.classList.toggle('sel', k === -1);
+      };
+      irGal = function (k) {
+        if (k < 0) {
+          if (stage) stage.classList.add('on');
+          marcarGal();
+          return;
+        }
+        if (stage) stage.classList.remove('on');
+        vista.scrollTo({ left: k * vista.clientWidth, behavior: quieto ? 'auto' : 'smooth' });
+        marcarGal();
+      };
       minis.forEach(function (b, k) {
         b.addEventListener('click', function () {
-          vista.scrollTo({ left: k * vista.clientWidth, behavior: quieto ? 'auto' : 'smooth' });
+          irGal(k);
         });
       });
+      if (vivo)
+        vivo.addEventListener('click', function () {
+          irGal(-1);
+        });
+      var vf = q('[data-rov-ver-fotos]', root);
+      if (vf)
+        vf.addEventListener('click', function () {
+          irGal(foto());
+        });
       vista.addEventListener(
         'scroll',
         function () {
           if (pend) return;
           pend = requestAnimationFrame(function () {
             pend = 0;
-            var k = Math.round(vista.scrollLeft / Math.max(1, vista.clientWidth));
-            if (num) num.textContent = k + 1;
-            minis.forEach(function (b, i) {
-              b.classList.toggle('sel', i === k);
-            });
+            marcarGal();
           });
         },
         { passive: true }
       );
+      if (window.SERgx)
+        window.SERgx({
+          marco: q('[data-rov-gal-m]', gal),
+          tira: q('[data-rov-gal-t]', gal),
+          pasos: function () {
+            var p = stage && vivo ? [-1] : [];
+            var n = Math.max(1, vista.children.length);
+            for (var k = 0; k < n; k++) p.push(k);
+            return p;
+          },
+          actual: function () {
+            return enVivo() ? -1 : foto();
+          },
+          ir: irGal,
+          deslizar: enVivo
+        });
+      marcarGal();
+    }
+
+    /* Mientras se personaliza (diseño, frase o nombre) se ve el sello; en celular queda fijo arriba hasta salir de esa parte */
+    function editando() {
+      if (!stage) return;
+      irGal(-1);
+      fijar(true);
+    }
+    if (stage) {
+      SER.onPersonalizacion(dibujar);
+      form.addEventListener('change', function (e) {
+        var n = e.target.name;
+        if (n === 'properties[Diseño]' || n === 'properties[Frase superior]') editando();
+      });
+      if (nombre) {
+        nombre.addEventListener('focus', editando);
+        nombre.addEventListener('input', function () {
+          if (!stage.classList.contains('on')) editando();
+        });
+      }
+      var zona = q('[data-rov-disenos]', root);
+      var campoN = nombre && nombre.closest('.rov-campo');
+      if ('IntersectionObserver' in window && (zona || campoN)) {
+        var vis = {};
+        var io = new IntersectionObserver(function (es) {
+          es.forEach(function (x) {
+            vis[x.target === zona ? 'z' : 'n'] = x.isIntersecting;
+          });
+          if (!vis.z && !vis.n) fijar(false);
+        });
+        if (zona) io.observe(zona);
+        if (campoN) io.observe(campoN);
+      }
+      window.addEventListener('load', function () {
+        dibujar(ultimo);
+      });
     }
 
     /* Las estrellas llevan a las reseñas solo si hay reseñas en la página */
