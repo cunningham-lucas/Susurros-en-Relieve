@@ -3,14 +3,14 @@
   (envío gratis, pago seguro…). En las fichas de clips, «sello» pasa a «clip» (como hacía la ficha de Tiendanube).
 {% endcomment %}
 
-{%- capture ver -%}{%- render 'ms-ver', solo: section.settings.only_types, menos: section.settings.except_types -%}{%- endcapture -%}
+{%- capture ver -%}{%- render 'ms-ver', tipo: product.type, solo: section.settings.only_types, menos: section.settings.except_types -%}{%- endcapture -%}
 {%- if ver == 'si' and section.blocks.size > 0 -%}
   {%- liquid
     assign tipo = product.type | handleize
     assign n = 0
     for block in section.blocks
       capture ver_b
-        render 'ms-ver', solo: '', menos: block.settings.except_types
+        render 'ms-ver', tipo: product.type, solo: '', menos: block.settings.except_types
       endcapture
       if ver_b == 'si'
         assign n = n | plus: 1
@@ -37,7 +37,7 @@
     <section class="ms-franja{% if section.settings.style == 'confianza' %} ms-franja--co{% endif %}" aria-label="{{ section.settings.aria_label | escape }}">
       <ul style="--ms-franja-n: {{ n | at_most: 4 }}">
         {%- for block in section.blocks -%}
-          {%- capture ver_b -%}{%- render 'ms-ver', solo: '', menos: block.settings.except_types -%}{%- endcapture -%}
+          {%- capture ver_b -%}{%- render 'ms-ver', tipo: product.type, solo: '', menos: block.settings.except_types -%}{%- endcapture -%}
           {%- if ver_b != 'si' -%}{%- continue -%}{%- endif -%}
           {%- liquid
             assign b_titulo = block.settings.title

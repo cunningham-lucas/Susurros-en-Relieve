@@ -6,7 +6,7 @@
   Se abren de a una (<details name>). En las fichas de clips, «sello» pasa a «clip».
 {% endcomment %}
 
-{%- capture ver -%}{%- render 'ms-ver', solo: section.settings.only_types, menos: section.settings.except_types -%}{%- endcapture -%}
+{%- capture ver -%}{%- render 'ms-ver', tipo: product.type, solo: section.settings.only_types, menos: section.settings.except_types -%}{%- endcapture -%}
 {%- if ver == 'si' and section.blocks.size > 0 -%}
   {%- assign tipo = product.type | handleize -%}
   {%- if section.settings.style == 'inicio' -%}

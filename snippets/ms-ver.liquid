@@ -1,18 +1,35 @@
 {% doc %}
   ¿Se muestra esta sección en la página actual? Devuelve `si` o nada. Fuera de la ficha siempre se muestra;
-  en la ficha depende del tipo del producto (ver snippets/ms-tipo.liquid).
+  en la ficha depende del tipo del producto (minúsculas y con guiones: embosador, embosador-iniciales,
+  embosador-inicial-unica, embosador-con-tu-diseno, clip, stickers, gift-card).
+  Va todo acá, sin otro render adentro y con el tipo pasado como parámetro: dentro de un snippet `product` no siempre
+  existe, y un error del snippet anidado dejaba vacías todas las secciones de abajo de la ficha (arreglado el 16/12/2026).
 
+  @param {string} [tipo] - product.type del producto de la página
   @param {string} [solo] - Tipos en los que se muestra (vacío = todos)
   @param {string} [menos] - Tipos en los que no se muestra
 
   @example
-  {% capture ver %}{% render 'ms-ver', solo: section.settings.only_types, menos: section.settings.except_types %}{% endcapture %}
+  {% capture ver %}{% render 'ms-ver', tipo: product.type, solo: section.settings.only_types, menos: section.settings.except_types %}{% endcapture %}
 {% enddoc %}
 {%- liquid
-  if template.name == 'product'
-    assign ms_ver_tipo = product.type | handleize
-    render 'ms-tipo', tipo: ms_ver_tipo, solo: solo, menos: menos
-  else
+  if request.page_type != 'product'
     echo 'si'
+  else
+    assign ms_t = tipo | default: '' | handleize | prepend: ',' | append: ','
+    assign ms_solo = solo | default: '' | downcase | remove: ' ' | prepend: ',' | append: ','
+    assign ms_menos = menos | default: '' | downcase | remove: ' ' | prepend: ',' | append: ','
+    assign ms_si = true
+    if ms_solo != ',,'
+      unless ms_solo contains ms_t
+        assign ms_si = false
+      endunless
+    endif
+    if ms_menos contains ms_t
+      assign ms_si = false
+    endif
+    if ms_si
+      echo 'si'
+    endif
   endif
 -%}

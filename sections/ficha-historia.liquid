@@ -4,7 +4,7 @@
   El video se pide recién cerca de la pantalla (misello.js) y tiene botón de pausa.
 {% endcomment %}
 
-{%- capture ver -%}{%- render 'ms-ver', solo: section.settings.only_types, menos: section.settings.except_types -%}{%- endcapture -%}
+{%- capture ver -%}{%- render 'ms-ver', tipo: product.type, solo: section.settings.only_types, menos: section.settings.except_types -%}{%- endcapture -%}
 {%- if ver == 'si' -%}
   {%- liquid
     assign tipo = product.type | handleize
