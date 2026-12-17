@@ -10,7 +10,7 @@
     assign col = collections['clips']
   endif
 -%}
-{%- if ver == 'si' and col.products.size > 0 -%}
+{%- if ver contains 'si' and col.products.size > 0 -%}
   <section class="ms-kv" aria-labelledby="kv-{{ section.id }}">
     {%- if section.settings.video_url != blank -%}
       <div class="ms-kv__vid">

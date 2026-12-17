@@ -2,8 +2,8 @@
   ¿Se muestra esta sección en la página actual? Devuelve `si` o nada. Fuera de la ficha siempre se muestra;
   en la ficha depende del tipo del producto (minúsculas y con guiones: embosador, embosador-iniciales,
   embosador-inicial-unica, embosador-con-tu-diseno, clip, stickers, gift-card).
-  Va todo acá, sin otro render adentro y con el tipo pasado como parámetro: dentro de un snippet `product` no siempre
-  existe, y un error del snippet anidado dejaba vacías todas las secciones de abajo de la ficha (arreglado el 16/12/2026).
+  OJO: Shopify deja un salto de línea antes del `si` (viene después de {% enddoc %}), así que quien lo usa pregunta
+  `ver contains 'si'`, no `ver == 'si'`. Con `==` todas las secciones de abajo de la ficha quedaban vacías (arreglado el 16/12/2026).
 
   @param {string} [tipo] - product.type del producto de la página
   @param {string} [solo] - Tipos en los que se muestra (vacío = todos)

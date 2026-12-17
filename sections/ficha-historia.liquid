@@ -5,8 +5,7 @@
 {% endcomment %}
 
 {%- capture ver -%}{%- render 'ms-ver', tipo: product.type, solo: section.settings.only_types, menos: section.settings.except_types -%}{%- endcapture -%}
-<!-- dbg ver=[{{ ver }}] pt={{ request.page_type }} t={{ product.type }} menos={{ section.settings.except_types }} -->
-{%- if ver == 'si' -%}
+{%- if ver contains 'si' -%}
   {%- liquid
     assign tipo = product.type | handleize
     assign titulo = section.settings.title

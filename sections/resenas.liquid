@@ -6,7 +6,7 @@
 {% endcomment %}
 
 {%- capture ver -%}{%- render 'ms-ver', tipo: product.type, solo: section.settings.only_types, menos: section.settings.except_types -%}{%- endcapture -%}
-{%- if ver == 'si' and section.blocks.size > 0 -%}
+{%- if ver contains 'si' and section.blocks.size > 0 -%}
   {%- liquid
     assign n = section.blocks.size
     assign visibles = section.settings.visible
