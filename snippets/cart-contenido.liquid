@@ -205,10 +205,10 @@
                       </small>
                     {%- endunless -%}
                     {%- if p_frase != blank -%}
-                      <small>Frase superior: {{ p_frase }}</small>
+                      <small>Frase: {{ p_frase }}</small>
                     {%- endif -%}
                     {%- if p_nombre != blank -%}
-                      <small>Nombre: <b>{{ p_nombre }}</b></small>
+                      <small>Texto: <b>{{ p_nombre }}</b></small>
                     {%- endif -%}
                     {%- for p in item.properties -%}
                       {%- liquid
