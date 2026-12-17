@@ -15,12 +15,13 @@
           height="{{ settings.logo.height }}"
           loading="eager"
         >
-      {%- elsif settings.logo_url != blank -%}
+      {%- elsif true -%}
+        {%- comment -%} Logo nuevo (16/12/2026): archivo del tema assets/logo-susurros.svg. Si se carga una imagen en Marca > Logo, gana esa. {%- endcomment -%}
         <img
-          src="{{ settings.logo_url | escape }}"
+          src="{{ 'logo-susurros.svg' | asset_url }}"
           alt="{{ shop.name | escape }}"
-          width="760"
-          height="456"
+          width="391"
+          height="266"
           loading="eager"
           decoding="async"
           data-ser-respaldo-texto="{{ shop.name | escape }}"

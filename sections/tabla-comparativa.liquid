@@ -35,7 +35,7 @@
               >
             {%- elsif logo_url != blank -%}
               <img
-                src="{{ logo_url | escape }}"
+                src="{{ 'logo-susurros.svg' | asset_url }}"
                 alt="{{ shop.name | escape }}"
                 width="120"
                 height="72"
