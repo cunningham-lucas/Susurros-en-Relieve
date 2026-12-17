@@ -2,6 +2,7 @@
   Pasos numerados en una franja verde («Cómo funciona» de la ficha de la Gift card).
 {% endcomment %}
 
+{%- comment -%} Se muestra según el tipo de producto (snippets/ms-ver.liquid devuelve «si») {%- endcomment -%}
 {%- capture ver -%}{%- render 'ms-ver', tipo: product.type, solo: section.settings.only_types, menos: section.settings.except_types -%}{%- endcapture -%}
 {%- if ver contains 'si' and section.blocks.size > 0 -%}
   <section class="ms-pasos" aria-labelledby="pa-{{ section.id }}">

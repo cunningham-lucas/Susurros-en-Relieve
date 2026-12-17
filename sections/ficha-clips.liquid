@@ -3,6 +3,7 @@
   carrusel con los clips de la colección elegida. Era la sección `ex-kv` de la ficha de Tiendanube.
 {% endcomment %}
 
+{%- comment -%} Se muestra según el tipo de producto (snippets/ms-ver.liquid devuelve «si») {%- endcomment -%}
 {%- capture ver -%}{%- render 'ms-ver', tipo: product.type, solo: section.settings.only_types, menos: section.settings.except_types -%}{%- endcapture -%}
 {%- liquid
   assign col = section.settings.collection

@@ -89,11 +89,16 @@
     if (!marco || marco.gx) return;
     marco.gx = 1;
 
+    // Con clics seguidos la foto todavía se está deslizando: se parte del último destino pedido, no de lo que se ve
+    var dest = null, tDest = 0;
     function paso(d) {
-      var p = o.pasos(), i = p.indexOf(o.actual());
+      var p = o.pasos(), ahora = Date.now();
       if (p.length < 2) return;
+      var i = p.indexOf(dest !== null && ahora - tDest < 700 ? dest : o.actual());
       if (i < 0) i = 0;
-      o.ir(p[(i + d + p.length) % p.length]);
+      dest = p[(i + d + p.length) % p.length];
+      tDest = ahora;
+      o.ir(dest);
     }
 
     /* ----- Flechas sobre la foto grande ----- */
