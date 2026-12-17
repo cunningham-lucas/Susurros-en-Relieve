@@ -1,0 +1,28 @@
+{% doc %}
+  Menú fijo del encabezado, para cuando en el admin no existe el menú `menu-tienda` (el mismo de los borradores tipo TWP y
+  tipo MiSello). Una entrada por línea: `Título|dirección` para un enlace suelto y `>Título|dirección` para un hijo de la
+  entrada anterior. Las entradas cuyo título figura en `ocultar` no salen.
+
+  @param {string} [ocultar] - Títulos que no se muestran, en minúsculas, cada uno entre comas (",clip personalizado,gift card,")
+
+  @example
+  {% capture datos %}{% render 'rov-menu-datos', ocultar: ocultar %}{% endcapture %}
+{% enddoc %}
+{%- liquid
+  assign u_emb = collections['embosadores'].url | default: '/collections/embosadores'
+  assign u_clip = collections['clips'].url | default: '/collections/clips'
+  assign u_logo = all_products['embosador-con-tu-diseno'].url | default: '/products/embosador-con-tu-diseno'
+  assign u_gift = all_products['gift-card-embosador'].url | default: '/products/gift-card-embosador'
+  assign oc = ocultar | default: ','
+-%}
+Tienda|{{ u_emb }}
+{% unless oc contains ',embosadores,' %}>Embosadores|{{ u_emb }}
+{% endunless %}{% unless oc contains ',clip personalizado,' %}>Clip personalizado|{{ u_clip }}
+{% endunless %}{% unless oc contains ',embosador con tu diseño,' %}>Embosador con tu diseño|{{ u_logo }}
+{% endunless %}{% unless oc contains ',gift card,' %}>Gift card|{{ u_gift }}
+{% endunless %}{% unless oc contains ',nosotros,' %}Nosotros|/pages/nosotros
+{% endunless %}Ayuda|/pages/contacto
+>Contacto|/pages/contacto
+>Envíos|/pages/envios
+>Cambios y devoluciones|/pages/cambios-y-devoluciones
+{% unless oc contains ',seguí tu pedido,' %}Seguí tu pedido|/pages/seguimiento{% endunless %}

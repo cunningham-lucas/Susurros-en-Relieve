@@ -1228,3 +1228,29 @@
 .ex-real.sin .n2 {
   display: block;
 }
+
+/* ---------- Embosador con tu diseño: aviso para mandar el logo y recomendaciones ---------- */
+.rov-logo__aviso {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  border: 1px solid #e3e3e3;
+  border-radius: 10px;
+  background: #fafaf7;
+  font: 400 14px/1.5 'DM Sans', Arial, sans-serif;
+  color: #333;
+}
+.rov-logo__aviso svg {
+  flex: none;
+  margin-top: 1px;
+}
+.rov-logo__reco {
+  margin-top: 10px;
+  font: 400 14px/1.5 'DM Sans', Arial, sans-serif;
+  color: #444;
+}
+.rov-logo__reco ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}

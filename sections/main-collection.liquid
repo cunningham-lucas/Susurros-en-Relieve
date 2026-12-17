@@ -1,5 +1,5 @@
 {% comment %}
-  Versión mínima: la tienda no tiene catálogo diseñado (es landing + ficha + carrito). Queda para que el tema sea válido.
+  Catálogo simple: grilla de tarjetas (foto, nombre y precio) en el orden fijo de los borradores. Se llega desde el menú del encabezado.
 {% endcomment %}
 
 <div class="rov-pagina">
@@ -7,19 +7,27 @@
 
   {% paginate collection.products by 24 %}
     <ul class="rov-lista-min">
-      {% for product in collection.products %}
-        <li>
-          <a href="{{ product.url }}">
-            {% if product.featured_image %}
-              {{ product.featured_image | image_url: width: 480 | image_tag: loading: 'lazy', sizes: '(min-width:768px) 240px, 50vw', widths: '240, 480' }}
-            {% endif %}
-            <span>{{ product.title }}</span>
-            <b>{% render 'plata', cents: product.price %}</b>
-          </a>
-        </li>
-      {% else %}
+      {%- liquid
+        assign orden = section.settings.order | remove: ' ' | split: ','
+        assign ocultos = section.settings.hidden | remove: ' ' | split: ','
+      -%}
+      {%- comment -%} Primero, en el orden fijo (el de los borradores); después, los que no figuran en esa lista {%- endcomment -%}
+      {%- for oh in orden -%}
+        {%- for product in collection.products -%}
+          {%- if product.handle == oh -%}
+            {%- unless ocultos contains product.handle -%}
+              <li>{%- render 'rov-tarjeta', product: product -%}</li>
+            {%- endunless -%}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endfor -%}
+      {%- for product in collection.products -%}
+        {%- unless orden contains product.handle or ocultos contains product.handle -%}
+          <li>{%- render 'rov-tarjeta', product: product -%}</li>
+        {%- endunless -%}
+      {%- else -%}
         <li>{{ 'collections.empty' | t }}</li>
-      {% endfor %}
+      {%- endfor -%}
     </ul>
 
     {% if paginate.pages > 1 %}
@@ -33,6 +41,20 @@
 {% schema %}
 {
   "name": "Colección",
-  "settings": []
+  "settings": [
+    {
+      "type": "text",
+      "id": "order",
+      "label": "Orden de las tarjetas (handles separados por coma)",
+      "default": "sello-personalizado, embosador-de-iniciales, embosador-mitologia, embosador-zodiaco, embosador-fe, embosador-gatos, embosador-perros, embosador-otono, embosador-san-valentin, embosador-con-tu-diseno"
+    },
+    {
+      "type": "text",
+      "id": "hidden",
+      "label": "No mostrar (handles separados por coma)",
+      "info": "Los de iniciales no se muestran porque esta plantilla todavía no tiene su personalizador (dos letras con escudo).",
+      "default": "embosador-de-iniciales, embosador-de-inicial-unica"
+    }
+  ]
 }
 {% endschema %}

@@ -1,0 +1,18 @@
+{% doc %}
+  Tarjeta de producto del catálogo: foto, nombre y precio (con el tachado si lo tiene).
+
+  @param {product} product - Producto
+
+  @example
+  {% render 'rov-tarjeta', product: product %}
+{% enddoc %}
+<a href="{{ product.url }}">
+  {%- if product.featured_image -%}
+    {{ product.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', sizes: '(min-width:768px) 300px, 50vw', widths: '240, 480, 600', alt: product.title }}
+  {%- endif -%}
+  <span>{{ product.title }}</span>
+  <b>
+    {%- render 'plata', cents: product.price -%}
+    {%- if product.compare_at_price > product.price %} <s>{% render 'plata', cents: product.compare_at_price %}</s>{% endif -%}
+  </b>
+</a>

@@ -1273,3 +1273,197 @@ html.rov-fin .rov-cuenta {
 /* Botón de la app de descuento por transferencia dentro del pie del carrito */
 .rc-app-tr { margin: 0 0 10px; }
 .rc-app-tr > * { width: 100%; }
+
+/* ---------- Encabezado con menú (16/12/2026): el mismo menú de los borradores tipo TWP y tipo MiSello ----------
+   Celular: menú a la izquierda (abre un cajón), marca al centro y carrito a la derecha.
+   Desde 990 px: marca a la izquierda, menú con desplegables y, a la derecha, búsqueda (si está activada) y carrito. */
+.ser-header__btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #111;
+  text-decoration: none;
+  cursor: pointer;
+}
+.ser-header__menu {
+  grid-column: 1;
+}
+.ser-header__der {
+  grid-column: 3;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+}
+.ser-header__buscar,
+.ser-nav {
+  display: none;
+}
+@media (min-width: 990px) {
+  .ser-header__in {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+  .ser-header__menu {
+    display: none;
+  }
+  .ser-header__logo {
+    grid-column: 1;
+    justify-self: start;
+  }
+  .ser-header__buscar {
+    display: grid;
+  }
+  .ser-nav {
+    grid-column: 2;
+    display: block;
+    padding-left: 34px;
+  }
+  .ser-nav > ul {
+    display: flex;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .ser-nav__i {
+    position: relative;
+  }
+  .ser-nav__i > a,
+  .ser-nav__i summary {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 12px;
+    font: 500 15px/1.5 'DM Sans', Arial, sans-serif;
+    color: #444;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    list-style: none;
+  }
+  .ser-nav__i summary::-webkit-details-marker {
+    display: none;
+  }
+  .ser-nav__i > a:hover,
+  .ser-nav__i summary:hover {
+    color: #111;
+  }
+  .ser-nav__i details[open] summary svg {
+    rotate: 180deg;
+  }
+  .ser-nav__i details > ul {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 5;
+    min-width: 230px;
+    margin: 0;
+    padding: 8px 0;
+    list-style: none;
+    background: #fff;
+    border: 1px solid #e5e1d8;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  }
+  .ser-nav__i details > ul a {
+    display: block;
+    padding: 9px 18px;
+    font: 400 15px/1.5 'DM Sans', Arial, sans-serif;
+    color: #444;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .ser-nav__i details > ul a:hover {
+    background: #f6f6f3;
+    color: #111;
+  }
+}
+/* Cajón del menú en celular */
+.ser-cajon {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: min(340px, 88vw);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #fff;
+  color: #111;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.ser-cajon::backdrop {
+  background: rgba(0, 0, 0, 0.45);
+}
+.ser-cajon__in {
+  padding: 16px 20px 32px;
+}
+.ser-cajon__x {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 0 0 8px -12px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #111;
+  cursor: pointer;
+}
+.ser-cajon__lista,
+.ser-cajon__lista ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ser-cajon__lista > li {
+  border-bottom: 1px solid #e5e1d8;
+}
+.ser-cajon__lista a,
+.ser-cajon__lista summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 52px;
+  font: 500 16px/1.4 'DM Sans', Arial, sans-serif;
+  color: #111;
+  text-decoration: none;
+  cursor: pointer;
+  list-style: none;
+}
+.ser-cajon__lista summary::-webkit-details-marker {
+  display: none;
+}
+.ser-cajon__lista details[open] summary svg {
+  rotate: 180deg;
+}
+.ser-cajon__lista details ul {
+  padding: 0 0 10px 14px;
+}
+.ser-cajon__lista details ul a {
+  min-height: 42px;
+  font-weight: 400;
+  font-size: 15px;
+  color: #444;
+}
+
+/* Catálogo: tachado al lado del precio y cuatro tarjetas por fila en pantallas grandes */
+.rov-lista-min span {
+  font: 500 15px/1.35 'DM Sans', Arial, sans-serif;
+}
+.rov-lista-min b s {
+  margin-left: 6px;
+  font-weight: 400;
+  color: #8a8a8a;
+}
+@media (min-width: 990px) {
+  .rov-lista-min {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

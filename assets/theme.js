@@ -610,3 +610,34 @@
     if (e.persisted) cart.refresh().catch(function () {});
   });
 })();
+
+/* Menú del encabezado: los desplegables se cierran al hacer clic afuera o con Escape; en celular, cajón lateral */
+(function () {
+  'use strict';
+  function qa(s) { return Array.prototype.slice.call(document.querySelectorAll(s)); }
+  document.addEventListener('click', function (e) {
+    qa('.ser-nav details[open]').forEach(function (d) { if (!d.contains(e.target)) d.open = false; });
+    var t = e.target.closest && e.target.closest('[data-ser-menu-abrir],[data-ser-menu-cerrar]');
+    var c = document.querySelector('[data-ser-cajon]');
+    if (!c) return;
+    var b = document.querySelector('[data-ser-menu-abrir]');
+    if (t && t.hasAttribute('data-ser-menu-abrir')) {
+      if (c.showModal) c.showModal(); else c.setAttribute('open', '');
+      t.setAttribute('aria-expanded', 'true');
+    } else if ((t && t.hasAttribute('data-ser-menu-cerrar')) || e.target === c) {
+      if (c.close) c.close(); else c.removeAttribute('open');
+      if (b) b.setAttribute('aria-expanded', 'false');
+    }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    qa('.ser-nav details[open]').forEach(function (d) { d.open = false; var s = d.querySelector('summary'); if (s) s.focus(); });
+  });
+  if (!('name' in HTMLDetailsElement.prototype)) {
+    document.addEventListener('toggle', function (e) {
+      var d = e.target, n = d.getAttribute && d.getAttribute('name');
+      if (d.tagName !== 'DETAILS' || !d.open || !n) return;
+      qa('details[name="' + n + '"]').forEach(function (o) { if (o !== d) o.open = false; });
+    }, true);
+  }
+})();

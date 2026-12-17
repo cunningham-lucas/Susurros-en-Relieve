@@ -11,8 +11,42 @@
 {%- unless template.name == 'product' -%}
   {{ 'ficha.css' | asset_url | stylesheet_tag }}
 {%- endunless -%}
-{%- assign rov_cats = section.blocks | where: 'type', 'catalogo' -%}
-{%- if rov_cats.size > 0 and section.settings.preview and section.settings.enable_personalizer -%}
+{%- liquid
+  # Qué ficha es según el tipo del producto (como en los borradores tipo TWP y tipo MiSello):
+  #   emb  = embosador con diseño, frase y nombre (también los temáticos: el catálogo sale del producto);
+  #   logo = Embosador con tu diseño (cantidad y color; el logo se manda por mail);
+  #   otro = el resto (sin personalizar).
+  assign rov_tipo = 'emb'
+  case product.type
+    when 'Embosador con tu diseno'
+      assign rov_tipo = 'logo'
+    when 'Clip', 'Gift card', 'Stickers', 'Embosador iniciales', 'Embosador inicial unica'
+      assign rov_tipo = 'otro'
+  endcase
+  assign rov_cat = ''
+  case product.handle
+    when 'embosador-gatos'
+      assign rov_cat = 'GAT'
+    when 'embosador-perros'
+      assign rov_cat = 'PER'
+    when 'embosador-mitologia'
+      assign rov_cat = 'MIT'
+    when 'embosador-zodiaco'
+      assign rov_cat = 'ZOD'
+    when 'embosador-fe'
+      assign rov_cat = 'FE'
+    when 'embosador-san-valentin'
+      assign rov_cat = 'SVA'
+    when 'embosador-otono'
+      assign rov_cat = 'OTO'
+  endcase
+  assign perso = false
+  if section.settings.enable_personalizer and rov_tipo == 'emb'
+    assign perso = true
+  endif
+  assign rov_cats = section.blocks | where: 'type', 'catalogo'
+-%}
+{%- if rov_cats.size > 0 and section.settings.preview and perso -%}
   {%- comment -%} Vista previa del sello: mismo motor y mismas imágenes que los temas tipo TWP y tipo MiSello {%- endcomment -%}
   <script>
     window.EX_IMG = {
@@ -59,7 +93,7 @@
   assign frases = section.settings.phrases | newline_to_br | split: '<br />'
   assign catalogos = section.blocks | where: 'type', 'catalogo'
   assign con_preview = false
-  if catalogos.size > 0 and section.settings.preview and section.settings.enable_personalizer
+  if catalogos.size > 0 and section.settings.preview and perso
     assign con_preview = true
   endif
 -%}
@@ -167,7 +201,7 @@
 
       {%- form 'product', product, id: form_id, class: 'rov-form', data-ser-form: '' -%}
         <div class="rov-perso">
-          {%- if section.settings.enable_personalizer -%}
+          {%- if perso or rov_tipo == 'logo' -%}
             {%- comment -%} Color {%- endcomment -%}
             <div class="rov-campo" role="radiogroup" aria-labelledby="rov-lc-{{ section.id }}">
               <p class="rov-legend" id="rov-lc-{{ section.id }}">
@@ -208,6 +242,7 @@
               </div>
             </div>
 
+            {%- if perso -%}
             {%- comment -%} 1. Diseño: todos a la vista, en grilla. Cada bloque «Catálogo de diseños» es una pestaña {%- endcomment -%}
             {%- if catalogos.size > 0 -%}
               <div class="rov-campo" role="radiogroup" aria-labelledby="rov-ld-{{ section.id }}" data-rov-disenos>
@@ -215,7 +250,7 @@
                   <span>{{ section.settings.design_title }}<i class="rov-req" aria-hidden="true">*</i></span>
                   <b data-rov-ln-d></b>
                 </p>
-                {%- if catalogos.size > 1 -%}
+                {%- if catalogos.size > 1 and rov_cat == blank -%}
                   <div class="rov-tabs" role="tablist" aria-label="{{ section.settings.design_title | escape }}">
                     {%- for block in catalogos -%}
                       <button
@@ -235,8 +270,17 @@
                 {%- for block in catalogos -%}
                   {%- liquid
                     assign cat_primero = forloop.first
+                    if rov_cat != blank and cat_primero == false
+                      continue
+                    endif
                     assign patron = block.settings.thumb_url_pattern | default: settings.design_thumb_url_pattern
                     assign disenos = block.settings.designs | newline_to_br | split: '<br />'
+                    if rov_cat != blank and cat_primero
+                      capture disenos
+                        render 'rov-disenos', catalogo: rov_cat
+                      endcapture
+                      assign disenos = disenos | strip | split: ';'
+                    endif
                     assign d_i = 0
                   -%}
                   <div
@@ -336,6 +380,29 @@
                 </div>
               {%- endif -%}
             </div>
+            {%- endif -%}
+            {%- if rov_tipo == 'logo' -%}
+              {%- comment -%} Embosador con tu diseño: el logo se manda por mail después de comprar {%- endcomment -%}
+              <div class="rov-campo rov-logo">
+                <p class="rov-legend">{{ section.settings.logo_title }}</p>
+                <div class="rov-logo__aviso">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                  <span>{{ section.settings.logo_text | replace: '[mail]', settings.contact_email }}</span>
+                </div>
+                {%- if section.settings.logo_tips != blank -%}
+                  <div class="rov-logo__reco">
+                    <b>{{ section.settings.logo_tips_title }}</b>
+                    <ul>
+                      {%- assign tips = section.settings.logo_tips | newline_to_br | split: '<br />' -%}
+                      {%- for tip in tips -%}
+                        {%- assign tp = tip | strip -%}
+                        {%- if tp != blank -%}<li>{{ tp }}</li>{%- endif -%}
+                      {%- endfor -%}
+                    </ul>
+                  </div>
+                {%- endif -%}
+              </div>
+            {%- endif -%}
           {%- endif -%}
 
           {%- comment -%} 3. Edición: una tarjeta por variante, con el precio y el tachado de la variante {%- endcomment -%}
@@ -425,10 +492,23 @@
                 {% endif -%}
                 {{ section.settings.gifts_title }}
               </h3>
-              <div class="rov-reg3" style="--rov-reg-n: {{ regalos.size }}">
+              {%- liquid
+                assign reg_n = regalos.size
+                if rov_tipo != 'emb'
+                  for rg in regalos
+                    if rg.settings.exclusivo
+                      assign reg_n = reg_n | minus: 1
+                    endif
+                  endfor
+                endif
+              -%}
+              <div class="rov-reg3" style="--rov-reg-n: {{ reg_n }}">
                 {%- for block in regalos -%}
                   {%- liquid
                     assign excl = block.settings.exclusivo
+                    if excl and rov_tipo != 'emb'
+                      continue
+                    endif
                     assign g_cents = block.settings.valor | default: 0 | times: 100
                     assign g_img = block.settings.image
                     assign g_url = block.settings.image_url
@@ -871,6 +951,35 @@
       "id": "preview_photos_button",
       "label": "Botón para volver a las fotos",
       "default": "Ver fotos"
+    },
+    {
+      "type": "header",
+      "content": "Embosador con tu diseño"
+    },
+    {
+      "type": "text",
+      "id": "logo_title",
+      "label": "Título",
+      "default": "Tu logo o tu diseño"
+    },
+    {
+      "type": "textarea",
+      "id": "logo_text",
+      "label": "Aviso",
+      "info": "[mail] se reemplaza por el mail de contacto del tema.",
+      "default": "Después de comprar, mandanos tu logo a <b>[mail]</b>, con tu número de pedido. Tiene que ser legible y de buena calidad. Aceptamos cualquier formato."
+    },
+    {
+      "type": "text",
+      "id": "logo_tips_title",
+      "label": "Recomendaciones: título",
+      "default": "💡 Recomendaciones para tu logo"
+    },
+    {
+      "type": "textarea",
+      "id": "logo_tips",
+      "label": "Recomendaciones (una por renglón)",
+      "default": "Evitá detalles muy chicos o intrincados.\nElegí formas claras y líneas definidas.\nSi tu logo o ilustración es complejo, simplificalo.\nLas zonas muy llenas o con poco contraste pierden definición."
     }
   ],
   "blocks": [
