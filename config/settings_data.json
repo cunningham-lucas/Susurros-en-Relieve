@@ -7,7 +7,7 @@
     "show_transfer_button": true,
     "transfer_checkout_url": "/discount/TRANSFERENCIA?redirect=/checkout",
     "gift_1_no_en": "",
-    "warranty_product": "",
+    "warranty_product": "garantia-de-por-vida",
     "upsell_product": "stickers-pack-de-100",
     "sections": {
       "cart-drawer": {
