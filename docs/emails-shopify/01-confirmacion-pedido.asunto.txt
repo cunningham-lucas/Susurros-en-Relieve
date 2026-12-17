@@ -1,0 +1,1 @@
+{% if pendiente %}Recibimos tu pedido {{ name }}: falta el pago{% else %}Recibimos tu pedido {{ name }}{% endif %}

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="x-apple-disable-message-reformatting">
+<meta name="color-scheme" content="light">
+<meta name="supported-color-schemes" content="light">
+<title>Tu sello quedó a medio hacer</title>
+<link href="https://fonts.googleapis.com/css2?family=Alike&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; padding: 0; }
+  table { border-collapse: collapse; }
+  img { border: 0; }
+  a { color: #366251; }
+  @media only screen and (max-width: 620px) {
+    .sr-pad { padding-left: 20px !important; padding-right: 20px !important; }
+    .sr-h1 { font-size: 24px !important; line-height: 31px !important; }
+    .sr-btn a { display: block !important; }
+  }
+</style>
+</head>
+<body style="margin:0; padding:0; background-color:#F3F1EC;">
+{% assign plazo_total = 'entre 10 y 14 días hábiles' %}
+<div style="display:none; max-height:0; overflow:hidden; mso-hide:all; font-size:1px; line-height:1px; color:#F3F1EC;">Guardamos tu diseño. Podés terminar la compra en un minuto.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#F3F1EC;">
+<tr><td align="center" style="padding:24px 12px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px; background-color:#FFFFFF; border:1px solid #E5E1D8;">
+  <tr><td style="height:6px; line-height:6px; font-size:6px; background-color:#366251;">&nbsp;</td></tr>
+  <tr><td align="center" style="padding:22px 32px 18px; background-color:#FEFDF8; border-bottom:1px solid #E5E1D8;" class="sr-pad">
+    <a href="{{ shop.url }}" style="text-decoration:none; color:#16423C;">
+      <img src="https://susurrosenrelieve.com/cdn/shop/files/logo-susurros-en-relieve.png" width="210" alt="Susurros en Relieve · Sellos personalizados para libros" style="display:inline-block; width:210px; max-width:70%; height:auto; font-family:'Alike', Georgia, 'Times New Roman', serif; font-size:26px; line-height:32px; color:#16423C;">
+    </a>
+  </td></tr>
+  <tr><td style="padding:32px 32px 8px;" class="sr-pad">
+    <h1 class="sr-h1" style="margin:0; font-family:'Alike', Georgia, 'Times New Roman', serif; font-size:28px; line-height:36px; font-weight:400; color:#121212;">Tu sello quedó a medio hacer.</h1>
+    <p style="margin:12px 0 0; font-family:'Poppins', Arial, Helvetica, sans-serif; font-size:15px; line-height:24px; color:#575757;">{% if billing_address.first_name != blank %}Hola {{ billing_address.first_name }}. {% elsif shipping_address.first_name != blank %}Hola {{ shipping_address.first_name }}. {% endif %}Guardamos lo que elegiste para que no tengas que armarlo de nuevo.</p>
+  </td></tr>
+  <tr><td style="padding:24px 32px 8px;" class="sr-pad">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="font-family:'Poppins', Arial, Helvetica, sans-serif;">
+      <tr><td colspan="3" style="padding:0 0 10px; font-size:13px; line-height:18px; font-weight:600; letter-spacing:1px; color:#4D4D4D; border-bottom:1px solid #E5E1D8;">LO QUE DEJASTE ARMADO</td></tr>
+      {% for line in line_items %}
+      {% assign diseno = line.properties['Diseño'] %}
+      <tr>
+        <td valign="top" width="76" style="padding:14px 12px 14px 0; border-bottom:1px solid #EEEBE4;">
+          {% if diseno != blank %}<img src="https://sellos-susurros.pages.dev/miniaturas/{{ diseno }}.png" width="64" height="64" alt="Diseño {{ diseno }}" style="display:block; width:64px; height:64px; border:1px solid #E5E1D8; border-radius:32px; background-color:#FEFDF8;">{% elsif line.image %}<img src="{{ line | img_url: 'compact_cropped' }}" width="64" height="64" alt="" style="display:block; width:64px; height:64px; border:1px solid #E5E1D8; border-radius:6px;">{% endif %}
+        </td>
+        <td valign="top" style="padding:14px 12px 14px 0; border-bottom:1px solid #EEEBE4;">
+          <span style="font-size:15px; line-height:22px; font-weight:600; color:#121212;">{{ line.product.title | default: line.title }}</span>{% if line.quantity > 1 %}<span style="font-size:14px; line-height:22px; color:#575757;"> × {{ line.quantity }}</span>{% endif %}
+          {% if line.variant.title != blank and line.variant.title != 'Default Title' %}<br><span style="font-size:13px; line-height:20px; color:#575757;">{{ line.variant.title }}</span>{% endif %}
+          {% for p in line.properties %}{% assign k = p.first %}{% assign inicial = k | slice: 0 %}{% if p.last != blank and inicial != '_' %}<br><span style="font-size:13px; line-height:20px; color:#575757;">{{ k }}: <strong style="color:#242424; font-weight:600;">{{ p.last }}</strong></span>{% endif %}{% endfor %}
+        </td>
+        <td valign="top" align="right" style="padding:14px 0; border-bottom:1px solid #EEEBE4; white-space:nowrap; font-family:'Poppins', Arial, Helvetica, sans-serif; font-size:14px; line-height:22px; color:#121212;">{{ line.final_line_price | money }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </td></tr>
+  <tr><td align="center" style="padding:24px 32px 8px;" class="sr-pad sr-btn">
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" bgcolor="#366251" style="border-radius:6px;">
+      <a href="{{ url }}" target="_blank" style="display:inline-block; padding:15px 32px; font-family:'Poppins', Arial, Helvetica, sans-serif; font-size:16px; line-height:20px; font-weight:600; color:#FFFFFF; text-decoration:none; border-radius:6px;">Terminar mi compra</a>
+    </td></tr></table>
+  </td></tr>
+  <tr><td style="padding:24px 32px 0;" class="sr-pad">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#F6F6F7;">
+      <tr><td style="padding:16px 18px; font-family:'Poppins', Arial, Helvetica, sans-serif; font-size:14px; line-height:24px; color:#242424;">
+        ✓ Envío gratis a todo el país<br>
+        ✓ 3 cuotas sin interés con Mercado Pago<br>
+        ✓ 90 días para cambiarlo o pedir la devolución
+      </td></tr>
+    </table>
+  </td></tr>
+  <tr><td style="padding:28px 32px 32px;" class="sr-pad">
+    <p style="margin:0; font-family:'Poppins', Arial, Helvetica, sans-serif; font-size:14px; line-height:22px; color:#575757;">¿Tenés alguna duda? Respondé este mail o escribinos a <a href="mailto:{{ shop.email }}" style="color:#366251; font-weight:600;">{{ shop.email }}</a>.</p>
+    <p style="margin:16px 0 0; font-family:'Poppins', Arial, Helvetica, sans-serif; font-size:14px; line-height:22px; color:#242424;">Saludos,<br>{{ shop.name }}</p>
+  </td></tr>
+  <tr><td style="padding:16px 32px; background-color:#FEFDF8; border-top:1px solid #E5E1D8;" class="sr-pad">
+    <p style="margin:0; font-family:'Poppins', Arial, Helvetica, sans-serif; font-size:12px; line-height:18px; color:#575757;">Recibís este mail porque empezaste una compra en susurrosenrelieve.com y dejaste tu correo. Si ya compraste, no hace falta que hagas nada.</p>
+  </td></tr>
+</table>
+</td></tr>
+</table>
+</body>
+</html>
