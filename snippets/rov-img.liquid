@@ -4,7 +4,7 @@
   (y la de 1254 con `grande`), como en la versión original.
 
   @param {image} [image] - Imagen subida a Shopify
-  @param {string} [url] - Dirección externa, si no hay imagen subida
+  @param {string} [url] - Dirección externa o nombre de un archivo del tema (assets/), si no hay imagen subida
   @param {string} [alt] - Texto alternativo
   @param {number} [width] - Ancho declarado
   @param {number} [height] - Alto declarado
@@ -39,7 +39,14 @@
     {% if anim != blank %}data-anim="{{ anim | escape }}"{% endif %}
   >
 {%- elsif url != blank -%}
+  {%- comment -%} Sin «://» es el nombre de un archivo del tema (assets/): no depende de servidores de afuera {%- endcomment -%}
   {%- assign img_srcset = '' -%}
+  {%- unless url contains '://' -%}
+    {%- capture img_srcset -%}
+      {{ url | asset_img_url: '640x' }} 640w, {{ url | asset_img_url: '1024x' }} 1024w
+    {%- endcapture -%}
+    {%- assign url = url | asset_img_url: '1024x' -%}
+  {%- endunless -%}
   {%- if url contains '/webp/1024.webp' -%}
     {%- assign img_base = url | remove: '1024.webp' -%}
     {%- capture img_srcset -%}

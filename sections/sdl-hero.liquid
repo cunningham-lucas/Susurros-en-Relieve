@@ -26,11 +26,23 @@
           height="{{ section.settings.image.height }}"
           fetchpriority="high"
         >
-      {%- elsif base != blank -%}
+      {%- elsif base != blank and base contains '://' -%}
         <source media="(max-width:749px)" srcset="{{ base }}/avif/640.avif" width="640" height="640">
         <img
           src="{{ base }}/avif/1024.avif"
           srcset="{{ base }}/avif/480.avif 480w, {{ base }}/avif/640.avif 640w, {{ base }}/avif/1024.avif 1024w, {{ base }}/avif/1254.avif 1254w"
+          sizes="100vw"
+          alt="{{ section.settings.alt | escape }}"
+          width="1254"
+          height="1254"
+          fetchpriority="high"
+        >
+      {%- elsif base != blank -%}
+        {%- comment -%} Nombre de un archivo del tema (assets/) {%- endcomment -%}
+        <source media="(max-width:749px)" srcset="{{ base | asset_img_url: '640x' }}" width="640" height="640">
+        <img
+          src="{{ base | asset_img_url: '1024x' }}"
+          srcset="{{ base | asset_img_url: '480x' }} 480w, {{ base | asset_img_url: '640x' }} 640w, {{ base | asset_img_url: '1024x' }} 1024w, {{ base | asset_img_url: '1254x' }} 1254w"
           sizes="100vw"
           alt="{{ section.settings.alt | escape }}"
           width="1254"
@@ -59,7 +71,7 @@
               {%- if block.settings.image != blank -%}
                 {{ block.settings.image | image_url: width: 480 | image_tag: loading: 'lazy', sizes: '245px', widths: '320, 480', alt: '' }}
               {%- elsif block.settings.image_url != blank -%}
-                <img src="{{ block.settings.image_url | escape }}" alt="Foto de la reseña de {{ block.settings.author | escape }}" width="245" height="175" loading="lazy" decoding="async">
+                {%- assign r_src = block.settings.image_url -%}{%- unless r_src contains '://' -%}{%- assign r_src = r_src | asset_img_url: '480x' -%}{%- endunless -%}<img src="{{ r_src | escape }}" alt="Foto de la reseña de {{ block.settings.author | escape }}" width="245" height="175" loading="lazy" decoding="async">
               {%- endif -%}
               <span class="sdl-res-est" role="img" aria-label="5 de 5 estrellas">★★★★★</span>
               <b>{{ block.settings.author }}<svg aria-label="Compra verificada" height="13" role="img" viewBox="0 0 13 13" width="13"><circle cx="6.5" cy="6.5" fill="#121212" r="6.5"></circle><path d="M3.6 6.7l2 2 3.8-4" fill="none" stroke="#fff" stroke-width="1.5"></path></svg></b>

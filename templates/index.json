@@ -8,7 +8,7 @@
           "settings": {
             "author": "Cindy A.",
             "text": "¡¡¡NO PUEDO ESTAR MÁS FELIZ!!! Vino perfectamente empaquetado, se nota que es un producto de excelente calidad y es un regalo súper original.",
-            "image_url": "https://dcdn-us.mitiendanube.com/stores/008/442/578/media/10c00b5d-resena-1/avif/480.avif"
+            "image_url": "inicio-resena-1.jpg"
           }
         },
         "resena_2": {
@@ -16,7 +16,7 @@
           "settings": {
             "author": "Tianna W.",
             "text": "¡Este sello en relieve es perfecto para cualquier amante de los libros! Le da un toque personal y único a cada libro de mi colección.",
-            "image_url": "https://dcdn-us.mitiendanube.com/stores/008/442/578/media/06a32671-resena-2/avif/480.avif"
+            "image_url": "inicio-resena-2.jpg"
           }
         },
         "resena_3": {
@@ -24,7 +24,7 @@
           "settings": {
             "author": "Annicka A.",
             "text": "¡Me encanta! El envío fue excelente y la calidad también. Es fácil de usar y queda hermoso.",
-            "image_url": "https://dcdn-us.mitiendanube.com/stores/008/442/578/media/e1f0b8e9-resena-3/avif/480.avif"
+            "image_url": "inicio-resena-3.jpg"
           }
         },
         "resena_4": {
@@ -32,7 +32,7 @@
           "settings": {
             "author": "Rach D.",
             "text": "¡Estoy muy feliz! El sello llegó preparado con mucho cuidado, con cada pieza envuelta individualmente en papel de seda y dentro de su estuche. Los stickers dorados tienen el tamaño perfecto para estamparlos en relieve, aunque también puedo marcar directamente las páginas de mis libros.",
-            "image_url": "https://dcdn-us.mitiendanube.com/stores/008/442/578/media/45333f28-resena-4/avif/480.avif"
+            "image_url": "inicio-resena-4.jpg"
           }
         },
         "resena_5": {
@@ -40,7 +40,7 @@
           "settings": {
             "author": "Iris C.",
             "text": "¡Estaba esperando con muchísimas ganas que llegara mi sello personalizado y finalmente llegó! Es una belleza y hace que mi amor por la lectura sea todavía más especial y divertido.",
-            "image_url": "https://dcdn-us.mitiendanube.com/stores/008/442/578/media/9a7010ad-resena-5/avif/480.avif"
+            "image_url": "inicio-resena-5.jpg"
           }
         },
         "resena_6": {
@@ -48,7 +48,7 @@
           "settings": {
             "author": "Karen M.",
             "text": "Hay algo increíblemente emotivo en dejar mi sello personal en mis libros favoritos. Es como dejar un legado, una pequeña parte de mí entre sus páginas.",
-            "image_url": "https://dcdn-us.mitiendanube.com/stores/008/442/578/media/94a895a4-resena-6/avif/480.avif"
+            "image_url": "inicio-resena-6.jpg"
           }
         }
       },
@@ -60,7 +60,9 @@
         "resena_5",
         "resena_6"
       ],
-      "settings": {}
+      "settings": {
+        "image_base_url": "inicio-principal.jpg"
+      }
     },
     "productos": {
       "type": "sdl-productos",
@@ -101,7 +103,7 @@
         "image_right": false,
         "title": "Crea recuerdos que perduren",
         "text": "<p>Imagina que cada libro de tu colección cuenta una historia, no solo con palabras, sino también con tu huella personal. Con <strong>Susurros en Relieve</strong>, puedes transformar cada ejemplar en un recuerdo inolvidable.</p>",
-        "image_url": "https://dcdn-us.mitiendanube.com/stores/008/442/578/media/2fff6927-chat-4090c3208d52/webp/1024.webp",
+        "image_url": "inicio-recuerdos.jpg",
         "alt": "Susurros en Relieve - Sellos Personalizados",
         "button_label": "COMPRA AHORA"
       }
@@ -207,7 +209,7 @@
         "image_right": true,
         "title": "El regalo perfecto",
         "text": "<p>Sorprende a alguien que te importa con un regalo que realmente signifique algo. <strong>Susurros en Relieve</strong> es un detalle único y considerado para amantes de los libros y almas creativas. Dales la oportunidad de dejar su propia huella en sus libros favoritos y crear recuerdos que duren para siempre.</p>",
-        "image_url": "https://dcdn-us.mitiendanube.com/stores/008/442/578/media/dfd8ac98-09/webp/1024.webp",
+        "image_url": "inicio-regalo.jpg",
         "alt": "El embosador sobre un libro, junto a un sticker dorado con el sello en relieve",
         "button_label": "Compra ahora"
       }
