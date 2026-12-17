@@ -4,7 +4,9 @@
   "sections": {
     "barras": {
       "type": "barras",
-      "settings": {}
+      "settings": {
+        "promo_text": "¡Hasta 40 % de descuento y stickers dorados de regalo! · 10 % OFF extra con transferencia"
+      }
     },
     "header": {
       "type": "header",
