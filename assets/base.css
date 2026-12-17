@@ -1470,3 +1470,11 @@ html.rov-fin .rov-cuenta {
 .rov-pagina--ancha {
   max-width: 1232px;
 }
+
+/* Transferencia 10% OFF con la app Scala (17/12/2026): el botón propio dispara el de la app, que queda oculto. */
+.rc scala-cart-button { display: none !important; }
+.rc-foot:not(:has(scala-cart-button)) .rc-pg-tr { display: none; }
+.rc-pg-tr { cursor: pointer; }
+.rc-pg-tx b { white-space: normal; }
+.rc-pg-tx small { font: 500 11.5px/1.2 'DM Sans', Arial, sans-serif; opacity: .9; }
+.rc-pg-fin > span:first-child { font: 600 12.5px/1.25 'DM Sans', Arial, sans-serif; text-transform: uppercase; }
