@@ -178,8 +178,6 @@ T['03-pedido-cancelado']=('Pedido {{ name }} cancelado',
 # 4. Pago abandonado: con el aspecto del carrito de la tienda
 CARRITO = """  {% assign ahorro = 0 %}{% assign unidades = 0 %}
   {% for line in line_items %}{% assign unidades = unidades | plus: line.quantity %}{% if line.variant.compare_at_price > line.final_price %}{% assign dif = line.variant.compare_at_price | minus: line.final_price | times: line.quantity %}{% assign ahorro = ahorro | plus: dif %}{% endif %}{% endfor %}
-  {% assign con_transferencia = total_price | times: 85 | divided_by: 100 %}
-  {% capture enlace_transferencia %}{{ url }}{% if url contains '?' %}&{% else %}?{% endif %}discount=TRANSFERENCIA{% endcapture %}
   <tr><td style="padding:24px 32px 0;" class="sr-pad">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid #E5E1D8; FF">
       <tr><td style="padding:16px 18px 12px; border-bottom:1px solid #E5E1D8; font-size:17px; line-height:24px; font-weight:600; color:#121212;">Carrito • {{ unidades }} {% if unidades == 1 %}artículo{% else %}artículos{% endif %}</td></tr>
@@ -233,13 +231,6 @@ CARRITO = """  {% assign ahorro = 0 %}{% assign unidades = 0 %}
         </table>
       </td></tr>
       <tr><td style="padding:12px 18px 0;">
-        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="#1F4A3E" style="border-radius:6px;">
-          <a href="{{ enlace_transferencia }}" target="_blank" style="display:block; padding:15px 18px; text-decoration:none; color:#FFFFFF; FF">
-            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="FF font-size:13px; line-height:20px; font-weight:600; letter-spacing:.5px; color:#FFFFFF;">⇄&nbsp; TRANSFERENCIA 15% OFF</td><td align="right" style="FF font-size:17px; line-height:20px; font-weight:600; color:#FFFFFF;">{{ con_transferencia | money }}</td></tr></table>
-          </a>
-        </td></tr></table>
-      </td></tr>
-      <tr><td style="padding:8px 18px 0;">
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="#366251" style="border-radius:6px;">
           <a href="{{ url }}" target="_blank" style="display:block; padding:15px 18px; text-decoration:none; color:#FFFFFF; FF">
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="FF font-size:16px; line-height:20px; font-weight:600; color:#FFFFFF;">Finalizar compra</td><td align="right" style="FF font-size:17px; line-height:20px; font-weight:600; color:#FFFFFF;">{{ total_price | money }}</td></tr></table>
