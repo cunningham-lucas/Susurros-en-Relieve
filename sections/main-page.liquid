@@ -1,6 +1,14 @@
 <div class="rov-pagina">
   <h1>{{ page.title }}</h1>
   <div class="rov-rte">{{ page.content }}</div>
+  {%- if page.handle == 'seguimiento' -%}
+    {%- comment -%} Aviso pedido por Lucas (16/12): los pedidos anteriores al #287 son de Tiendanube y no figuran en el seguimiento. {%- endcomment -%}
+    <p class="sr-aviso-seguimiento" style="margin:0 0 20px; padding:12px 16px; border-left:3px solid #366251; background:#F4F1EA; font-size:14px; line-height:1.6; color:#3a3a3a;">
+      <strong>Pedidos anteriores al #287:</strong> es probable que el seguimiento no muestre información. Si es tu caso, escribinos por privado por
+      <a href="{{ settings.whatsapp_url | default: 'https://w.app/susurrosenrelieve' | escape }}" target="_blank" rel="noopener" style="color:#366251; text-decoration:underline;">WhatsApp</a>
+      o a <a href="mailto:susurrosenrelieve@gmail.com" style="color:#366251; text-decoration:underline;">susurrosenrelieve@gmail.com</a> y te pasamos el estado de tu pedido.
+    </p>
+  {%- endif -%}
 </div>
 
 {% schema %}
