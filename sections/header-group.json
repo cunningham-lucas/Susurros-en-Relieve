@@ -4,7 +4,10 @@
   "sections": {
     "barras": {
       "type": "barras",
-      "settings": {}
+      "settings": {
+        "promo_text": "HASTA 40 % OFF + REGALOS GRATIS · 10 % OFF EXTRA CON TRANSFERENCIA",
+        "promo_text_sr": "Hasta 40 % off y regalos gratis. 10 % off extra pagando con transferencia."
+      }
     },
     "header": {
       "type": "header",
