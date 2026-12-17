@@ -1,12 +1,12 @@
 {
   "current": {
-    "transfer_discount_percent": 15,
+    "transfer_discount_percent": 0,
     "installments": 3,
     "installments_clip": 2,
-    "show_transfer_button": true,
+    "show_transfer_button": false,
     "warranty_product": "garantia-de-por-vida",
     "upsell_product": "stickers-pack-de-100",
-    "transfer_checkout_url": "/discount/TRANSFERENCIA?redirect=/checkout",
+    "transfer_checkout_url": "/checkout",
     "gift_1_no_en": "",
     "sections": {
       "cart-drawer": {
