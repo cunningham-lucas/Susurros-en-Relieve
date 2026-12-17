@@ -75,7 +75,19 @@
       assign ahorro = ahorro | plus: dif
     endif
   endfor
-  assign transf = cart.total_price | times: pct_resto | divided_by: 100.0
+  comment
+    Descuento por transferencia de la app Scala: si el carrito quedó marcado, cart.total_price ya viene con el 10% menos.
+    «lista» es el total sin ese descuento; el botón de tarjeta muestra «lista» y el de transferencia, «transf».
+  endcomment
+  assign desc_tr = 0
+  for d in cart.cart_level_discount_applications
+    if d.title contains 'Transferencia'
+      assign desc_tr = desc_tr | plus: d.total_allocated_amount
+    endif
+  endfor
+  assign lista = cart.total_price | plus: desc_tr
+  assign transf = lista | times: pct_resto | divided_by: 100.0
+  assign ahorro_tr = lista | minus: transf
 -%}
 
 <div class="rc" data-rc data-rc-count="{{ cart.item_count }}">
@@ -416,16 +428,26 @@
         {%- comment -%} Botón de la app de descuento por transferencia (bloque de app agregado desde el editor de temas). {%- endcomment -%}
         <div class="rc-app-tr">{{ app_transfer }}</div>
       {%- elsif settings.show_transfer_button and pct > 0 -%}
-        <a class="rc-pg rc-pg-tr" href="{{ settings.transfer_checkout_url | default: '/checkout' | escape }}">
+        <a class="rc-pg rc-pg-tr" href="/checkout" data-pago-transferencia>
           {%- render 'rov-icono', icono: 'flechas', size: 22 -%}
-          <span class="rc-pg-tx"><b>{{ settings.transfer_button_label }} {{ pct }}% OFF</b></span>
+          <span class="rc-pg-tx"><b>{{ settings.transfer_button_label }} {{ pct }}% OFF</b><small>Ahorrás {% render 'plata', cents: ahorro_tr %} más</small></span>
           <span class="rc-pg-m">{% render 'plata', cents: transf %}</span>
         </a>
       {%- endif -%}
       <a class="rc-pg rc-pg-fin" href="/checkout">
         <span>{{ settings.checkout_button_label }}</span>
-        <span class="rc-pg-m">{% render 'plata', cents: cart.total_price %}</span>
+        <span class="rc-pg-m">{% render 'plata', cents: lista %}</span>
       </a>
+      <script>
+        /* Transferencia 10% OFF: el botón del tema dispara el botón de la app Scala (que marca el carrito y lleva al checkout con el descuento). */
+        if (!window.__srTransf) { window.__srTransf = 1; document.addEventListener('click', function (ev) {
+          var a = ev.target.closest && ev.target.closest('[data-pago-transferencia]'); if (!a) return;
+          var cont = a.closest('.rc-foot') || document;
+          var s = cont.querySelector('scala-cart-button') || document.querySelector('scala-cart-button');
+          var b = s && s.shadowRoot && s.shadowRoot.querySelector('button');
+          if (b) { ev.preventDefault(); b.click(); }
+        }, true); }
+      </script>
 
       {%- if settings.cart_note_returns != blank or settings.cart_note_shipping != blank -%}
         <div class="rc-nota">
