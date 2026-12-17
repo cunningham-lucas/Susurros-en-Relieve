@@ -5,7 +5,6 @@
 {% endcomment %}
 
 {%- capture ver -%}{%- render 'ms-ver', tipo: product.type, solo: section.settings.only_types, menos: section.settings.except_types -%}{%- endcapture -%}
-<!-- dbg2 [{{ ver | size }}] [{{ ver | strip }}] c={% if ver contains 'si' %}1{% else %}0{% endif %} -->
 {%- if ver contains 'si' -%}
   {%- liquid
     assign tipo = product.type | handleize
